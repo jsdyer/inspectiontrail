@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-11-28T17:44:41.818593+00:00",
+  "checked_at": "2026-11-29T11:38:36.596348+00:00",
   "record_count": 8,
   "captures": [
     {
@@ -482,11 +482,6 @@
               "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
               "findings": [
                 {
-                  "finding": "23(1)(b) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (b) allow adequate cleaning, sanitizing and maintenance.",
-                  "status": "DEFICIENT",
-                  "remedy": "In accordance with Section 4.1 of the NS Food Retail and Food Services Code, you must ensure all equipment is maintained and functional for its intended use. Repair hot water tap at three compartment sink."
-                },
-                {
                   "finding": "19(1)(a) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (a) that the risk of contaminating the food is minimized;",
                   "status": "DEFICIENT",
                   "remedy": "In accordance with Section 2.3 and Section 2.4.2 of the NS Food Retail and Food Services Code, you must keep all surfaces in good repair. Duct tape at three compartment sink must be removed and area must be sealed properly."
@@ -500,6 +495,11 @@
                   "finding": "23(1)(a) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (a) protect food from contamination;",
                   "status": "DEFICIENT",
                   "remedy": "In accordance with Section 2.9 of the NS Food Retail and Food Services Code, you must: store all food and food items a minimum of 15 cm (6 in.) off the floor on racks, shelves or pallets; store all food and food items a minimum of 5 cm (2 in.) from the walls. More shelving required in back storage area, remove milk crates as you can not clean under crates, large amount of mouse droppings in area."
+                },
+                {
+                  "finding": "23(1)(b) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (b) allow adequate cleaning, sanitizing and maintenance.",
+                  "status": "DEFICIENT",
+                  "remedy": "In accordance with Section 4.1 of the NS Food Retail and Food Services Code, you must ensure all equipment is maintained and functional for its intended use. Repair hot water tap at three compartment sink."
                 },
                 {
                   "finding": "23(1)(b) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (b) allow adequate cleaning, sanitizing and maintenance.",
