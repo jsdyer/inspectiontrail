@@ -1,0 +1,40 @@
+"""Offline index, lazy report chunks and source-backed Toronto street guides."""
+import json, hashlib, re, unicodedata
+from html import escape as h
+from urllib.parse import urlencode
+from collections import Counter
+from toronto import PAGE, OFFICIAL
+
+def folded(value): return unicodedata.normalize('NFKD',value).encode('ascii','ignore').decode().lower()
+def encode(value): return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+
+def build_toronto(stage,tool):
+    path=stage/'data/toronto.json'
+    if not path.exists(): raise ValueError('Missing validated Toronto capture')
+    capture=json.loads(path.read_text());records=capture['records'];index=[]
+    chunks=stage/'data/toronto';chunks.mkdir(exist_ok=True)
+    for start in range(0,len(records),100):
+        rows=records[start:start+100];payload=encode(rows);key=hashlib.sha256(payload.encode()).hexdigest()[:20]
+        (chunks/(key+'.json')).write_text(payload)
+        index.extend({k:r[k] for k in ['id','name','address','latest_date','latest_statuses']}|{'chunk':key} for r in rows)
+    meta={k:v for k,v in capture.items() if k!='records'}
+    (stage/'data/toronto-index.json').write_text(encode(meta|{'records':index}));path.unlink()
+    config=json.loads((stage/'config.json').read_text())
+    guides=[('toronto','Toronto',records,'')]
+    for item in config['toronto_streets']:
+        rows=[r for r in records if folded(item['query']) in folded(r['address'])]
+        if rows:guides.append(('toronto-'+item['slug'],item['label']+', Toronto',rows,item['query']))
+    urls=['https://coolcode.ca'+tool['url']];links=[]
+    for slug,label,rows,query in guides:
+        folder=stage/'guides'/slug;folder.mkdir(parents=True)
+        title='Food inspection histories: '+label
+        counts=Counter(s for r in rows for s in r['latest_statuses'])
+        search=tool['url']+'?'+urlencode({'jurisdiction':'TO','address':query})+'#search'
+        cards=''.join('<article class="card"><h2>'+h(r['name'])+'</h2><p>'+h(r['address'])+'</p><p>Latest published date: '+h(r['latest_date'])+' · '+h(' / '.join(r['latest_statuses']))+'</p><p>'+str(len(r['groups']))+' date/status groups in this capture. These are not necessarily separate inspection visits.</p><a href="'+h(tool['url']+'?'+urlencode({'jurisdiction':'TO','id':r['id']}))+'#search">Read the captured timeline</a></article>' for r in rows[:30])
+        body='<h1>'+h(title)+'</h1><p>'+str(len(rows))+' establishments in Toronto’s DineSafe download'+(' whose address contains “'+h(query)+'”' if query else '')+'.</p><p class="notice">Statuses describe published inspections, not conditions today. Pass, Conditional Pass, Closed and Temporarily Not Operating retain Toronto’s meanings. A past Closed notice does not establish that a restaurant is closed now.</p><h2>Latest recorded status in this selection</h2><ul>'+''.join('<li>'+h(k)+': '+str(v)+' establishments</li>' for k,v in sorted(counts.items()))+'</ul><p>An establishment with multiple statuses on its latest date appears in each applicable count.</p><a href="'+h(search)+'">Search all '+str(len(rows))+' matching establishments</a><p>Showing the first '+str(min(30,len(rows)))+' names alphabetically; use the search for the rest.</p>'+cards
+        body+='<h2>Source and dates</h2><p>City of Toronto, DineSafe. Open Government Licence – Toronto. Resource updated '+h(capture['source_updated'] or 'date not supplied')+'; retrieved '+h(capture['checked_at'])+'. Inspection dates in the citywide capture: '+h(capture['date_min'])+' to '+h(capture['date_max'])+'. This is the current downloadable window, not a complete lifetime history. CoolCode groups observation rows by date and status and preserves all findings and outcomes.</p><p><a href="'+PAGE+'">Dataset and licence</a> · <a href="'+OFFICIAL+'">Official DineSafe lookup and definitions</a></p><p><a href="https://coolcode.ca/waternotice/">Water Notice</a> · <a href="https://coolcode.ca/field-notes/provincial-records-without-false-equivalence/">How to compare provincial records</a> · <a href="../../">Nova Scotia and Toronto search</a></p>'
+        url='https://coolcode.ca'+tool['url']+'guides/'+slug+'/'
+        page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · Inspection Trail</title><meta name="description" content="'+h(str(len(rows))+' Toronto establishments with dated food inspection histories, source wording and official links in '+label,quote=True)+'"><link rel="canonical" href="'+url+'"><link rel="stylesheet" href="../../style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">Inspection Trail</a><p>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></header><main>'+body+'</main></body></html>'
+        (folder/'index.html').write_text(page);urls.append(url);links.append('<li><a href="./guides/'+slug+'/">'+h(label)+'</a> · '+str(len(rows))+' establishments</li>')
+    main=stage/'index.html';main.write_text(main.read_text().replace('<!-- toronto-guides -->','<ul>'+''.join(links)+'</ul>').replace('<!-- toronto-count -->',f'{len(records):,}'))
+    (stage/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+h(u)+'</loc></url>' for u in urls)+'</urlset>')

@@ -26,6 +26,8 @@ def search(query):
     reports={i:read(urllib.parse.urljoin(URL,'Details.aspx?Id1='+i)) for i in ids[:query.get('capture_reports',3)]}
     return {'query':query,'html':result,'reports':reports}
 if __name__=='__main__':
+    from toronto import refresh as refresh_toronto
+    refresh_toronto()
     config=json.loads((ROOT/'web/config.json').read_text());payload={'checked_at':datetime.now(timezone.utc).isoformat(),'captures':[search(q) for q in config['starter_queries']]}
     result=subprocess.run(['node',str(ROOT/'scripts/normalize.mjs')],input=json.dumps(payload),text=True,capture_output=True)
     if result.returncode:raise ValueError(result.stderr)

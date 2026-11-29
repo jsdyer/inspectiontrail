@@ -1,12 +1,15 @@
 {
   "id": "inspectiontrail",
   "title": "Inspection Trail",
-  "description": "Search Nova Scotia food inspection histories, dated findings, remedies and boil-water advisory timelines.",
+  "description": "Search Nova Scotia and Toronto food inspection histories, dated findings and enforcement outcomes with original source terminology.",
   "category": "places",
   "tags": [
     "food",
     "inspections",
-    "Nova Scotia"
+    "Nova Scotia",
+    "Toronto",
+    "DineSafe",
+    "Ontario"
   ],
   "icon": "file-check-2",
   "url": "/inspectiontrail/",
@@ -15,7 +18,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Nova Scotia official inspection searches and selected dated starter captures.",
+    "detail": "Live Nova Scotia reports plus daily Toronto DineSafe downloads; original dates, findings, remedies and enforcement wording.",
     "cadence": "Daily starter checks; live on demand"
   }
 }

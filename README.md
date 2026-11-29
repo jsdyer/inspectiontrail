@@ -1,8 +1,10 @@
 # Inspection Trail
 
-[Open Inspection Trail](https://coolcode.ca/inspectiontrail/) to search Nova Scotia food-establishment inspection histories, view dated findings with their remedies, and keep a local watchlist. No account or API key is required.
+[Open Inspection Trail](https://coolcode.ca/inspectiontrail/) to search Nova Scotia and Toronto food-establishment inspection histories, view dated findings with their remedies, and keep a local watchlist. No account or API key is required.
 
 <!-- coolcode:guide -->
+Choose Toronto for local search of the dated citywide DineSafe download, including every published observation, original status, severity and enforcement outcome. Use any name or street, open a timeline, save a search or download a report. Source updates and retrieval times are shown separately. The latest recorded status is historical, not a determination of current conditions. Toronto street guides contain real captured results and are included in the project sitemap.
+
 Search any establishment name, community or street, or use the province’s current/past-year closure and warning searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 results; refine the query for more precise coverage. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates.
 
 Each report retains the province’s inspection dates, status wording, findings and required remedies. Boil-water advisory issue and removal dates are displayed separately. A historical “Deficient” entry does not mean that finding remains unresolved today; no hygiene score, safety rating or present-day health conclusion is inferred. Read the original source and its definitions when interpreting a report.
@@ -10,7 +12,17 @@ Each report retains the province’s inspection dates, status wording, findings 
 “Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result.
 <!-- /coolcode:guide -->
 
-## Public source and limitations
+## Toronto source and limitations
+
+Toronto uses the daily [DineSafe open dataset](https://open.toronto.ca/dataset/dinesafe/) under the Open Government Licence – Toronto. The importer selects the current `Dinesafe.csv` resource explicitly, rather than the older trademark-named resources. Missing columns, duplicate observation IDs and unexpectedly small captures fail validation before replacing the previous capture. Publisher resource timestamp, retrieval timestamp, source-row SHA-256 and observed date range are stored separately in `web/data/toronto-status.json`.
+
+The source has one row per published observation, with no inspection-visit ID. Grouping by establishment, date and status is for display only. Same-day different statuses are all preserved. The downloadable window is not a complete lifetime history. `None` outcome fields mean no outcome supplied, not that a problem was resolved. A previous closure does not mean an establishment remains closed. Address text is retained from the source.
+
+The offline builder creates a search index, content-addressed report chunks and Toronto/street guides from the same capture. Configure additional streets in `web/config.json` under `toronto_streets`; these presets do not limit search. Toronto queries run locally; only static files and the aggregate tool counter are requested. Saved watchlists use existing namespaced storage, with `TO:` identifiers so old Nova Scotia saves remain usable.
+
+Refresh both jurisdictions with `python3 scripts/refresh.py`, or Toronto only with `python3 scripts/toronto.py`. Run all checks below, commit source/config/data and push main to publish through the existing Pages workflow. Its daily collection now refreshes both jurisdictions. Toronto has a separate daily probe at `/inspectiontrail/data/toronto-status.json` (`checked_at`, `record_count`); the original Nova Scotia probe keeps its original meaning. History remains available in Git commits.
+
+## Nova Scotia source and limitations
 
 - [Nova Scotia Food Establishment Inspection Reports](https://www.novascotia.ca/food-establishment-inspection-reports)
 - [Official search](https://novascotia.ca/nse/food-protection/reports/Request.aspx)
@@ -61,3 +73,7 @@ Builds are offline; collection uses only Python and Node standard libraries. Tes
 `.github/workflows/pages.yml` runs at **09:31 UTC daily**, on main changes and manual dispatch. Collection step: **Refresh official inspection starter captures**. The separate schedule guard allowlists `pages.yml` and itself. Small probe `https://coolcode.ca/inspectiontrail/data/status.json` has `checked_at` (successful full configured capture, 36-hour tolerance) and `record_count` (captured full establishment reports, not all establishments or inspections). No dispatch inputs or API keys are required. Grant the independent watchdog’s existing GitHub App access to this repo and register that collector and probe centrally.
 
 Follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md) for catalogue, guide, sitemap, repository audit, Worker deployment and watchdog integration.
+
+## Commit and publication identity
+
+Push changes directly to this repository; never substitute a ZIP handoff. Use `911357+jsdyer@users.noreply.github.com` for both author and committer on human commits, verify both fields before pushing, and keep the authorized GitHub CLI login configured. Bot refresh commits retain their GitHub Actions noreply identity.

@@ -27,5 +27,47 @@
       "mode": "current-closures",
       "capture_reports": 5
     }
+  ],
+  "toronto_streets": [
+    {
+      "slug": "danforth",
+      "label": "Danforth Avenue",
+      "query": "Danforth"
+    },
+    {
+      "slug": "queen",
+      "label": "Queen Street",
+      "query": "Queen "
+    },
+    {
+      "slug": "bloor",
+      "label": "Bloor Street",
+      "query": "Bloor"
+    },
+    {
+      "slug": "yonge",
+      "label": "Yonge Street",
+      "query": "Yonge"
+    },
+    {
+      "slug": "eglinton",
+      "label": "Eglinton Avenue",
+      "query": "Eglinton"
+    },
+    {
+      "slug": "king",
+      "label": "King Street",
+      "query": "King "
+    },
+    {
+      "slug": "spadina",
+      "label": "Spadina Avenue",
+      "query": "Spadina"
+    },
+    {
+      "slug": "st-clair",
+      "label": "St. Clair Avenue",
+      "query": "St Clair"
+    }
   ]
 }
