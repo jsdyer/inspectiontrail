@@ -9,5 +9,23 @@
   "row_count": 129845,
   "record_count": 20495,
   "date_min": "2023-11-10",
-  "date_max": "2026-11-28"
+  "date_max": "2026-11-28",
+  "shards": [
+    "toronto-capture/0.json",
+    "toronto-capture/1.json",
+    "toronto-capture/2.json",
+    "toronto-capture/3.json",
+    "toronto-capture/4.json",
+    "toronto-capture/5.json",
+    "toronto-capture/6.json",
+    "toronto-capture/7.json",
+    "toronto-capture/8.json",
+    "toronto-capture/9.json",
+    "toronto-capture/a.json",
+    "toronto-capture/b.json",
+    "toronto-capture/c.json",
+    "toronto-capture/d.json",
+    "toronto-capture/e.json",
+    "toronto-capture/f.json"
+  ]
 }

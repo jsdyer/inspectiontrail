@@ -56,10 +56,21 @@ def refresh(cache=None):
     if len(records)<1000: raise ValueError('DineSafe capture unexpectedly small; previous capture retained')
     now=datetime.now(timezone.utc).isoformat()
     capture={'schema':1,'checked_at':now,'source_updated':source.get('last_modified'), 'source':PAGE,'download_url':source['url'],'licence':'Open Government Licence – Toronto','sha256':hashlib.sha256(raw).hexdigest(),'row_count':len(rows),'record_count':len(records),'date_min':min(r['inspectionDate'] for r in rows),'date_max':max(r['inspectionDate'] for r in rows),'records':records}
-    dest=ROOT/'web/data/toronto.json';tmp=dest.with_suffix('.tmp');tmp.write_text(json.dumps(capture,ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(dest)
+    write_capture(capture)
     (ROOT/'web/data/toronto-status.json').write_text(json.dumps({k:v for k,v in capture.items() if k!='records'},indent=2)+'\n')
     print('Toronto:',len(records),'establishments;',len(rows),'published observation rows')
     return capture
+
+def write_capture(capture):
+    # Stable buckets keep daily commits small and avoid a single 50+ MB source file.
+    folder=ROOT/'web/data/toronto-capture';folder.mkdir(exist_ok=True)
+    buckets={format(i,'x'):[] for i in range(16)}
+    for row in capture['records']:buckets[hashlib.sha256(row['id'].encode()).hexdigest()[0]].append(row)
+    for key,rows in buckets.items():
+        target=folder/(key+'.json');temporary=target.with_suffix('.tmp')
+        temporary.write_text('[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':'))for r in rows)+'\n]\n');temporary.replace(target)
+    capture['shards']=['toronto-capture/'+k+'.json'for k in sorted(buckets)]
+
 
 if __name__=='__main__':
     import argparse

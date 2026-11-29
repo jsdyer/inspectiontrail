@@ -9,16 +9,21 @@ def folded(value): return unicodedata.normalize('NFKD',value).encode('ascii','ig
 def encode(value): return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 
 def build_toronto(stage,tool):
-    path=stage/'data/toronto.json'
-    if not path.exists(): raise ValueError('Missing validated Toronto capture')
-    capture=json.loads(path.read_text());records=capture['records'];index=[]
+    capture=json.loads((stage/'data/toronto-status.json').read_text());records=[];index=[]
+    for shard in capture['shards']:
+        if not re.fullmatch(r'toronto-capture/[a-f0-9]\.json',shard):raise ValueError('Invalid capture shard')
+        records.extend(json.loads((stage/'data'/shard).read_text()))
+    records.sort(key=lambda r:(r['name'].casefold(),r['id']))
+    if len(records)!=capture['record_count']:raise ValueError('Toronto capture count mismatch')
     chunks=stage/'data/toronto';chunks.mkdir(exist_ok=True)
     for start in range(0,len(records),100):
         rows=records[start:start+100];payload=encode(rows);key=hashlib.sha256(payload.encode()).hexdigest()[:20]
         (chunks/(key+'.json')).write_text(payload)
         index.extend({k:r[k] for k in ['id','name','address','latest_date','latest_statuses']}|{'chunk':key} for r in rows)
     meta={k:v for k,v in capture.items() if k!='records'}
-    (stage/'data/toronto-index.json').write_text(encode(meta|{'records':index}));path.unlink()
+    (stage/'data/toronto-index.json').write_text(encode(meta|{'records':index}))
+    import shutil
+    shutil.rmtree(stage/'data/toronto-capture')
     config=json.loads((stage/'config.json').read_text())
     guides=[('toronto','Toronto',records,'')]
     for item in config['toronto_streets']:
