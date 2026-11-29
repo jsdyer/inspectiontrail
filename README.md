@@ -1,5 +1,7 @@
 # Inspection Trail
 
+Toronto address display omits a literal `None` missing-unit placeholder immediately before a postal code. The unchanged address is retained as `source_address` in the downloadable report data; source captures and inspection wording are preserved.
+
 [Open Inspection Trail](https://coolcode.ca/inspectiontrail/) to search Nova Scotia and Toronto food-establishment inspection histories, view dated findings with their remedies, and keep a local watchlist. No account or API key is required.
 
 <!-- coolcode:guide -->

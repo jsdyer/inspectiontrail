@@ -8,12 +8,20 @@ from toronto import PAGE, OFFICIAL
 def folded(value): return unicodedata.normalize('NFKD',value).encode('ascii','ignore').decode().lower()
 def encode(value): return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 
+def display_address(value):
+    # The source appends a literal missing-unit placeholder before postal codes.
+    # Keep every other occurrence and retain the unchanged source value in details.
+    return re.sub(r'\s+None(?=\s+[A-Z]\d[A-Z]\s*\d[A-Z]\d\s*$)', '', value)
+
 def build_toronto(stage,tool):
     capture=json.loads((stage/'data/toronto-status.json').read_text());records=[];index=[]
     for shard in capture['shards']:
         if not re.fullmatch(r'toronto-capture/[a-f0-9]\.json',shard):raise ValueError('Invalid capture shard')
         records.extend(json.loads((stage/'data'/shard).read_text()))
     records.sort(key=lambda r:(r['name'].casefold(),r['id']))
+    for record in records:
+        record['source_address'] = record['address']
+        record['address'] = display_address(record['address'])
     if len(records)!=capture['record_count']:raise ValueError('Toronto capture count mismatch')
     chunks=stage/'data/toronto';chunks.mkdir(exist_ok=True)
     for start in range(0,len(records),100):
