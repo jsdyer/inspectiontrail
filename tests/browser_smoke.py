@@ -20,6 +20,10 @@ def main():
     page.route('**/assets/tool-metrics.js',lambda route:route.fulfill(status=200,body=''))
     page.route('https://tile.openstreetmap.org/**',lambda route:route.abort())
     page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/');page.locator('.card').first.wait_for()
+    page.get_by_role('link',name='Checking a packaged food for a recall?').click()
+    guide=page.locator('#packaged-food')
+    assert guide.get_by_role('link',name='search Canadian Food Inspection Agency notices in Recall Radar').get_attribute('href')=='https://coolcode.ca/recallradar/?issuer=CFIA#search-title'
+    assert '8 902550 003475' in guide.inner_text()
     page.locator('.card').first.get_by_role('button',name='Read inspection history',exact=True).click()
     page.locator('.report').first.wait_for();assert 'Inspected' in page.locator('.report').first.inner_text()
     page.locator('.card').first.get_by_role('button',name='Watch establishment',exact=True).click()
@@ -42,6 +46,10 @@ def main():
     page.wait_for_function("document.querySelector('#status').textContent.startsWith('Toronto capture')")
     page.locator('#query').fill('cafe');page.locator('#submit').click()
     page.wait_for_function("document.querySelector('#status').textContent.startsWith('Toronto capture')")
+    page.get_by_role('link',name='Checking a packaged food for a recall?').click()
+    guide=page.locator('#packaged-food')
+    assert guide.get_by_role('link',name='search Canadian Food Inspection Agency notices in Recall Radar').get_attribute('href')=='https://coolcode.ca/recallradar/?issuer=CFIA#search-title'
+    assert '8 902550 003475' in guide.inner_text()
     page.locator('.card').first.get_by_role('button',name='Read inspection history',exact=True).click()
     page.get_by_role('heading',name='Toronto DineSafe timeline').wait_for()
     assert 'Published severity' in page.locator('.report').inner_text() or 'No enforcement outcome' in page.locator('.report').inner_text()
