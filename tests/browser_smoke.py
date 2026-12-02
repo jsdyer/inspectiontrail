@@ -34,6 +34,7 @@ def main():
     page.locator('#query').fill('Any New Cafe');page.locator('#town').fill('');page.locator('#submit').click()
     page.get_by_role('heading',name='<img src=x onerror=alert(1)> New Cafe').wait_for()
     assert page.locator('#results img').count()==0
+    assert '1 establishment ·' in page.locator('#status').inner_text()
     page.route('**/api/inspectiontrail/search?**',lambda route:route.fulfill(status=502,json={'error':{'message':'The provincial source is unavailable.'}}))
     page.locator('#query').fill('Another Cafe');page.locator('#submit').click()
     page.wait_for_function("document.querySelector('#status').textContent.includes('previous results')")
