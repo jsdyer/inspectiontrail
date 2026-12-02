@@ -10,7 +10,7 @@ function setFields(q){$('jurisdiction').value=q.jurisdiction||'NS';setJurisdicti
 async function api(kind,query,id){const response=await fetch(config.api_base+'/api/inspectiontrail/'+kind+'?'+parameters(query,id),{signal:AbortSignal.timeout(40000)});const body=await response.json();if(!response.ok)throw new Error(body.error?.message||'The provincial source is unavailable. Try the official search.');if(!body.data||!body.fetched_at)throw new Error('The search returned an unexpected response.');return body;}
 function reportView(report,sourceDate,checkedAt){const box=el('div',undefined,'report');box.append(el('h3','Inspection history'),el('p','Source edition: '+sourceDate+' · Retrieved '+checkedAt,'small'));
   if(report.advisories.length){box.append(el('h3','Boil-water advisory history'));for(const a of report.advisories)box.append(el('p',advisoryLabel(a),'timeline'));}else box.append(el('p','No boil-water advisory rows published in this report.','small'));
-  for(const item of report.inspections){const section=el('section',undefined,'timeline');section.append(el('h3','Inspected '+item.date));if(item.annotation)section.append(el('p',item.annotation));section.append(el('p',item.summary));for(const finding of item.findings){const block=el('div',undefined,'finding');block.append(el('strong',finding.status+' · at this inspection'),el('p',finding.finding),el('strong','Required remedy'),el('p',finding.remedy));section.append(block);}box.append(section);}
+  for(const item of report.inspections){const section=el('section',undefined,'timeline');section.dataset.inspectionDate=item.date;section.append(el('h3','Inspected '+item.date));if(item.annotation)section.append(el('p',item.annotation));section.append(el('p',item.summary));for(const finding of item.findings){const block=el('div',undefined,'finding');block.append(el('strong',finding.status+' · at this inspection'),el('p',finding.finding),el('strong','Required remedy'),el('p',finding.remedy));section.append(block);}box.append(section);}
   const download=el('button','Download this dated report','quiet');download.addEventListener('click',()=>{const blob=new Blob([reportText(report,sourceDate,checkedAt)],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='inspectiontrail-'+report.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});box.append(download);return box;
 }
 function render(data,query,checkedAt,kind,reports={}){$('results').replaceChildren();$('status').textContent=kind+' · '+data.total+' establishments · Province’s upload: '+data.source_updated+' · Retrieved: '+checkedAt+(data.truncated?' · Showing first 200; refine your search.':'');
@@ -26,7 +26,58 @@ function starter(c){generation++;$('submit').disabled=false;history.replaceState
 $('search').addEventListener('submit',async event=>{event.preventDefault();const q=fields();if(q.jurisdiction==='TO'){await searchToronto(q);return;}if(q.mode==='search'&&Math.max(q.q.length,q.town.length,q.address.length)<2){$('status').textContent='Enter at least two characters of a name, community or street.';return;}const token=++generation;$('submit').disabled=true;$('status').textContent='Searching the official provincial reports…';try{const result=await api('search',q);if(token===generation)render(result.data,q,result.fetched_at,'Live search');}catch(error){if(token===generation)$('status').textContent=error.message+' The previous results below are unchanged.';}finally{$('submit').disabled=false;}});
 $('show-saved').addEventListener('click',()=>{generation++;$('results').replaceChildren();$('status').textContent=watch.length+' watched establishments · saved on this device';for(const item of watch){const card=el('article',undefined,'card'),button=el('button','Run saved search');card.append(el('h2',item.name),el('p',item.address),button);button.addEventListener('click',()=>{setFields(item.query);$('search').requestSubmit();});$('results').append(card);}if(!watch.length)$('results').append(el('p','Choose “Watch establishment” on a search result to save it here.'));});
 $('clear-saved').addEventListener('click',()=>{watch=[];persist();$('show-saved').click();});
-try{[config,snapshot]=await Promise.all([fetch('./config.json').then(r=>r.json()),fetch('./data/latest.json').then(r=>r.json())]);for(const c of snapshot.captures){const button=el('button',c.query.label,'quiet');button.addEventListener('click',()=>starter(c));$('starters').append(button);}const u=new URL(location.href);if(u.searchParams.get('jurisdiction')==='TO'){const q={jurisdiction:'TO',q:u.searchParams.get('q')||'',address:u.searchParams.get('address')||'',id:u.searchParams.get('id')||''};setFields(q);await searchToronto(q);}else starter(snapshot.captures[0]);}catch{$('status').textContent='The starter capture could not load. Reload the page or use the official provincial search linked below.';}
+function openCaptured(params, query) {
+  const id = params.get('capture');
+  const capture = snapshot.captures.find(item => Object.hasOwn(item.reports, id));
+  if (!capture) {
+    setFields(query);
+    $('status').textContent = 'This example is outside the current capture. Run the search to look up its latest provincial report.';
+    return;
+  }
+  const report = capture.reports[id];
+  setFields(capture.query);
+  render({...capture, total: 1, truncated: false, establishments: [report]}, capture.query,
+         snapshot.checked_at, 'Selected captured history', capture.reports);
+  const card = $('results').querySelector('.card');
+  card.querySelector('button[aria-expanded]').click();
+  const visit = params.get('visit');
+  const matching = [...card.querySelectorAll('[data-inspection-date]')].filter(section => section.dataset.inspectionDate === visit);
+  const target = matching[Number(params.get('entry') || 0)] || card.querySelector('.report');
+  if (visit && !matching.length) {
+    $('status').append(' The linked date is outside the current capture.');
+  }
+  target.tabIndex = -1;
+  target.focus({preventScroll: true});
+  target.scrollIntoView({block: 'start'});
+}
+
+try {
+  [config, snapshot] = await Promise.all([
+    fetch('./config.json').then(r => r.json()),
+    fetch('./data/latest.json').then(r => r.json())
+  ]);
+  for (const capture of snapshot.captures) {
+    const button = el('button', capture.query.label, 'quiet');
+    button.addEventListener('click', () => starter(capture));
+    $('starters').append(button);
+  }
+  const params = new URL(location.href).searchParams;
+  if (params.get('jurisdiction') === 'TO') {
+    const q = {jurisdiction: 'TO', q: params.get('q') || '', address: params.get('address') || '', id: params.get('id') || ''};
+    setFields(q);
+    await searchToronto(q);
+  } else if (params.get('jurisdiction') === 'NS' && (params.has('capture') || params.get('lookup') === '1')) {
+    const query = {jurisdiction: 'NS', mode: 'search', q: (params.get('q') || '').slice(0,120),
+                   town: (params.get('town') || '').slice(0,100), address: (params.get('address') || '').slice(0,120)};
+    if (params.has('capture')) openCaptured(params, query);
+    else {
+      setFields(query);
+      $('search').requestSubmit();
+    }
+  } else starter(snapshot.captures[0]);
+} catch {
+  $('status').textContent = 'The starter capture could not load. Reload the page or use the official provincial search linked below.';
+}
 
 function setJurisdiction(){const toronto=$('jurisdiction').value==='TO';$('town').disabled=toronto;$('mode').disabled=toronto;$('submit').textContent=toronto?'Search Toronto capture':'Search official reports';}
 $('jurisdiction').addEventListener('change',()=>{setJurisdiction();if($('jurisdiction').value==='TO'){setFields({jurisdiction:'TO'});searchToronto(fields());}else starter(snapshot.captures[0]);});

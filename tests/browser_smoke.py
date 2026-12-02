@@ -55,6 +55,35 @@ def main():
     assert 'Published severity' in page.locator('.report').inner_text() or 'No enforcement outcome' in page.locator('.report').inner_text()
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
     page.screenshot(path=str(screenshots/'toronto-mobile.png'),full_page=True)
+    page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/guides/nova-scotia/')
+    picker=page.locator('#datebook-establishment')
+    assert picker.is_visible()
+    history=page.locator('.est-history:visible')
+    assert history.count()==1
+    calendar=history.locator('.visit-cell[href]')
+    calendar.first.click()
+    assert calendar.first.get_attribute('aria-current')=='true'
+    entry=history.locator('.visit-group:visible a').first
+    date=entry.inner_text()
+    establishment=history.locator('h3').first.inner_text()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.screenshot(path=str(screenshots/'nova-scotia-mobile.png'))
+    entry.click()
+    page.wait_for_function("document.activeElement.hasAttribute('data-inspection-date')")
+    assert page.evaluate('document.activeElement.dataset.inspectionDate')==date
+    assert page.get_by_role('heading',name=establishment,exact=True).is_visible()
+    page.go_back()
+    assert page.locator('.visit-cell[aria-current]').count()==1
+    page.locator('input[name=q]').fill('Any New Cafe')
+    page.route('**/api/inspectiontrail/search?**',lambda route:route.fulfill(status=200,json=payload))
+    page.get_by_role('button',name='Search provincial reports').click()
+    page.get_by_role('heading',name='<img src=x onerror=alert(1)> New Cafe').wait_for()
+    static=browser.new_page(java_script_enabled=False,viewport={'width':320,'height':700})
+    static.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/guides/nova-scotia/')
+    assert static.locator('.est-history:visible').count()>0
+    assert static.get_by_role('link',name='open Nova Scotia’s official food inspection search').is_visible()
+    assert static.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    static.close()
     assert not errors,errors;browser.close()
    print('Browser task, persistence, safe text, source failures and mobile layout passed')
   finally:server.shutdown()

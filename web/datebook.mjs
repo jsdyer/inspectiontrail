@@ -1,0 +1,50 @@
+const search = document.querySelector('.ns-lookup');
+search.hidden = false;
+search.addEventListener('submit', event => {
+  const query = search.elements.q;
+  if (Math.max(query.value.trim().length, search.elements.town.value.trim().length) < 2) {
+    event.preventDefault();
+    query.setCustomValidity('Enter at least two letters in the name or community.');
+    query.reportValidity();
+    query.setCustomValidity('');
+  }
+});
+
+const select = document.querySelector('#datebook-establishment');
+const histories = [...document.querySelectorAll('.est-history')];
+
+function selectEntry(fragment) {
+  const target = document.getElementById(fragment);
+  const selected = target?.closest('.est-history') || histories[0];
+  if (!selected) return;
+  select.value = selected.id;
+  for (const history of histories) history.hidden = history !== selected;
+  const months = [...selected.querySelectorAll('.visit-group')];
+  const active = months.includes(target) ? target : months[0];
+  for (const month of months) month.hidden = month !== active;
+  for (const link of selected.querySelectorAll('.visit-cell[href]')) {
+    if (link.hash === '#' + active?.id) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+function navigate(fragment) {
+  if (location.hash !== '#' + fragment) history.pushState(null, '', '#' + fragment);
+  selectEntry(fragment);
+}
+if (histories.length) {
+  document.querySelector('.datebook-controls').hidden = false;
+  select.addEventListener('change', () => navigate(select.value));
+  document.querySelector('.datebook').addEventListener('click', event => {
+    const link = event.target.closest('.visit-cell[href]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(link.hash.slice(1));
+    const month = document.getElementById(link.hash.slice(1));
+    month.tabIndex = -1;
+    month.focus();
+  });
+  window.addEventListener('hashchange', () => selectEntry(location.hash.slice(1)));
+  window.addEventListener('popstate', () => selectEntry(location.hash.slice(1)));
+  selectEntry(location.hash.slice(1));
+}

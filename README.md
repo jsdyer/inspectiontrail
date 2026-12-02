@@ -5,6 +5,8 @@ Toronto address display omits a literal `None` missing-unit placeholder immediat
 [Open Inspection Trail](https://coolcode.ca/inspectiontrail/) to search Nova Scotia and Toronto food-establishment inspection histories, view dated findings with their remedies, and keep a local watchlist. No account or API key is required.
 
 <!-- coolcode:guide -->
+In the Nova Scotia restaurant inspection guide, choose a captured establishment and month to open its source-dated entry. The calendar counts published report entries per month and retains separate entries on the same date. Use the provincial lookup to search beyond the selected histories.
+
 Choose Toronto for local search of the dated citywide DineSafe download, including every published observation, original status, severity and enforcement outcome. Use any name or street, open a timeline, save a search or download a report. Source updates and retrieval times are shown separately. The latest recorded status is historical, not a determination of current conditions. Toronto street guides contain real captured results and are included in the project sitemap. The packaged-food guide uses a dated CFIA example to show where the UPC and best-before date appear in a federal recall.
 
 Search any establishment name, community or street, or use the province’s current/past-year closure and warning searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 results; refine the query for more precise coverage. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates.
@@ -13,6 +15,10 @@ Each report retains the province’s inspection dates, status wording, findings 
 
 “Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result.
 <!-- /coolcode:guide -->
+
+## Nova Scotia inspection calendar
+
+The [Nova Scotia restaurant inspection guide](https://coolcode.ca/inspectiontrail/guides/nova-scotia/) is generated from the saved provincial reports with every build. Choose an address, select a month, then open a specific source entry in Inspection Trail. A dot marks a month with no entry in this capture. Only the explicit lookup form sends a new search. With JavaScript disabled, all calendars and dates remain available alongside the official provincial search. Adding starter queries as described below also expands the calendar when the next validated capture contains matching histories.
 
 ## Toronto source and limitations
 

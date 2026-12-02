@@ -1,7 +1,7 @@
 {
   "id": "inspectiontrail",
   "title": "Inspection Trail",
-  "description": "Search Nova Scotia and Toronto food inspection histories, dated findings and enforcement outcomes with original source terminology.",
+  "description": "Find Nova Scotia restaurant inspection reports and Toronto DineSafe records by name or address, then read dated findings and required remedies.",
   "category": "places",
   "tags": [
     "food",
@@ -9,7 +9,9 @@
     "Nova Scotia",
     "Toronto",
     "DineSafe",
-    "Ontario"
+    "Ontario",
+    "restaurant inspection reports",
+    "food establishment lookup"
   ],
   "icon": "file-check-2",
   "url": "/inspectiontrail/",

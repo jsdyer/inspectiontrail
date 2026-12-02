@@ -37,7 +37,7 @@ def build_toronto(stage,tool):
     for item in config['toronto_streets']:
         rows=[r for r in records if folded(item['query']) in folded(r['address'])]
         if rows:guides.append(('toronto-'+item['slug'],item['label']+', Toronto',rows,item['query']))
-    urls=['https://coolcode.ca'+tool['url']];links=[]
+    links=[]
     for slug,label,rows,query in guides:
         folder=stage/'guides'/slug;folder.mkdir(parents=True)
         title='Food inspection histories: '+label
@@ -48,6 +48,5 @@ def build_toronto(stage,tool):
         body+='<h2>Source and dates</h2><p>City of Toronto, DineSafe. Open Government Licence – Toronto. Resource updated '+h(capture['source_updated'] or 'date not supplied')+'; retrieved '+h(capture['checked_at'])+'. Inspection dates in the citywide capture: '+h(capture['date_min'])+' to '+h(capture['date_max'])+'. This is the current downloadable window, not a complete lifetime history. CoolCode groups observation rows by date and status and preserves all findings and outcomes.</p><p><a href="'+PAGE+'">Dataset and licence</a> · <a href="'+OFFICIAL+'">Official DineSafe lookup and definitions</a></p><p><a href="../../#packaged-food">How to check the UPC and date code on a packaged food</a> · <a href="https://coolcode.ca/waternotice/">Water Notice</a> · <a href="https://coolcode.ca/field-notes/provincial-records-without-false-equivalence/">How to compare provincial records</a> · <a href="../../">Nova Scotia and Toronto search</a></p>'
         url='https://coolcode.ca'+tool['url']+'guides/'+slug+'/'
         page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · Inspection Trail</title><meta name="description" content="'+h(str(len(rows))+' Toronto establishments with dated food inspection histories, source wording and official links in '+label,quote=True)+'"><link rel="canonical" href="'+url+'"><link rel="stylesheet" href="../../style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">Inspection Trail</a><p>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></header><main>'+body+'</main></body></html>'
-        (folder/'index.html').write_text(page);urls.append(url);links.append('<li><a href="./guides/'+slug+'/">'+h(label)+'</a> · '+str(len(rows))+' establishments</li>')
+        (folder/'index.html').write_text(page);links.append('<li><a href="./guides/'+slug+'/">'+h(label)+'</a> · '+str(len(rows))+' establishments</li>')
     main=stage/'index.html';main.write_text(main.read_text().replace('<!-- toronto-guides -->','<ul>'+''.join(links)+'</ul>').replace('<!-- toronto-count -->',f'{len(records):,}'))
-    (stage/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+h(u)+'</loc></url>' for u in urls)+'</urlset>')

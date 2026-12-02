@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 from search_metadata import add_search_metadata
 from collection import build_collection
+from nova_scotia_pages import build_nova_scotia
 from toronto_pages import build_toronto
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,17 +57,14 @@ def version_assets(stage):
             digest.update(path.read_bytes())
     version = digest.hexdigest()[:16]
 
-    def local_reference(match):
-        quote, relative = match.group(1), match.group(2)
-        target = stage / relative.removeprefix("./")
-        if target.is_file() and target.suffix in {".mjs", ".css", ".json"}:
-            return f"{quote}{relative}?v={version}{quote}"
-        return match.group(0)
-
-    # Version imports and config fetches together, so an updated app never imports
-    # a still-fresh cached module from the previous release.
-    references = re.compile(r"([\"'])(\./[^\"'?]+)\1")
-    for path in [stage / "index.html", *stage.glob("*.mjs")]:
+    references = re.compile(r'''(["'])(\.{1,2}/[^"'?]+)\1''')
+    for path in [*stage.rglob("*.html"), *stage.glob("*.mjs")]:
+        def local_reference(match):
+            quote, relative = match.group(1), match.group(2)
+            target = (path.parent / relative).resolve()
+            if target.is_relative_to(stage) and target.is_file() and target.suffix in {".mjs", ".css", ".json"}:
+                return f"{quote}{relative}?v={version}{quote}"
+            return match.group(0)
         path.write_text(references.sub(local_reference, path.read_text(encoding="utf-8")), encoding="utf-8")
     return version
 
@@ -107,6 +105,7 @@ def build(root=ROOT):
         page = add_search_metadata(page, tool)
         index.write_text(page, encoding="utf-8")
         build_toronto(stage, tool)
+        build_nova_scotia(stage, tool)
         build_collection(stage,tool)
         version_assets(stage)
         (stage / ".nojekyll").touch()

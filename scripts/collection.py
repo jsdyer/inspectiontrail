@@ -5,8 +5,8 @@ import re
 import xml.etree.ElementTree as ET
 from search_metadata import add_search_metadata
 FOLDER='guides'
-TITLE='Toronto food inspection street guides'
-DESCRIPTION='Browse dated DineSafe records by street, retaining original inspection outcomes and source dates.'
+TITLE='Nova Scotia and Toronto food inspection guides'
+DESCRIPTION='Look up Nova Scotia restaurant inspection reports or explore dated Toronto DineSafe records by street.'
 def build_collection(stage,tool):
     directory=stage/FOLDER;pages=sorted(directory.glob('*/index.html'))
     if not pages:raise ValueError('No generated result pages for collection '+FOLDER)
@@ -20,4 +20,11 @@ def build_collection(stage,tool):
     url='https://coolcode.ca'+tool['url']+FOLDER+'/'
     (directory/'index.html').write_text(add_search_metadata(page,dict(tool,title=TITLE,description=DESCRIPTION,url=tool['url']+FOLDER+'/')))
     path=stage/'index.html';text=path.read_text();text=text.replace('</main>','<p><a href="./'+FOLDER+'/">Browse all '+h(TITLE.lower())+'</a></p></main>');path.write_text(text)
-    ns='http://www.sitemaps.org/schemas/sitemap/0.9';ET.register_namespace('',ns);tree=ET.parse(stage/'sitemap.xml');node=ET.SubElement(tree.getroot(),'{'+ns+'}url');ET.SubElement(node,'{'+ns+'}loc').text=url;tree.write(stage/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+    ET.register_namespace('', namespace)
+    sitemap = ET.Element('{' + namespace + '}urlset')
+    base = 'https://coolcode.ca' + tool['url']
+    for location in [base, url, *(url + page.parent.name + '/' for page in pages)]:
+        entry = ET.SubElement(sitemap, '{' + namespace + '}url')
+        ET.SubElement(entry, '{' + namespace + '}loc').text = location
+    ET.ElementTree(sitemap).write(stage / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
