@@ -2,9 +2,9 @@ const search = document.querySelector('.ns-lookup');
 search.hidden = false;
 search.addEventListener('submit', event => {
   const query = search.elements.q;
-  if (Math.max(query.value.trim().length, search.elements.town.value.trim().length) < 2) {
+  if (Math.max(...[query, search.elements.town, search.elements.address].map(field => field.value.trim().length)) < 2) {
     event.preventDefault();
-    query.setCustomValidity('Enter at least two letters in the name or community.');
+    query.setCustomValidity('Enter at least two characters in the name, community or street.');
     query.reportValidity();
     query.setCustomValidity('');
   }

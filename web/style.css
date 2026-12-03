@@ -44,3 +44,12 @@
   .ns-guide header, .ns-guide main { padding-left: 16px; padding-right: 16px; }
   .ns-lookup button { width: 100%; }
 }
+
+.lookup-header { padding-block: 1.2rem .35rem; }
+.lookup-header .eyebrow { margin-top: .8rem; text-transform: uppercase; }
+.lookup-header h1 { font-size: clamp(2rem, 5vw, 3.8rem); margin: .4rem 0 .7rem; }
+.lookup-header [data-coolcode-commitments], #ns-help { font-size: .92rem; }
+.lookup-main { padding-top: .4rem; }
+#ns-help { max-width: 75ch; }
+#examples summary { color: #215c49; text-decoration: underline; text-underline-offset: .18em; }
+#search { scroll-margin-top: 1rem; }

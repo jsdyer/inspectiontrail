@@ -20,6 +20,15 @@ def main():
     page.route('**/assets/tool-metrics.js',lambda route:route.fulfill(status=200,body=''))
     page.route('https://tile.openstreetmap.org/**',lambda route:route.abort())
     page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/');page.locator('.card').first.wait_for()
+    page.set_viewport_size({'width':320,'height':700})
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.locator('#query').bounding_box()['y'] < 700
+    page.set_viewport_size({'width':1280,'height':1000})
+    assert all(page.locator('#'+field).input_value()=='' for field in ['query','town','address'])
+    assert 'Saved example' in page.locator('#status').inner_text()
+    page.locator('#examples summary').click()
+    page.locator('#starters button').first.click()
+    assert any(page.locator('#'+field).input_value() for field in ['query','town','address']) or page.locator('#mode').input_value()!='search'
     page.get_by_role('link',name='Checking a packaged food for a recall?').click()
     guide=page.locator('#packaged-food')
     assert guide.get_by_role('link',name='search Canadian Food Inspection Agency notices in Recall Radar').get_attribute('href')=='https://coolcode.ca/recallradar/?issuer=CFIA#search-title'
@@ -75,9 +84,11 @@ def main():
     assert page.get_by_role('heading',name=establishment,exact=True).is_visible()
     page.go_back()
     assert page.locator('.visit-cell[aria-current]').count()==1
-    page.locator('input[name=q]').fill('Any New Cafe')
+    page.locator('input[name=address]').fill('Barrington')
     page.route('**/api/inspectiontrail/search?**',lambda route:route.fulfill(status=200,json=payload))
-    page.get_by_role('button',name='Search provincial reports').click()
+    with page.expect_request('**/api/inspectiontrail/search?**') as request:
+     page.get_by_role('button',name='Search provincial reports').click()
+    assert 'address=Barrington' in request.value.url
     page.get_by_role('heading',name='<img src=x onerror=alert(1)> New Cafe').wait_for()
     static=browser.new_page(java_script_enabled=False,viewport={'width':320,'height':700})
     static.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/guides/nova-scotia/')

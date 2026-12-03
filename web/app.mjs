@@ -22,7 +22,13 @@ function render(data,query,checkedAt,kind,reports={}){$('results').replaceChildr
       try{let report=reports[row.id],date=data.source_updated,retrieved=checkedAt;if(!report){const body=await api('report',query,row.id);report=body.data.report;date=body.data.source_updated;retrieved=body.fetched_at;}area.replaceChildren(reportView(report,date,retrieved));}catch(error){area.replaceChildren(el('p',error.message,'notice'));area.dataset.failed='true';open.setAttribute('aria-expanded','false');open.textContent='Retry inspection history';area.addEventListener('click',()=>{}, {once:true});setTimeout(()=>{if(open.getAttribute('aria-expanded')==='false')area.replaceChildren();},30000);}finally{open.disabled=false;}});
   }
 }
-function starter(c){generation++;$('submit').disabled=false;history.replaceState(null,'',location.pathname+location.hash);setFields(c.query);render(c,c.query,snapshot.checked_at,'Starter capture',c.reports);}
+function starter(c, fillForm=true) {
+  generation++;
+  $('submit').disabled=false;
+  history.replaceState(null,'',location.pathname+location.hash);
+  if (fillForm) setFields(c.query);
+  render(c,c.query,snapshot.checked_at,'Saved example · '+c.query.label,c.reports);
+}
 $('search').addEventListener('submit',async event=>{event.preventDefault();const q=fields();if(q.jurisdiction==='TO'){await searchToronto(q);return;}if(q.mode==='search'&&Math.max(q.q.length,q.town.length,q.address.length)<2){$('status').textContent='Enter at least two characters of a name, community or street.';return;}const token=++generation;$('submit').disabled=true;$('status').textContent='Searching the official provincial reports…';try{const result=await api('search',q);if(token===generation)render(result.data,q,result.fetched_at,'Live search');}catch(error){if(token===generation)$('status').textContent=error.message+' The previous results below are unchanged.';}finally{$('submit').disabled=false;}});
 $('show-saved').addEventListener('click',()=>{generation++;$('results').replaceChildren();$('status').textContent=watch.length+' watched establishments · saved on this device';for(const item of watch){const card=el('article',undefined,'card'),button=el('button','Run saved search');card.append(el('h2',item.name),el('p',item.address),button);button.addEventListener('click',()=>{setFields(item.query);$('search').requestSubmit();});$('results').append(card);}if(!watch.length)$('results').append(el('p','Choose “Watch establishment” on a search result to save it here.'));});
 $('clear-saved').addEventListener('click',()=>{watch=[];persist();$('show-saved').click();});
@@ -74,13 +80,13 @@ try {
       setFields(query);
       $('search').requestSubmit();
     }
-  } else starter(snapshot.captures[0]);
+  } else starter(snapshot.captures[0],false);
 } catch {
   $('status').textContent = 'The starter capture could not load. Reload the page or use the official provincial search linked below.';
 }
 
-function setJurisdiction(){const toronto=$('jurisdiction').value==='TO';$('town').disabled=toronto;$('mode').disabled=toronto;$('submit').textContent=toronto?'Search Toronto capture':'Search official reports';}
-$('jurisdiction').addEventListener('change',()=>{setJurisdiction();if($('jurisdiction').value==='TO'){setFields({jurisdiction:'TO'});searchToronto(fields());}else starter(snapshot.captures[0]);});
+function setJurisdiction(){const toronto=$('jurisdiction').value==='TO';$('ns-help').hidden=toronto;$('examples').hidden=toronto;$('town').disabled=toronto;$('mode').disabled=toronto;$('submit').textContent=toronto?'Search Toronto capture':'Search official reports';}
+$('jurisdiction').addEventListener('change',()=>{setJurisdiction();if($('jurisdiction').value==='TO'){setFields({jurisdiction:'TO'});searchToronto(fields());}else {setFields({jurisdiction:'NS'});starter(snapshot.captures[0],false);}});
 async function readToronto(){if(torontoIndex)return torontoIndex;if(!torontoIndexPromise)torontoIndexPromise=fetch('./data/toronto-index.json').then(r=>{if(!r.ok)throw Error('Toronto capture could not load.');return r.json()}).then(d=>{torontoIndex=d;return d}).catch(e=>{torontoIndexPromise=null;throw e});return torontoIndexPromise;}
 async function torontoReport(row){if(!torontoChunks.has(row.chunk)){const r=await fetch('./data/toronto/'+row.chunk+'.json');if(!r.ok)throw Error('The captured Toronto timeline could not load.');torontoChunks.set(row.chunk,await r.json());}const found=torontoChunks.get(row.chunk).find(r=>r.id===row.id);if(!found)throw Error('The timeline is missing from this capture. Reload to get the latest index.');return found;}
 function torontoView(report,meta){const box=el('div',undefined,'report');box.append(el('h3','Toronto DineSafe timeline'),el('p','Source updated '+meta.source_updated+' · Retrieved '+meta.checked_at,'small'),el('p','Rows grouped by date and status; multiple same-day visits cannot be distinguished. Statuses and findings describe their published dates.'));

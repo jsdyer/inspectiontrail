@@ -18,7 +18,7 @@ Each report retains the province’s inspection dates, status wording, findings 
 
 ## Nova Scotia inspection calendar
 
-The [Nova Scotia restaurant inspection guide](https://coolcode.ca/inspectiontrail/guides/nova-scotia/) is generated from the saved provincial reports with every build. Choose an address, select a month, then open a specific source entry in Inspection Trail. A dot marks a month with no entry in this capture. Only the explicit lookup form sends a new search. With JavaScript disabled, all calendars and dates remain available alongside the official provincial search. Adding starter queries as described below also expands the calendar when the next validated capture contains matching histories.
+The [Nova Scotia restaurant inspection guide](https://coolcode.ca/inspectiontrail/guides/nova-scotia/) is generated from the saved provincial reports with every build. The guide accepts a name, community or street, including a street on its own. The main page starts with empty filters so the saved example below the form cannot constrain a new search. Expand “Browse saved Nova Scotia examples” to load one into the form. In the calendar, choose an address, select a month, then open a specific source entry in Inspection Trail. A dot marks a month with no entry in this capture. Only the explicit lookup form sends a new search. With JavaScript disabled, all calendars and dates remain available alongside the official provincial search. Adding starter queries as described below also expands the calendar when the next validated capture contains matching histories.
 
 ## Toronto source and limitations
 

@@ -6,8 +6,8 @@ from html import escape
 import json
 from urllib.parse import urlencode
 
-TITLE = "Nova Scotia restaurant inspection reports"
-DESCRIPTION = "Find a Nova Scotia food establishment by name or town. Explore dated inspection entries, then open the inspector’s findings and required remedies."
+TITLE = "Nova Scotia food inspection reports"
+DESCRIPTION = "Search Nova Scotia restaurant and food establishment inspection reports by name, community or street. Check an address, read findings and verify the provincial record."
 OFFICIAL_GUIDE = "https://www.novascotia.ca/food-establishment-inspection-reports"
 
 
@@ -107,8 +107,13 @@ def build_nova_scotia(stage, tool):
       <form class="ns-lookup" action="../../#search" method="get" hidden><input type="hidden" name="jurisdiction" value="NS"><input type="hidden" name="lookup" value="1">
       <label>Establishment name or part of a name<input type="search" name="q" maxlength="120" placeholder="e.g. Donair"></label>
       <label>Community<input type="search" name="town" maxlength="100" placeholder="e.g. Halifax"></label>
+      <label>Street or part of an address<input type="search" name="address" maxlength="120" placeholder="e.g. Barrington"></label>
       <button type="submit">Search provincial reports</button></form>
-      <p>To search by name or town here, enter at least two letters in either field. Submitting sends the search through CoolCode to the provincial registry. For the province’s own search, including inspection date ranges and closure notices, <a href="{original}">open Nova Scotia’s official food inspection search</a>.</p></section>
+      <p>Enter at least two characters in any one field. Submitting sends the search through CoolCode to the provincial registry. For the province’s own search, including inspection date ranges and closure notices, <a href="{original}">open Nova Scotia’s official food inspection search</a>.</p></section>
+      <details><summary>Can’t find the restaurant or its latest report?</summary>
+      <p>Try the street name alone. A sign may use a different name from the one on the report. For chains, match the civic number and community before opening the inspection history. If a broad search reaches the display limit, add the community or part of the name.</p>
+      <p>Check the inspection date against the province’s upload date above the search results. The calendar below contains selected examples. Use the search above for other addresses.</p>
+      <p>Looking for a closure or warning? In <a href="../../#search">Inspection Trail</a>, choose Nova Scotia, select a current or past 12 months option under Report search, then choose Search official reports. A past notice alone cannot establish current status.</p></details>
       <section class="datebook" aria-labelledby="datebook-title"><h2 id="datebook-title">Inspection calendar</h2>
       <p>Explore {len(histories)} selected establishment histories from the capture retrieved {escape(snapshot["checked_at"][:10])}. A recorded visit describes conditions on its inspection date. The calendar covers these examples only.</p>
       <noscript><p>All captured calendars and entry dates are listed below. To read full findings with JavaScript disabled, use the establishment name and address in the <a href="{original}">official provincial search</a>.</p></noscript>
