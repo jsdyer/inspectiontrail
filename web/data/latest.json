@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-03T09:22:55.068008+00:00",
+  "checked_at": "2026-12-03T11:41:36.855144+00:00",
   "record_count": 7,
   "captures": [
     {
@@ -11,7 +11,7 @@
         "mode": "search",
         "capture_reports": 4
       },
-      "source_updated": "2 Dec, 2026 3:10 AM",
+      "source_updated": "3 Dec, 2026 3:16 AM",
       "total": 6,
       "truncated": false,
       "establishments": [
@@ -712,7 +712,7 @@
         "mode": "search",
         "capture_reports": 2
       },
-      "source_updated": "2 Dec, 2026 3:10 AM",
+      "source_updated": "3 Dec, 2026 3:16 AM",
       "total": 6,
       "truncated": false,
       "establishments": [
@@ -863,7 +863,7 @@
         "mode": "search",
         "capture_reports": 2
       },
-      "source_updated": "2 Dec, 2026 3:10 AM",
+      "source_updated": "3 Dec, 2026 3:16 AM",
       "total": 1,
       "truncated": false,
       "establishments": [
@@ -936,7 +936,7 @@
         "mode": "current-closures",
         "capture_reports": 5
       },
-      "source_updated": "2 Dec, 2026 3:10 AM",
+      "source_updated": "3 Dec, 2026 3:16 AM",
       "total": 0,
       "truncated": false,
       "establishments": [],
