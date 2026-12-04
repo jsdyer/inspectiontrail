@@ -1,4 +1,5 @@
 {
+  "quebec_csv": "https://www.donneesquebec.ca/recherche/dataset/515374ee-ce34-464f-9875-7d1af3fa9b2a/resource/40105615-3abf-414b-bcba-182e8f2c5eb2/download/listecondamnation.csv",
   "api_base": "https://coolcode-visitor-api.jeffdyer.workers.dev",
   "official_search": "https://novascotia.ca/nse/food-protection/reports/Request.aspx",
   "starter_queries": [

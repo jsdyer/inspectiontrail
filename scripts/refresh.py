@@ -28,6 +28,8 @@ def search(query):
 if __name__=='__main__':
     from toronto import refresh as refresh_toronto
     refresh_toronto()
+    from quebec import refresh as refresh_quebec
+    refresh_quebec()
     config=json.loads((ROOT/'web/config.json').read_text());payload={'checked_at':datetime.now(timezone.utc).isoformat(),'captures':[search(q) for q in config['starter_queries']]}
     result=subprocess.run(['node',str(ROOT/'scripts/normalize.mjs')],input=json.dumps(payload),text=True,capture_output=True)
     if result.returncode:raise ValueError(result.stderr)

@@ -1,7 +1,7 @@
 {
   "id": "inspectiontrail",
   "title": "Inspection Trail",
-  "description": "Find Nova Scotia restaurant inspection reports and Toronto DineSafe records by name or address, then read dated findings and required remedies.",
+  "description": "Search Nova Scotia and Toronto restaurant inspections by name or address, or look up Québec food convictions, dates and fines.",
   "category": "places",
   "tags": [
     "food",
@@ -11,7 +11,10 @@
     "DineSafe",
     "Ontario",
     "restaurant inspection reports",
-    "food establishment lookup"
+    "food establishment lookup",
+    "Québec",
+    "MAPAQ",
+    "food convictions"
   ],
   "icon": "file-check-2",
   "url": "/inspectiontrail/",
@@ -20,7 +23,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Live Nova Scotia reports plus daily Toronto DineSafe downloads; original dates, findings, remedies and enforcement wording.",
-    "cadence": "Daily starter checks; live on demand"
+    "detail": "Live Nova Scotia inspection reports, Toronto DineSafe downloads and Québec Food Products Act convictions from MAPAQ.",
+    "cadence": "Daily downloads and starter checks, live Nova Scotia searches on demand"
   }
 }

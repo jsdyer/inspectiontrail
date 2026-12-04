@@ -13,6 +13,7 @@ from search_metadata import add_search_metadata
 from collection import build_collection
 from nova_scotia_pages import build_nova_scotia
 from toronto_pages import build_toronto
+from quebec import build_quebec
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -104,6 +105,7 @@ def build(root=ROOT):
             raise ValueError("Unresolved template placeholder in web/index.html")
         page = add_search_metadata(page, tool)
         index.write_text(page, encoding="utf-8")
+        build_quebec(stage)
         build_toronto(stage, tool)
         build_nova_scotia(stage, tool)
         build_collection(stage,tool)

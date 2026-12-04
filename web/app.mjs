@@ -1,3 +1,4 @@
+import {matchesQuebec} from './quebec.mjs';
 import {matchesToronto,torontoText} from './toronto.mjs';
 import {parameters,loadWatchlist,storeWatchlist,advisoryLabel,reportText} from './model.mjs';
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -137,6 +138,7 @@ function starter(c, fillForm=true) {
 $('search').addEventListener('submit', async event => {
   event.preventDefault();
   const q = fields();
+  if (q.jurisdiction === 'QC') return searchQuebec(q);
   if (q.jurisdiction === 'TO') return searchToronto(q);
   tuckAwayResults();
   if (q.mode === 'search' && Math.max(q.q.length, q.town.length, q.address.length) < 2) {
@@ -245,7 +247,11 @@ try {
     $('starters').append(button);
   }
   const params = new URL(location.href).searchParams;
-  if (params.get('jurisdiction') === 'TO') {
+  if (params.get('jurisdiction') === 'QC') {
+    setFields({jurisdiction:'QC',q:(params.get('q')||'').slice(0,120),
+      town:(params.get('town')||'').slice(0,100),address:(params.get('address')||'').slice(0,120)});
+    await searchQuebec(fields());
+  } else if (params.get('jurisdiction') === 'TO') {
     const q = {jurisdiction: 'TO', q: params.get('q') || '', address: params.get('address') || '', id: params.get('id') || ''};
     setFields(q);
     await searchToronto(q);
@@ -265,8 +271,92 @@ try {
   $('status').textContent = 'The starter capture could not load. Reload the page or use the official provincial search linked below.';
 }
 
-function setJurisdiction(){const toronto=$('jurisdiction').value==='TO';$('ns-help').hidden=toronto;$('examples').hidden=toronto;$('town').disabled=toronto;$('mode').disabled=toronto;$('submit').textContent=toronto?'Search Toronto capture':'Search official reports';}
-$('jurisdiction').addEventListener('change',()=>{setJurisdiction();if($('jurisdiction').value==='TO'){setFields({jurisdiction:'TO'});searchToronto(fields());}else {setFields({jurisdiction:'NS'});starter(snapshot.captures[0],false);}});
+function setJurisdiction(){
+  const value=$('jurisdiction').value, ns=value==='NS', qc=value==='QC';
+  $('ns-help').hidden=$('examples').hidden=!ns;
+  $('qc-help').hidden=!qc;
+  $('town').disabled=value==='TO';
+  $('mode').disabled=!ns;
+  $('mode').parentElement.hidden=qc;
+  $('town').placeholder=qc?'Montréal, Laval…':'Halifax, Sydney…';
+  $('address').placeholder=qc?'Rue, boulevard or postal code':'e.g. Spring Garden';
+  $('query').placeholder=qc?'Business or operator':'All or part of the name';
+  $('submit').textContent=ns?'Search official reports':qc?'Search Québec convictions':'Search Toronto capture';
+}
+$('jurisdiction').addEventListener('change',()=>{
+  const jurisdiction=$('jurisdiction').value;
+  setFields({jurisdiction});
+  $('results').replaceChildren();
+  resetAddress();
+  if(jurisdiction==='QC') searchQuebec(fields());
+  else if(jurisdiction==='TO') searchToronto(fields());
+  else starter(snapshot.captures[0],false);
+});
+
+function quebecCard(row){
+  const card=el('article',undefined,'card qc-card');
+  card.append(el('span','Québec · Judgment '+row.judgment,'eyebrow'),
+    el('h2',row.name || row.operator),el('p',row.address),
+    el('p','Offence '+row.offence+' · Fine '+(row.fine || 'not listed')));
+  if(row.name) card.append(el('p','Recorded operator · '+row.operator));
+  if(row.note) {
+    const note=el('p',row.note);
+    note.lang='fr';
+    const ceased = row.note === "L'exploitant, qui opérait à la date de l'infraction, a cessé ses opérations";
+    card.append(el('strong',ceased ? 'The operator at the time has since ceased operations, according to MAPAQ.' : 'Check the operator note'),note);
+  }
+  const details=el('details'), original=el('p',row.finding);
+  original.lang='fr';
+  details.append(el('summary','Read the offence in French'),original,
+    el('p',[row.kind,'P-29',row.regulation,row.section && 'Art. '+row.section,row.agency].filter(Boolean).join(' · ')),
+    el('p','Published '+row.published));
+  card.append(details);
+  return card;
+}
+
+async function searchQuebec(query){
+  const token=++generation;
+  const results=$('results'), status=$('status');
+  results.replaceChildren();
+  results.dataset.label='Québec food convictions';
+  $('submit').disabled=true;
+  status.textContent='Loading Québec convictions…';
+  try{
+    const response=await fetch('./data/quebec.json');
+    if(!response.ok) throw Error('Capture unavailable');
+    const data=await response.json();
+    if(token!==generation)return;
+    const rows=matchesQuebec(data.rows,query);
+    const url=new URL(location.href);
+    url.search='?jurisdiction=QC';
+    url.hash='';
+    for(const k of ['q','town','address']) if(query[k])url.searchParams.set(k,query[k]);
+    history.replaceState(null,'',url);
+    const summary=el('span');
+    status.replaceChildren();
+    if(data.retained)status.append(el('strong','The '+data.last_attempt_at.slice(0,10)+' refresh failed. Showing the earlier download. '));
+    status.append(summary,' · Published '+data.earliest_publication+' to '+data.latest_publication+
+      ' · Downloaded '+data.checked_at.slice(0,10)+' UTC · ',link('Link to this search',url.href));
+    const more=el('button','Show more convictions','quiet');
+    let count=0;
+    function showMore(){
+      more.remove();
+      for(const row of rows.slice(count,count+25)) {
+        results.append(quebecCard(row));
+        count++;
+      }
+      summary.textContent=rows.length.toLocaleString()+' of '+data.record_count.toLocaleString()+' Québec conviction rows match · '+count+' shown, newest publications first';
+      if(count<rows.length)results.append(more);
+    }
+    more.onclick=showMore;
+    showMore();
+    if(!rows.length)results.append(el('p','No matching conviction in this file. Try a street or part of the operator name. An absent record tells you nothing about inspection results.'));
+  }catch{
+    if(token===generation)status.textContent='The Québec file could not load. Try again or open the official MAPAQ dataset above.';
+  }finally{
+    if(token===generation)$('submit').disabled=false;
+  }
+}
 async function readToronto(){if(torontoIndex)return torontoIndex;if(!torontoIndexPromise)torontoIndexPromise=fetch('./data/toronto-index.json').then(r=>{if(!r.ok)throw Error('Toronto capture could not load.');return r.json()}).then(d=>{torontoIndex=d;return d}).catch(e=>{torontoIndexPromise=null;throw e});return torontoIndexPromise;}
 async function torontoReport(row){if(!torontoChunks.has(row.chunk)){const r=await fetch('./data/toronto/'+row.chunk+'.json');if(!r.ok)throw Error('The captured Toronto timeline could not load.');torontoChunks.set(row.chunk,await r.json());}const found=torontoChunks.get(row.chunk).find(r=>r.id===row.id);if(!found)throw Error('The timeline is missing from this capture. Reload to get the latest index.');return found;}
 function torontoView(report,meta){const box=el('div',undefined,'report');box.append(el('h3','Toronto DineSafe timeline'),el('p','Source updated '+meta.source_updated+' · Retrieved '+meta.checked_at,'small'),el('p','Rows grouped by date and status; multiple same-day visits cannot be distinguished. Statuses and findings describe their published dates.'));

@@ -59,3 +59,8 @@
 .lookup-error { border-left: 4px solid #986415; background: #fff4dc; padding: 1rem; overflow-wrap: anywhere; }
 .lookup-error .actions { margin-block: .7rem; }
 #previous-results > summary { color: #215c49; overflow-wrap: anywhere; margin-bottom: .8rem; }
+
+#search label[hidden], #qc-help[hidden] { display: none; }
+#jurisdiction { min-width: 0; max-width: 100%; }
+.qc-card { overflow-wrap: anywhere; }
+.qc-card summary { cursor: pointer; }

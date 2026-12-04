@@ -2,9 +2,13 @@
 
 Toronto address display omits a literal `None` missing-unit placeholder immediately before a postal code. The unchanged address is retained as `source_address` in the downloadable report data; source captures and inspection wording are preserved.
 
-[Open Inspection Trail](https://coolcode.ca/inspectiontrail/) to search Nova Scotia and Toronto food-establishment inspection histories, view dated findings with their remedies, and keep a local watchlist. No account or API key is required.
+[Open Inspection Trail](https://coolcode.ca/inspectiontrail/) to look up Québec food convictions or search Nova Scotia and Toronto food-establishment inspection histories, view dated findings with their remedies, and keep a local watchlist. No account or API key is required.
 
 <!-- coolcode:guide -->
+Choose [Québec food convictions](https://coolcode.ca/inspectiontrail/?jurisdiction=QC) to search MAPAQ by business or operator and address. Try Montréal with or without the accent. Compare the offence, judgment and publication dates, and read the operator note. Each row is one published Food Products Act conviction. Several rows can describe the same business. Routine inspections are outside this file, and a match says nothing about current conditions.
+
+**Nova Scotia and Toronto**
+
 In the Nova Scotia restaurant inspection guide, choose a captured establishment and month to open its source-dated entry. The calendar counts published report entries per month and retains separate entries on the same date. Use the provincial lookup to search beyond the selected histories.
 
 Choose Toronto for local search of the dated citywide DineSafe download, including every published observation, original status, severity and enforcement outcome. Use any name or street, open a timeline, save a search or download a report. Source updates and retrieval times are shown separately. The latest recorded status is historical, not a determination of current conditions. Toronto street guides contain real captured results and are included in the project sitemap. The packaged-food guide uses a dated CFIA example to show where the UPC and best-before date appear in a federal recall.
@@ -13,10 +17,10 @@ Search any establishment name, community or street, or use the province’s curr
 
 Each report retains the province’s inspection dates, status wording, findings and required remedies. Boil-water advisory issue and removal dates are displayed separately. A historical “Deficient” entry does not mean that finding remains unresolved today; no hygiene score, safety rating or present-day health conclusion is inferred. Read the original source and its definitions when interpreting a report.
 
-“Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result.
+“Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Nova Scotia search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result.
 <!-- /coolcode:guide -->
 
-After a successful provincial lookup, copy **Link to repeat this live search** to share the search terms. Opening that link queries the provincial source again, so matches can change. Save the dated text report to keep a specific result. Both jurisdictions include the official source and establishment identifier in downloads. Toronto timelines also link to the same establishment in the latest local capture.
+After a successful provincial lookup, copy **Link to repeat this live search** to share the search terms. Opening that link queries the provincial source again, so matches can change. Save the dated text report to keep a specific result. Nova Scotia and Toronto include the official source and establishment identifier in downloads. Toronto timelines also link to the same establishment in the latest local capture.
 
 Nova Scotia sometimes links several listings to one report. Counts refer to listings. A shared report notice identifies those links, and the expanded history displays the name and address on the report itself. Check those details before interpreting findings. Nova Scotia watchlist entries use the report ID, listed name and address together so two listings can be saved and removed independently. Older saves remain readable.
 
@@ -61,6 +65,9 @@ At least one ordinary search field must contain two characters. Inputs are bound
 The maintained helper is [inspection-gateway.js in the hub](https://github.com/jsdyer/jsdyer.github.io/blob/main/services/cloudflare-visitor/inspection-gateway.js). Its parser matches `web/source.mjs`. Update and test both when the source changes. The generated Worker must be deployed after adapter changes; adding a repo ID alone does not deploy the live search implementation. There are no new secrets or bindings.
 
 ## Expand or customize
+
+For Québec, edit `quebec_csv` in `web/config.json` if the [MAPAQ resource](https://www.donneesquebec.ca/recherche/dataset/condamnations-des-etablissements-alimentaires-et-condamnations-concernant-le-bien-etre-des-anim) moves. Gouvernement du Québec, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Run `python3 scripts/quebec.py` to select P-29 rows, normalize dates and preserve the original French wording and operator notes. City and street both filter the combined address. The search runs locally and shareable URLs include the submitted filters. The daily refresh runs the same import. Invalid downloads keep the prior compressed capture and its original check date, mark `web/data/quebec-status.json` as retained and show a warning. Inspect the source before accepting any large coverage drop. The offline builder expands the validated capture for the browser. Commit the archive and status together after running the tests below. Earlier editions remain in Git history.
+
 
 1. Edit `web/config.json` `starter_queries` to add any name/community/street search or supported report category. Each entry has a label, query fields, mode and `capture_reports` limit. These starter searches do not constrain the visitor’s live input. `api_base` and `official_search` describe the infrastructure and official fallback.
 2. Run `python3 scripts/refresh.py`. It fetches each search in a fresh anonymous session, retrieves the configured report count and normalizes through `scripts/normalize.mjs` / `web/source.mjs`. Inspect the result dates and counts. A failed source or unrecognized report prevents replacement of the previous capture.
