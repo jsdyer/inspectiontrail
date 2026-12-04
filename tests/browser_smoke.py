@@ -35,6 +35,10 @@ def main():
     assert '8 902550 003475' in guide.inner_text()
     page.locator('.card').first.get_by_role('button',name='Read inspection history',exact=True).click()
     page.locator('.report').first.wait_for();assert 'Inspected' in page.locator('.report').first.inner_text()
+    assert page.locator('.report a').first.get_attribute('href').endswith('/Request.aspx')
+    with page.expect_download() as download:
+     page.locator('.report button').first.click()
+    assert '/Request.aspx' in Path(download.value.path()).read_text()
     page.locator('.card').first.get_by_role('button',name='Watch establishment',exact=True).click()
     page.reload();page.locator('.card').first.wait_for();page.locator('#show-saved').click()
     assert page.locator('.card').count()==1
@@ -44,6 +48,13 @@ def main():
     page.get_by_role('heading',name='<img src=x onerror=alert(1)> New Cafe').wait_for()
     assert page.locator('#results img').count()==0
     assert '1 establishment ·' in page.locator('#status').inner_text()
+    repeat=page.get_by_role('link',name='Link to repeat this live search')
+    assert 'q=Any+New+Cafe' in repeat.get_attribute('href') and 'lookup=1' in repeat.get_attribute('href')
+    repeat.click()
+    page.get_by_role('heading',name='<img src=x onerror=alert(1)> New Cafe').wait_for()
+    page.locator('#query').fill('New Cafe')
+    page.locator('#submit').click()
+    page.wait_for_function("!location.search && document.querySelector('#status a').href.includes('q=New+Cafe')")
     page.route('**/api/inspectiontrail/search?**',lambda route:route.fulfill(status=502,json={'error':{'message':'The provincial source is unavailable.'}}))
     page.locator('#query').fill('Another Cafe');page.locator('#submit').click()
     page.wait_for_function("document.querySelector('#status').textContent.includes('previous results')")
@@ -64,6 +75,15 @@ def main():
     page.get_by_role('heading',name='Toronto DineSafe timeline').wait_for()
     assert 'Published severity' in page.locator('.report').inner_text() or 'No enforcement outcome' in page.locator('.report').inner_text()
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+    assert page.get_by_role('link',name='City of Toronto DineSafe data',exact=True).get_attribute('href')=='https://open.toronto.ca/dataset/dinesafe/'
+    with page.expect_download() as download:
+     page.locator('.report button').first.click()
+    assert '/dataset/dinesafe/' in Path(download.value.path()).read_text()
+    page.get_by_role('link',name='Link to this establishment').click()
+    page.wait_for_function("document.querySelector('#status').textContent.includes('Toronto capture · 1 match')")
+    assert page.locator('.card').count()==1
+    page.locator('.card').first.get_by_role('button',name='Read inspection history',exact=True).click()
+    page.get_by_role('heading',name='Toronto DineSafe timeline').wait_for()
     page.screenshot(path=str(screenshots/'toronto-mobile.png'),full_page=True)
     page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/guides/nova-scotia/')
     picker=page.locator('#datebook-establishment')
