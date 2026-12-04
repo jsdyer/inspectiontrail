@@ -12,8 +12,8 @@ function inspectionParseSearch(html){
   // Count listings before the display cap so even a later alias flags the first row.
   const counts=new Map();
   for(const row of rows)counts.set(row.id,(counts.get(row.id)||0)+1);
-  for(const row of rows)if(counts.get(row.id)>1)row.shared_report=true;
-  return {source_updated:date,total:rows.length,truncated:rows.length>200,establishments:rows.slice(0,200)};
+  const establishments=rows.slice(0,200).map(row=>counts.get(row.id)>1 ? {...row,shared_report:true} : row);
+  return {source_updated:date,total:rows.length,truncated:rows.length>200,establishments};
 }
 function inspectionParseReport(html,id){
   const name=inspectionSpan(html,'LblEstablishmentName'),address=inspectionSpan(html,'LblAddress');

@@ -46,6 +46,19 @@ function officialLookup(){
   a.rel='noopener noreferrer';
   return a;
 }
+function retiredWarnings(){
+  generation++;
+  $('submit').disabled=false;
+  tuckAwayResults();
+  resetAddress();
+  const past=el('button','Search warnings from the past 12 months');
+  past.type='button';
+  past.onclick=()=>{setFields({mode:'warnings-year'});$('search').requestSubmit();};
+  $('status').replaceChildren(el('strong','Current warnings unavailable'),
+    el('p','Nova Scotia no longer offers this search. The past-year list includes historical warnings and cannot establish which ones remain active.'),
+    past,el('p'));
+  $('status').lastChild.append(officialLookup());
+}
 function searchFailure(q,error){
   const retry=el('button','Retry this search');
   retry.type='button';
@@ -177,6 +190,7 @@ function showSaved(){
         setFields(query);
         searchToronto(query);
       }else{
+        if(item.query.mode==='current-warnings')return retiredWarnings();
         setFields(item.query);
         $('search').requestSubmit();
       }
@@ -240,7 +254,8 @@ try {
                    town: (params.get('town') || '').slice(0,100), address: (params.get('address') || '').slice(0,120)};
     const mode = params.get('mode');
     if (!params.has('capture') && [...$('mode').options].some(option => option.value === mode)) query.mode = mode;
-    if (params.has('capture')) openCaptured(params, query);
+    if (mode==='current-warnings' && !params.has('capture')) retiredWarnings();
+    else if (params.has('capture')) openCaptured(params, query);
     else {
       setFields(query);
       $('search').requestSubmit();

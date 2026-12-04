@@ -9,7 +9,7 @@ In the Nova Scotia restaurant inspection guide, choose a captured establishment 
 
 Choose Toronto for local search of the dated citywide DineSafe download, including every published observation, original status, severity and enforcement outcome. Use any name or street, open a timeline, save a search or download a report. Source updates and retrieval times are shown separately. The latest recorded status is historical, not a determination of current conditions. Toronto street guides contain real captured results and are included in the project sitemap. The packaged-food guide uses a dated CFIA example to show where the UPC and best-before date appear in a federal recall.
 
-Search any establishment name, community or street, or use the province’s current/past-year closure and warning searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 results; refine the query for more precise coverage. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates.
+Search any establishment name, community or street, or use the province’s current closures, past-year closures or past-year warnings searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 listings. Several listings can share a report. Check the address on the report before interpreting its findings. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates.
 
 Each report retains the province’s inspection dates, status wording, findings and required remedies. Boil-water advisory issue and removal dates are displayed separately. A historical “Deficient” entry does not mean that finding remains unresolved today; no hygiene score, safety rating or present-day health conclusion is inferred. Read the original source and its definitions when interpreting a report.
 
@@ -46,7 +46,7 @@ The province says reports are normally available within three days. Its search u
 
 Source: Nova Scotia Environment and Climate Change. Crown copyright, Province of Nova Scotia. This is an independent presentation, not an official service or endorsement. The province advises that original inspection reports take precedence over website discrepancies. The public report website does not advertise a JSON API. It is adapted through a bounded, read-only form submission.
 
-On the initial check, the province’s **Current Warnings** form returned its “Unknown Error” page. This tool reports a source failure and links to the official search; it never substitutes a zero-warning claim. Other source errors likewise preserve the previous results/capture. Current closures are a dated search category, not a claim that an old starter capture describes today’s operations.
+On December 4, 2026, the public provincial form omitted **Current Warnings** and the old action returned an error. Older links explain this and offer a separate past-year lookup. Historical warnings cannot establish which warnings remain active. Other source errors likewise preserve the previous results/capture. Current closures are a dated search category, not a claim that an old starter capture describes today’s operations.
 
 ## API adapter
 
@@ -54,7 +54,7 @@ Worker base: `https://coolcode-visitor-api.jeffdyer.workers.dev`.
 
 - `GET /api/inspectiontrail/search?q=NAME&town=COMMUNITY&address=STREET&mode=search`
 - `GET /api/inspectiontrail/report?q=NAME&town=COMMUNITY&id=RETURNED_ID&mode=search`
-- Modes: `search`, `current-closures`, `closures-year`, `current-warnings`, `warnings-year`.
+- Modes: `search`, `current-closures`, `closures-year`, `warnings-year`. The retired `current-warnings` action returns HTTP 410.
 
 At least one ordinary search field must contain two characters. Inputs are bounded, unknown/repeated parameters rejected. No arbitrary source URL or caller cookies are accepted. Search is at most two source requests; detail is at most three; each body is limited to 2MB and the chain to 30 seconds. Anonymous source cookies are kept only inside that request chain. The existing Worker D1 cache/client limiter/shared budget provides a five-minute cache and a 1,500-request daily source allowance. The Worker returns `{fetched_at,data}` or its standard non-2xx error envelope.
 

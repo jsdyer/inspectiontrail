@@ -19,7 +19,7 @@ def search(query):
     fields.update(TxtEstablishmentName=query.get('q',''),TxtCity=query.get('town',''),TxtEstablishmentStreet=query.get('address',''),TxtEstablishmentStreetNo='')
     for a in ['From','To']:
         for b in ['Month','Day','Year']:fields['Drop'+a+b]=''
-    buttons={'search':('BttnSubmit','Submit'),'current-closures':('BttnClosuresCurrent','Current Closures'),'closures-year':('BttnClosuresPastYear','Closures in Past 12 Months'),'current-warnings':('BttnWarningsCurrent','Current Warnings'),'warnings-year':('BttnWarningsPastYear','Warnings in Past 12 Months')}
+    buttons={'search':('BttnSubmit','Submit'),'current-closures':('BttnClosuresCurrent','Current Closures'),'closures-year':('BttnClosuresPastYear','Closures in Past 12 Months'),'warnings-year':('BttnWarningsPastYear','Warnings in Past 12 Months')}
     k,v=buttons[query.get('mode','search')];fields[k]=v
     result=read(URL,urllib.parse.urlencode(fields).encode())
     ids=list(dict.fromkeys(re.findall(r'Details\.aspx\?Id1=(\d+)',result)))

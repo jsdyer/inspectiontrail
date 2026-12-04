@@ -95,6 +95,12 @@ def main():
      card.get_by_role('button',name='Remove from watchlist').click()
     assert cards.count()==1
     page.route('**/api/inspectiontrail/search?**',lambda route:route.fulfill(status=502,body='Bad gateway'))
+    page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/?jurisdiction=NS&lookup=1&mode=current-warnings')
+    page.get_by_text('Current warnings unavailable',exact=True).wait_for()
+    assert not page.locator('#mode option[value=current-warnings]').count()
+    with page.expect_request('**/api/inspectiontrail/search?**') as past:
+     page.get_by_role('button',name='Search warnings from the past 12 months').click()
+    assert 'mode=warnings-year' in past.value.url
     page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/?jurisdiction=NS&lookup=1&q=food')
     page.get_by_role('button',name='Retry this search').wait_for()
     assert page.locator('#previous-results').count()==0
