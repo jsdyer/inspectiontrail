@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-04T21:11:09.933807+00:00",
+  "last_attempt_at": "2026-12-04T21:11:09.933807+00:00",
+  "retained": false,
+  "directory_updated": "2026-12-01T16:11:09.901000+00:00",
+  "reports_updated": "2026-07-28T22:09:19.057000+00:00",
+  "record_count": 11900,
+  "date_min": "2022-07-25",
+  "date_max": "2026-04-27",
+  "directory_rows": 2644,
+  "directory_ids": 2640,
+  "report_ids": 1674,
+  "matched_ids": 1647,
+  "unassigned_rows": 95,
+  "ambiguous_ids": 0,
+  "blank_rows": 1
+}

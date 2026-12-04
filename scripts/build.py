@@ -14,6 +14,7 @@ from collection import build_collection
 from nova_scotia_pages import build_nova_scotia
 from toronto_pages import build_toronto
 from quebec import build_quebec
+from surrey_pages import build_surrey
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -108,6 +109,7 @@ def build(root=ROOT):
         build_quebec(stage)
         build_toronto(stage, tool)
         build_nova_scotia(stage, tool)
+        build_surrey(stage,tool)
         build_collection(stage,tool)
         version_assets(stage)
         (stage / ".nojekyll").touch()

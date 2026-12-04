@@ -70,5 +70,27 @@
       "label": "St. Clair Avenue",
       "query": "St Clair"
     }
+  ],
+  "surrey_streets": [
+    {
+      "slug": "king-george",
+      "label": "King George Boulevard",
+      "query": "King George"
+    },
+    {
+      "slug": "fraser-highway",
+      "label": "Fraser Highway",
+      "query": "Fraser Hwy"
+    },
+    {
+      "slug": "croydon",
+      "label": "Croydon Drive",
+      "query": "Croydon"
+    },
+    {
+      "slug": "152-street",
+      "label": "152 Street",
+      "query": "152 St"
+    }
   ]
 }

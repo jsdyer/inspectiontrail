@@ -5,8 +5,8 @@ import re
 import xml.etree.ElementTree as ET
 from search_metadata import add_search_metadata
 FOLDER='guides'
-TITLE='Nova Scotia and Toronto food inspection guides'
-DESCRIPTION='Look up Nova Scotia restaurant inspection reports or explore dated Toronto DineSafe records by street.'
+TITLE='Nova Scotia, Toronto and Surrey food inspection guides'
+DESCRIPTION='Look up Nova Scotia restaurant inspection reports or explore dated Toronto DineSafe and Surrey Fraser Health records by street.'
 def build_collection(stage,tool):
     directory=stage/FOLDER;pages=sorted(directory.glob('*/index.html'))
     if not pages:raise ValueError('No generated result pages for collection '+FOLDER)

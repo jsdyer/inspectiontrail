@@ -64,3 +64,9 @@
 #jurisdiction { min-width: 0; max-width: 100%; }
 .qc-card { overflow-wrap: anywhere; }
 .qc-card summary { cursor: pointer; }
+.trail-picks{display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0}
+.trail-picks a{display:inline-block;padding:.45rem .7rem;border:1px solid currentColor;border-radius:.4rem;font-size:.94rem;text-decoration:none}
+.trail-picks a:hover{text-decoration:underline}
+.su-card,.su-card li,#su-help,#surrey-source{overflow-wrap:anywhere}
+.su-card summary{cursor:pointer;font-weight:bold;padding:.75rem 0}
+#su-help[hidden]{display:none}

@@ -1,14 +1,18 @@
+import {searchRows,visitLines,reportText as surreyText} from './surrey.mjs';
 import {matchesQuebec} from './quebec.mjs';
 import {matchesToronto,torontoText} from './toronto.mjs';
 import {parameters,loadWatchlist,storeWatchlist,advisoryLabel,reportText} from './model.mjs';
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const storage=(()=>{try{return localStorage}catch{return null}})();
-let quebecCapture;
+let quebecCapture,surreyCapture;
 let torontoIndex,torontoIndexPromise;const torontoChunks=new Map();
 let watch=loadWatchlist(storage),generation=0,config,snapshot;
 function persist(){$('storage-status').textContent=storeWatchlist(storage,watch)?'Watchlist saved on this device. Re-run a search to check for updates.':'Browser storage is unavailable. Your list will last only while this tab is open.';}
-function fields(){return {jurisdiction:$('jurisdiction').value,q:$('query').value.trim(),town:$('town').value.trim(),address:$('address').value.trim(),mode:$('mode').value};}
-function setFields(q){$('jurisdiction').value=q.jurisdiction||'NS';setJurisdiction();for(const [id,k] of [['query','q'],['town','town'],['address','address'],['mode','mode']])$(id).value=q[k]||(k==='mode'?'search':'');}
+function fields(){return {jurisdiction:$('jurisdiction').value,q:$('query').value.trim(),town:$('town').value.trim(),address:$('address').value.trim(),mode:$('mode').value,...($('jurisdiction').value==='SU'?{visit:$('su-visit').value,year:$('su-year').value.trim(),finding:$('su-finding').value.trim()}:{})};}
+function setFields(q){
+  if(q.visit && ![...$('su-visit').options].some(o=>o.value===q.visit))$('su-visit').add(new Option(q.visit,q.visit));
+  for(const k of ['visit','year','finding'])$('su-'+k).value=q[k]||'';
+  $('jurisdiction').value=q.jurisdiction||'NS';setJurisdiction();for(const [id,k] of [['query','q'],['town','town'],['address','address'],['mode','mode']])$(id).value=q[k]||(k==='mode'?'search':'');}
 async function api(kind,query,id){
   let response, body;
   try {
@@ -82,7 +86,7 @@ function resetAddress() {
   history.replaceState(null, '', location.pathname + location.hash);
 }
 function sameListing(a,b){
-  return a.id===b.id && (String(a.id).startsWith('TO:') || (a.name===b.name && a.address===b.address));
+  return a.id===b.id && (String(a.id).startsWith('TO:') || String(a.id).startsWith('SU:') || (a.name===b.name && a.address===b.address));
 }
 function reportView(report,sourceDate,checkedAt,row){const box=el('div',undefined,'report');
   if(row.name!==report.name || row.address!==report.address)
@@ -139,6 +143,7 @@ function starter(c, fillForm=true) {
 $('search').addEventListener('submit', async event => {
   event.preventDefault();
   const q = fields();
+  if (q.jurisdiction === 'SU') return searchSurrey(q);
   if (q.jurisdiction === 'QC') return searchQuebec(q);
   if (q.jurisdiction === 'TO') return searchToronto(q);
   tuckAwayResults();
@@ -179,15 +184,16 @@ function showSaved(){
   $('results').replaceChildren();
   $('status').textContent=watch.length+(watch.length===1?' watched establishment':' watched establishments');
   for(const item of watch){
-    const toronto=String(item.id).startsWith('TO:');
+    const toronto=String(item.id).startsWith('TO:'),surrey=String(item.id).startsWith('SU:');
     const card=el('article',undefined,'card'),actions=el('div',undefined,'actions');
-    const button=el('button',toronto?'Find this Toronto establishment':'Run saved search');
+    const button=el('button',surrey?'Find this Surrey history':toronto?'Find this Toronto establishment':'Run saved search');
     const remove=el('button','Remove from watchlist','quiet');
     actions.append(button,remove);
     if(item.shared_report)actions.append(el('span','This listing shares provincial report '+item.id+' with other results.','small'));
-    card.append(el('span',toronto?'TORONTO':'NOVA SCOTIA','eyebrow'),el('h2',item.name),el('p',item.address),actions);
+    card.append(el('span',surrey?'SURREY':toronto?'TORONTO':'NOVA SCOTIA','eyebrow'),el('h2',item.name),el('p',item.address),actions);
     button.onclick=()=>{
-      if(toronto){
+      if(surrey){const query={jurisdiction:'SU',id:item.id.slice(3)};setFields(query);searchSurrey(query);}
+      else if(toronto){
         // The establishment ID survives name changes and distinguishes chain locations.
         const query={jurisdiction:'TO',id:item.id.slice(3)};
         setFields(query);
@@ -239,7 +245,8 @@ $('jurisdiction').addEventListener('change',()=>{
   setFields({jurisdiction});
   $('results').replaceChildren();
   resetAddress();
-  if(jurisdiction==='QC') searchQuebec(fields());
+  if(jurisdiction==='SU') searchSurrey(fields());
+  else if(jurisdiction==='QC') searchQuebec(fields());
   else if(jurisdiction==='TO') searchToronto(fields());
   else starter(snapshot.captures[0],false);
 });
@@ -258,7 +265,14 @@ try {
     $('starters').append(button);
   }
   const params = new URL(location.href).searchParams;
-  if (params.get('jurisdiction') === 'QC') {
+  if(params.get('jurisdiction')==='SU'){
+    const q={jurisdiction:'SU'};
+    for(const k of ['id','q','town','address','visit','year','finding'])q[k]=(params.get(k)||'').slice(0,120);
+    setFields(q);await searchSurrey(q);
+    if($('jurisdiction').value==='SU' && (q.id||q.address||q.visit||q.finding||q.q||q.year)){
+      $('status').tabIndex=-1;$('status').focus({preventScroll:true});$('status').scrollIntoView();
+    }
+  } else if (params.get('jurisdiction') === 'QC') {
     setFields({jurisdiction:'QC',q:(params.get('q')||'').slice(0,120),
       town:(params.get('town')||'').slice(0,100),address:(params.get('address')||'').slice(0,120)});
     await searchQuebec(fields());
@@ -283,16 +297,17 @@ try {
 }
 
 function setJurisdiction(){
-  const value=$('jurisdiction').value, ns=value==='NS', qc=value==='QC';
+  const value=$('jurisdiction').value, ns=value==='NS', qc=value==='QC', su=value==='SU';
+  for(const id of ['su-help','su-visit-label','su-year-label','su-finding-label'])$(id).hidden=!su;
   $('ns-help').hidden=$('examples').hidden=!ns;
   $('qc-help').hidden=!qc;
   $('town').disabled=value==='TO';
   $('mode').disabled=!ns;
-  $('mode').parentElement.hidden=qc;
-  $('town').placeholder=qc?'Montréal, Laval…':'Halifax, Sydney…';
-  $('address').placeholder=qc?'Rue, boulevard or postal code':'e.g. Spring Garden';
-  $('query').placeholder=qc?'Business or operator':'All or part of the name';
-  $('submit').textContent=ns?'Search official reports':qc?'Search Québec convictions':'Search Toronto capture';
+  $('mode').parentElement.hidden=qc||su;
+  $('town').placeholder=su?'Surrey':qc?'Montréal, Laval…':'Halifax, Sydney…';
+  $('address').placeholder=su?'King George, Fraser Hwy…':qc?'Rue, boulevard or postal code':'e.g. Spring Garden';
+  $('query').placeholder=su?'Name or tracking number':qc?'Business or operator':'All or part of the name';
+  $('submit').textContent=su?'Search Surrey records':ns?'Search official reports':qc?'Search Québec convictions':'Search Toronto capture';
 }
 function quebecCard(row){
   const card=el('article',undefined,'card qc-card');
@@ -381,3 +396,96 @@ open.onclick=async()=>{if(open.getAttribute('aria-expanded')==='true'){area.hidd
 }shown=Math.min(rows.length,shown+50);$('status').textContent='Toronto capture · '+rows.length.toLocaleString()+(rows.length===1?' match':' matches')+' · showing '+shown+' · Source updated '+meta.source_updated+' · Retrieved '+meta.checked_at;if(shown<rows.length)$('results').append(more);}
 more.onclick=showMore;showMore();if(!rows.length)$('results').append(el('p',query.id?'This establishment ID is outside the current Toronto capture. Search by name or address to check other listings.':'No match in this downloaded window. This does not establish that the establishment has no inspection history. Try another spelling or the official DineSafe search.','notice'));const u=new URL(location.href);u.search='';u.searchParams.set('jurisdiction','TO');for(const k of ['q','address','id'])if(query[k])u.searchParams.set(k,query[k]);history.replaceState(null,'',u);
 }catch(e){if(token===generation)$('status').textContent=e.message+' The previous results below are unchanged.';}finally{if(token===generation)$('submit').disabled=false;}}
+
+function surreyURL(q){
+  const params=new URLSearchParams({jurisdiction:'SU'});
+  for(const key of ['id','q','town','address','visit','year','finding'])if(q[key])params.set(key,q[key]);
+  return '?'+params;
+}
+
+function surreyCard({row,matches},q,data){
+  const key='SU:'+row.id,name=row.name||'No unique directory match';
+  const card=el('article',undefined,'card su-card');
+  const details=el('details'),actions=el('div',undefined,'actions');
+  card.append(el('span','SURREY · '+row.id,'eyebrow'),el('h2',name),
+    el('p',row.name?row.address+', '+row.town+' · directory listing':'The source supplies a tracking number without a unique name and address match.'));
+  const saved=()=>watch.some(w=>w.id===key);
+  const label=()=>saved()?'Remove from watchlist':'Watch establishment';
+  const save=el('button',label(),'quiet');
+  save.onclick=()=>{
+    watch=saved()?watch.filter(w=>w.id!==key):[...watch,{id:key,name,address:row.address,query:{jurisdiction:'SU',id:row.id}}];
+    save.textContent=label();persist();
+  };
+  actions.append(save,link('Link to this tracking number',surreyURL({id:row.id})));
+  if(!row.visits.length){
+    card.append(el('p','No inspection row matched this directory ID in the city download. Check Fraser Health for other records.'),actions);
+    return card;
+  }
+  const filtered=Boolean(q.year||q.finding||q.visit);
+  details.append(el('summary','Read full history · '+row.visits.length+' dated '+(row.visits.length===1?'row':'rows')+' · latest '+row.visits[0].date));
+  if(filtered)card.append(el('p',matches.length+' matching '+(matches.length===1?'entry':'entries')+' in this history.'));
+  const fill=()=>{
+    if(details.childElementCount>1)return;
+    details.append(el('p','Check the operator on the inspection date. A directory listing may be newer. A rating describes that visit only. Follow-ups can address different issues.'));
+    for(const v of row.visits){
+      const section=el('section',undefined,'timeline');
+      if(filtered && matches.includes(v))section.append(el('strong','Matches your visit filters'));
+      const [heading,rating,counts,...findings]=visitLines(v);
+      section.append(el('h3',heading),el('p',rating+' · '+counts));
+      const list=el('ul');
+      for(const finding of findings)list.append(el('li',finding));
+      section.append(list,el('p','City inspection row '+v.source_row,'small'));
+      details.append(section);
+    }
+    const download=el('button','Download this dated report','quiet');
+    download.onclick=()=>{
+      const url=URL.createObjectURL(new Blob([surreyText(row,data)],{type:'text/plain;charset=utf-8'}));
+      const a=link('',url);a.download='inspectiontrail-surrey-'+row.id+'.txt';a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
+    details.append(download);
+  };
+  details.ontoggle=()=>{if(details.open)fill();};
+  if(q.id){fill();details.open=true;}
+  card.append(actions,details);
+  return card;
+}
+
+async function searchSurrey(q){
+  const token=++generation,results=$('results'),status=$('status');
+  results.replaceChildren();results.dataset.label='Surrey · City of Surrey download';
+  $('submit').disabled=true;
+  status.textContent='Loading the Surrey inspection download…';
+  try{
+    if(!surreyCapture){
+      const response=await fetch('./data/surrey.json');
+      if(!response.ok)throw Error('Unavailable');
+      surreyCapture=await response.json();
+    }
+    if(token!==generation)return;
+    const data=surreyCapture;
+    const types=new Set(data.records.flatMap(r=>r.visits.map(v=>v.type)));
+    for(const type of types)if(![...$('su-visit').options].some(o=>o.value===type))$('su-visit').add(new Option(type,type));
+    const rows=searchRows(data.records,q);
+    const count=rows.reduce((n,r)=>n+r.matches.length,0);
+    const url=surreyURL(q);
+    if(location.search!==url)history.replaceState(null,'',location.pathname+'?jurisdiction=SU');
+    const summary=el('strong');
+    status.replaceChildren(summary,el('p','The newest inspection in this file is '+data.date_max+'. Records start '+data.date_min+'. The city edited the inspection layer '+data.reports_updated.slice(0,10)+' and the directory '+data.directory_updated.slice(0,10)+'. Checked '+data.checked_at.slice(0,10)+' UTC. Names may have changed.'),
+      link('Edit filters','#search'),' · ',link('Share this Surrey search',url),' · ',link('Check newer Fraser Health reports',data.sources['Fraser Health reports and current lookup']));
+    if(data.retained)status.prepend(el('p','Latest refresh failed. Showing the previous validated capture.','notice'));
+    let shown=0;
+    const more=el('button','Show 40 more tracking numbers','quiet');
+    function show(){
+      more.remove();
+      for(const item of rows.slice(shown,shown+40))results.append(surreyCard(item,q,data));
+      shown=Math.min(rows.length,shown+40);
+      summary.textContent='Surrey · '+count.toLocaleString()+' matching inspection '+(count===1?'row':'rows')+' · showing '+shown+' of '+rows.length.toLocaleString()+' tracking '+(rows.length===1?'number':'numbers');
+      if(shown<rows.length)results.append(more);
+    }
+    more.onclick=show;show();
+    if(!rows.length)results.append(el('p','No match in this city download. Try a shorter name, a different street spelling or the Fraser Health lookup.','notice'));
+  }catch{
+    if(token===generation)status.textContent='The Surrey download could not load. Retry the search or use the official Fraser Health link under Coverage.';
+  }finally{if(token===generation)$('submit').disabled=false;}
+}

@@ -30,6 +30,8 @@ if __name__=='__main__':
     refresh_toronto()
     from quebec import refresh as refresh_quebec
     refresh_quebec()
+    from surrey import refresh as refresh_surrey
+    refresh_surrey()
     config=json.loads((ROOT/'web/config.json').read_text());payload={'checked_at':datetime.now(timezone.utc).isoformat(),'captures':[search(q) for q in config['starter_queries']]}
     result=subprocess.run(['node',str(ROOT/'scripts/normalize.mjs')],input=json.dumps(payload),text=True,capture_output=True)
     if result.returncode:raise ValueError(result.stderr)
