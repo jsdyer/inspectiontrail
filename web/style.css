@@ -53,3 +53,9 @@
 #ns-help { max-width: 75ch; }
 #examples summary { color: #215c49; text-decoration: underline; text-underline-offset: .18em; }
 #search { scroll-margin-top: 1rem; }
+
+#status { margin-block: .75rem; overflow-wrap: anywhere; }
+#status:has(.lookup-error) { background: transparent; padding: 0; }
+.lookup-error { border-left: 4px solid #986415; background: #fff4dc; padding: 1rem; overflow-wrap: anywhere; }
+.lookup-error .actions { margin-block: .7rem; }
+#previous-results > summary { color: #215c49; overflow-wrap: anywhere; margin-bottom: .8rem; }

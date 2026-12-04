@@ -7,7 +7,57 @@ let watch=loadWatchlist(storage),generation=0,config,snapshot;
 function persist(){$('storage-status').textContent=storeWatchlist(storage,watch)?'Watchlist saved on this device. Re-run a search to check for updates.':'Browser storage is unavailable. Your list will last only while this tab is open.';}
 function fields(){return {jurisdiction:$('jurisdiction').value,q:$('query').value.trim(),town:$('town').value.trim(),address:$('address').value.trim(),mode:$('mode').value};}
 function setFields(q){$('jurisdiction').value=q.jurisdiction||'NS';setJurisdiction();for(const [id,k] of [['query','q'],['town','town'],['address','address'],['mode','mode']])$(id).value=q[k]||(k==='mode'?'search':'');}
-async function api(kind,query,id){const response=await fetch(config.api_base+'/api/inspectiontrail/'+kind+'?'+parameters(query,id),{signal:AbortSignal.timeout(40000)});const body=await response.json();if(!response.ok)throw new Error(body.error?.message||'The provincial source is unavailable. Try the official search.');if(!body.data||!body.fetched_at)throw new Error('The search returned an unexpected response.');return body;}
+async function api(kind,query,id){
+  let response, body;
+  try {
+    response=await fetch(config.api_base+'/api/inspectiontrail/'+kind+'?'+parameters(query,id),{signal:AbortSignal.timeout(40000)});
+    body=await response.json();
+  } catch {
+    throw new Error('The live lookup did not return a readable response. Please try again.');
+  }
+  if(!response.ok){
+    const message=body?.error?.message;
+    throw new Error(message && !message.includes('while this adapter') ? message :
+      'Inspection Trail could not load the provincial records. Try again or check the provincial website directly.');
+  }
+  if(!body?.data || !body.fetched_at || (kind==='search' && !Array.isArray(body.data.establishments)))
+    throw new Error('The provincial lookup returned an unexpected response.');
+  return body;
+}
+function describeSearch(q) {
+  if(q.mode && q.mode!=='search') return [...$('mode').options].find(o=>o.value===q.mode)?.textContent || q.mode;
+  return [q.q && 'Name “'+q.q+'”', q.town && 'Community “'+q.town+'”', q.address && 'Street “'+q.address+'”'].filter(Boolean).join(' · ');
+}
+function tuckAwayResults() {
+  const box=$('results');
+  if(!box.firstElementChild) return;
+  let previous=box.querySelector('#previous-results');
+  if(!previous){
+    previous=el('details');
+    previous.id='previous-results';
+    previous.append(el('summary','Show previous results'+(box.dataset.label?' · '+box.dataset.label:'')), ...box.childNodes);
+    box.append(previous);
+  }
+  previous.open=false;
+}
+function officialLookup(){
+  const a=link('Open Nova Scotia’s official search ↗',config.official_search);
+  a.target='_blank';
+  a.rel='noopener noreferrer';
+  return a;
+}
+function searchFailure(q,error){
+  const retry=el('button','Retry this search');
+  retry.type='button';
+  retry.onclick=()=>{setFields(q);$('search').requestSubmit();};
+  const notice=el('div',undefined,'lookup-error');
+  const actions=el('div',undefined,'actions');
+  actions.append(retry,officialLookup());
+  notice.append(el('strong','Live search incomplete'),el('p',error.message),
+    el('p','To repeat the lookup on the provincial site, use these details.'),el('p',describeSearch(q)),actions);
+  if($('previous-results')) notice.append(el('p','You can reopen the previous results below. They belong to an earlier lookup.'));
+  $('status').replaceChildren(notice);
+}
 function link(label, href) {
   const a = el('a', label);
   a.href = href;
@@ -16,7 +66,13 @@ function link(label, href) {
 function resetAddress() {
   history.replaceState(null, '', location.pathname + location.hash);
 }
-function reportView(report,sourceDate,checkedAt){const box=el('div',undefined,'report');box.append(el('h3','Inspection history'),el('p','Source edition: '+sourceDate+' · Retrieved '+checkedAt,'small'));
+function sameListing(a,b){
+  return a.id===b.id && (String(a.id).startsWith('TO:') || (a.name===b.name && a.address===b.address));
+}
+function reportView(report,sourceDate,checkedAt,row){const box=el('div',undefined,'report');
+  if(row.name!==report.name || row.address!==report.address)
+    box.append(el('p','The name or address on the official report differs from this listing. Check the report details before attributing any findings to this location.','notice'));
+  box.append(el('h3','Inspection history'),el('strong',report.name),el('p',report.address),el('p','Source edition: '+sourceDate+' · Retrieved '+checkedAt,'small'));
   const source = el('p', 'Find ' + report.name + ' at ' + report.address + ' in ');
   source.append(link('Nova Scotia’s official search', config.official_search), '. Compare inspection dates with the provincial report.');
   box.append(source);
@@ -24,13 +80,38 @@ function reportView(report,sourceDate,checkedAt){const box=el('div',undefined,'r
   for(const item of report.inspections){const section=el('section',undefined,'timeline');section.dataset.inspectionDate=item.date;section.append(el('h3','Inspected '+item.date));if(item.annotation)section.append(el('p',item.annotation));section.append(el('p',item.summary));for(const finding of item.findings){const block=el('div',undefined,'finding');block.append(el('strong',finding.status+' · at this inspection'),el('p',finding.finding),el('strong','Required remedy'),el('p',finding.remedy));section.append(block);}box.append(section);}
   const download=el('button','Download this dated report','quiet');download.addEventListener('click',()=>{const blob=new Blob([reportText(report,sourceDate,checkedAt)],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='inspectiontrail-'+report.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});box.append(download);return box;
 }
-function render(data,query,checkedAt,kind,reports={}){$('results').replaceChildren();$('status').textContent=kind+' · '+data.total+(data.total===1?' establishment':' establishments')+' · Province’s upload: '+data.source_updated+' · Retrieved: '+checkedAt+(data.truncated?' · Showing first 200; refine your search.':'');
+function render(data,query,checkedAt,kind,reports={}){
+  $('results').dataset.label=kind+' · '+describeSearch(query)+' · Retrieved '+checkedAt;
+  $('results').replaceChildren();
+  const count=data.truncated ? 'Showing the first '+data.establishments.length+' of '+data.total+' listings. Narrow your search to see other matches.' :
+    data.total+(data.total===1?' listing':' listings');
+  $('status').textContent=kind+' · '+count+' · Province’s upload: '+data.source_updated+' · Retrieved: '+checkedAt;
   if(!data.establishments.length)$('results').append(el('p','No establishments matched this search. Try a shorter name, a community or the official source.','notice'));
-  for(const row of data.establishments){const card=el('article',undefined,'card'),actions=el('div',undefined,'actions'),open=el('button','Read inspection history'),save=el('button',watch.some(w=>w.id===row.id)?'Remove from watchlist':'Watch establishment','quiet'),area=el('div');open.setAttribute('aria-expanded','false');
-    card.append(el('span','NOVA SCOTIA · '+kind,'eyebrow'),el('h2',row.name),el('p',row.address));actions.append(open,save);card.append(actions,area);$('results').append(card);
-    save.addEventListener('click',()=>{const existing=watch.some(w=>w.id===row.id);watch=existing?watch.filter(w=>w.id!==row.id):[...watch,{...row,query:{...query}}];save.textContent=existing?'Watch establishment':'Remove from watchlist';persist();});
+  const buttons=[];
+  const saveLabel=row=>watch.some(w=>sameListing(w,row))?'Remove from watchlist':'Watch establishment';
+  for(const row of data.establishments){
+    const card=el('article',undefined,'card'),actions=el('div',undefined,'actions'),open=el('button','Read inspection history'),save=el('button',saveLabel(row),'quiet'),area=el('div');
+    open.setAttribute('aria-expanded','false');
+    card.append(el('span','NOVA SCOTIA · '+kind,'eyebrow'),el('h2',row.name),el('p',row.address));
+    if(row.shared_report)card.append(el('p','Several provincial listings link to report '+row.id+'. Check the name and address on the report. Your watchlist saves this listing separately.','notice'));
+    actions.append(open,save);card.append(actions,area);$('results').append(card);
+    buttons.push([row,save]);
+    save.addEventListener('click',()=>{
+      const existing=watch.some(w=>sameListing(w,row));
+      watch=existing?watch.filter(w=>!sameListing(w,row)):[...watch,{...row,query:{...query}}];
+      for(const [item,button] of buttons)button.textContent=saveLabel(item);
+      persist();
+    });
     open.addEventListener('click',async()=>{if(open.getAttribute('aria-expanded')==='true'){area.hidden=true;open.setAttribute('aria-expanded','false');open.textContent='Read inspection history';return;}area.hidden=false;open.setAttribute('aria-expanded','true');open.textContent='Hide inspection history';if(area.childNodes.length&&!area.dataset.failed)return;area.dataset.failed='';open.disabled=true;area.replaceChildren(el('p','Reading the dated inspection report…','small'));
-      try{let report=reports[row.id],date=data.source_updated,retrieved=checkedAt;if(!report){const body=await api('report',query,row.id);report=body.data.report;date=body.data.source_updated;retrieved=body.fetched_at;}area.replaceChildren(reportView(report,date,retrieved));}catch(error){area.replaceChildren(el('p',error.message,'notice'));area.dataset.failed='true';open.setAttribute('aria-expanded','false');open.textContent='Retry inspection history';area.addEventListener('click',()=>{}, {once:true});setTimeout(()=>{if(open.getAttribute('aria-expanded')==='false')area.replaceChildren();},30000);}finally{open.disabled=false;}});
+      try{let report=reports[row.id],date=data.source_updated,retrieved=checkedAt;if(!report){const body=await api('report',query,row.id);report=body.data.report;date=body.data.source_updated;retrieved=body.fetched_at;}area.replaceChildren(reportView(report,date,retrieved,row));}catch(error){
+        const message=el('div',undefined,'lookup-error');
+        message.setAttribute('role','status');
+        message.append(el('p',error.message),el('p','Search the provincial site for '+row.name+' at '+row.address+'.'),officialLookup());
+        area.replaceChildren(message);
+        area.dataset.failed='true';
+        open.setAttribute('aria-expanded','false');
+        open.textContent='Retry inspection history';
+      }finally{open.disabled=false;}});
   }
 }
 function starter(c, fillForm=true) {
@@ -44,6 +125,7 @@ $('search').addEventListener('submit', async event => {
   event.preventDefault();
   const q = fields();
   if (q.jurisdiction === 'TO') return searchToronto(q);
+  tuckAwayResults();
   if (q.mode === 'search' && Math.max(q.q.length, q.town.length, q.address.length) < 2) {
     $('status').textContent = 'Enter at least two characters of a name, community or street.';
     return;
@@ -68,7 +150,7 @@ $('search').addEventListener('submit', async event => {
     $('status').append(' · ', link('Link to repeat this live search', url),
       ' (includes the search terms and may return newer reports)');
   } catch (error) {
-    if (token === generation) $('status').textContent = error.message + ' The previous results below are unchanged.';
+    if (token === generation) searchFailure(q,error);
   } finally {
     if (token === generation) $('submit').disabled = false;
   }
@@ -77,6 +159,7 @@ function showSaved(){
   generation++;
   $('submit').disabled=false;
   resetAddress();
+  $('results').dataset.label='My watchlist';
   $('results').replaceChildren();
   $('status').textContent=watch.length+(watch.length===1?' watched establishment':' watched establishments');
   for(const item of watch){
@@ -85,6 +168,7 @@ function showSaved(){
     const button=el('button',toronto?'Find this Toronto establishment':'Run saved search');
     const remove=el('button','Remove from watchlist','quiet');
     actions.append(button,remove);
+    if(item.shared_report)actions.append(el('span','This listing shares provincial report '+item.id+' with other results.','small'));
     card.append(el('span',toronto?'TORONTO':'NOVA SCOTIA','eyebrow'),el('h2',item.name),el('p',item.address),actions);
     button.onclick=()=>{
       if(toronto){
@@ -98,7 +182,7 @@ function showSaved(){
       }
     };
     remove.onclick=()=>{
-      watch=watch.filter(w=>w.id!==item.id);
+      watch=watch.filter(w=>!sameListing(w,item));
       persist();
       showSaved();
     };
@@ -177,7 +261,7 @@ source.append(link('City of Toronto DineSafe data', 'https://open.toronto.ca/dat
 box.append(source);
 for(const g of report.groups){const section=el('section',undefined,'timeline');section.append(el('h3',g.date+' · '+g.status));for(const o of g.observations){const block=el('div',undefined,'finding');if(o.observation)block.append(el('p',o.observation));if(o.typeDesc)block.append(el('p',o.typeDesc));if(o.deficiencyDesc)block.append(el('p','Category: '+o.deficiencyDesc));if(o.severity)block.append(el('p','Published severity: '+o.severity));block.append(el('p',o.OutcomeDesc?'Outcome: '+o.OutcomeDesc+(o.OutcomeDate?' · '+o.OutcomeDate:''):'No enforcement outcome supplied in this row.'));if(o.amountFined)block.append(el('p','Published fine amount: '+o.amountFined));section.append(block);}box.append(section);}
 const download=el('button','Download this dated report','quiet');download.onclick=()=>{const url=URL.createObjectURL(new Blob([torontoText(report,meta)],{type:'text/plain;charset=utf-8'})),a=el('a');a.href=url;a.download='inspectiontrail-toronto-'+report.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};box.append(download);return box;}
-async function searchToronto(query){const token=++generation;$('submit').disabled=true;$('status').textContent='Loading the Toronto DineSafe capture…';try{const meta=await readToronto();if(token!==generation)return;const rows=matchesToronto(meta.records,query);$('results').replaceChildren();let shown=0;const more=el('button','Show 50 more establishments','quiet');
+async function searchToronto(query){const token=++generation;$('submit').disabled=true;$('status').textContent='Loading the Toronto DineSafe capture…';try{const meta=await readToronto();if(token!==generation)return;const rows=matchesToronto(meta.records,query);$('results').dataset.label='Toronto · '+describeSearch(query);$('results').replaceChildren();let shown=0;const more=el('button','Show 50 more establishments','quiet');
 function showMore(){more.remove();for(const row of rows.slice(shown,shown+50)){const card=el('article',undefined,'card'),actions=el('div',undefined,'actions'),open=el('button','Read inspection history'),key='TO:'+row.id,save=el('button',watch.some(w=>w.id===key)?'Remove from watchlist':'Watch establishment','quiet'),area=el('div');open.setAttribute('aria-expanded','false');card.append(el('span','TORONTO · DATED DOWNLOAD','eyebrow'),el('h2',row.name),el('p',row.address),el('p','Latest recorded: '+row.latest_date+' · '+row.latest_statuses.join(' / '),'small'));actions.append(open,save);card.append(actions,area);$('results').append(card);
 save.onclick=()=>{const existing=watch.some(w=>w.id===key);watch=existing?watch.filter(w=>w.id!==key):[...watch,{id:key,name:row.name,address:row.address,query:{jurisdiction:'TO',q:row.name,address:''}}];save.textContent=existing?'Watch establishment':'Remove from watchlist';persist();};
 open.onclick=async()=>{if(open.getAttribute('aria-expanded')==='true'){area.hidden=true;open.setAttribute('aria-expanded','false');open.textContent='Read inspection history';return;}area.hidden=false;open.disabled=true;try{const report=await torontoReport(row);area.replaceChildren(torontoView(report,meta));open.setAttribute('aria-expanded','true');open.textContent='Hide inspection history';}catch(e){area.replaceChildren(el('p',e.message,'notice'));}finally{open.disabled=false;}};

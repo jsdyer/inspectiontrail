@@ -47,7 +47,7 @@ def main():
     page.locator('#query').fill('Any New Cafe');page.locator('#town').fill('');page.locator('#submit').click()
     page.get_by_role('heading',name='<img src=x onerror=alert(1)> New Cafe').wait_for()
     assert page.locator('#results img').count()==0
-    assert '1 establishment ·' in page.locator('#status').inner_text()
+    assert '1 listing ·' in page.locator('#status').inner_text()
     repeat=page.get_by_role('link',name='Link to repeat this live search')
     assert 'q=Any+New+Cafe' in repeat.get_attribute('href') and 'lookup=1' in repeat.get_attribute('href')
     repeat.click()
@@ -58,7 +58,48 @@ def main():
     page.route('**/api/inspectiontrail/search?**',lambda route:route.fulfill(status=502,json={'error':{'message':'The provincial source is unavailable.'}}))
     page.locator('#query').fill('Another Cafe');page.locator('#submit').click()
     page.wait_for_function("document.querySelector('#status').textContent.includes('previous results')")
+    assert page.locator('#previous-results .card').first.is_hidden()
+    assert 'Another Cafe' in page.inner_text('#status')
+    assert page.locator('#status a').get_attribute('href').endswith('/Request.aspx')
+    page.click('#previous-results summary')
     assert 'New Cafe' in page.locator('#results').inner_text()
+    shared={'fetched_at':payload['fetched_at'],'data':dict(payload['data'],total=2,establishments=[
+     dict(id='88',name=name,address=street,shared_report=True)
+     for name,street in [('Market','First St'),('Other Market','Second St')]])}
+    page.route('**/api/inspectiontrail/search?**',lambda route:route.fulfill(status=200,json=shared))
+    with page.expect_request('**/api/inspectiontrail/search?**') as retry:
+     page.get_by_role('button',name='Retry this search').click()
+    assert 'q=Another+Cafe' in retry.value.url
+    page.get_by_role('heading',name='Other Market').wait_for()
+    assert page.locator('#previous-results').count()==0
+    assert '2 listings' in page.inner_text('#status')
+    cards=page.locator('#results .card')
+    assert 'Several provincial listings' in cards.first.inner_text()
+    page.route('**/api/inspectiontrail/report?**',lambda route:route.fulfill(status=502,body='Bad gateway'))
+    cards.first.get_by_role('button',name='Read inspection history').click()
+    cards.first.get_by_role('button',name='Retry inspection history').wait_for()
+    assert cards.first.locator('.lookup-error a').get_attribute('href').endswith('/Request.aspx')
+    report={'fetched_at':payload['fetched_at'],'data':{'source_updated':'Today','report':{
+     'id':'88','name':'Official Market','address':'Third Street','advisories':[],
+     'inspections':[dict(date='Yesterday',summary='Example',findings=[])]}}}
+    page.route('**/api/inspectiontrail/report?**',lambda route:route.fulfill(status=200,json=report))
+    cards.first.get_by_role('button',name='Retry inspection history').click()
+    cards.first.locator('.report').wait_for()
+    assert all(t in cards.first.locator('.report').inner_text() for t in ['differs','Official Market','Third Street'])
+    cards.first.get_by_role('button',name='Watch establishment').click()
+    cards.last.get_by_role('button',name='Watch establishment').click()
+    page.reload()
+    page.click('#show-saved')
+    for name in ['Market','Other Market']:
+     card=cards.filter(has=page.get_by_role('heading',name=name,exact=True))
+     card.get_by_role('button',name='Remove from watchlist').click()
+    assert cards.count()==1
+    page.route('**/api/inspectiontrail/search?**',lambda route:route.fulfill(status=502,body='Bad gateway'))
+    page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/?jurisdiction=NS&lookup=1&q=food')
+    page.get_by_role('button',name='Retry this search').wait_for()
+    assert page.locator('#previous-results').count()==0
+    assert 'previous results' not in page.inner_text('#status')
+    assert page.locator('#status a').get_attribute('href').endswith('/Request.aspx')
     page.screenshot(path=str(screenshots/'desktop.png'),full_page=True)
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')

@@ -7,7 +7,12 @@ function inspectionParseSearch(html){
   const date=inspectionSpan(html,'lblLastUploadDateTime'),countText=inspectionSpan(html,'LblResultsCount');
   if(!date || !/^\d+$/.test(countText))throw new Error('Unrecognized inspection search response');
   const rows=[...html.matchAll(/<tr\b[^>]*class="ResultsTableRow[^"]*"[^>]*>([\s\S]*?)<\/tr>/gi)].map(m=>{const link=m[1].match(/href="Details\.aspx\?Id1=(\d+)"[^>]*>([\s\S]*?)<\/a>/i);const address=m[1].match(/<td\b[^>]*class="ResultsTableAddress"[^>]*>([\s\S]*?)<\/td>/i);if(!link||!address)throw new Error('Unrecognized establishment row');return {id:link[1],name:inspectionText(link[2]),address:inspectionText(address[1])};});
-  if(rows.length!==Number(countText)||new Set(rows.map(x=>x.id)).size!==rows.length)throw new Error('Incomplete inspection results');
+  if(rows.length!==Number(countText))throw new Error('Incomplete inspection results');
+  // Nova Scotia sometimes links different names or addresses to the same report.
+  // Count listings before the display cap so even a later alias flags the first row.
+  const counts=new Map();
+  for(const row of rows)counts.set(row.id,(counts.get(row.id)||0)+1);
+  for(const row of rows)if(counts.get(row.id)>1)row.shared_report=true;
   return {source_updated:date,total:rows.length,truncated:rows.length>200,establishments:rows.slice(0,200)};
 }
 function inspectionParseReport(html,id){
