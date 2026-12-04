@@ -3,6 +3,7 @@ import {matchesToronto,torontoText} from './toronto.mjs';
 import {parameters,loadWatchlist,storeWatchlist,advisoryLabel,reportText} from './model.mjs';
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const storage=(()=>{try{return localStorage}catch{return null}})();
+let quebecCapture;
 let torontoIndex,torontoIndexPromise;const torontoChunks=new Map();
 let watch=loadWatchlist(storage),generation=0,config,snapshot;
 function persist(){$('storage-status').textContent=storeWatchlist(storage,watch)?'Watchlist saved on this device. Re-run a search to check for updates.':'Browser storage is unavailable. Your list will last only while this tab is open.';}
@@ -233,6 +234,16 @@ function openCaptured(params, query) {
   target.scrollIntoView({block: 'start'});
 }
 
+$('jurisdiction').addEventListener('change',()=>{
+  const jurisdiction=$('jurisdiction').value;
+  setFields({jurisdiction});
+  $('results').replaceChildren();
+  resetAddress();
+  if(jurisdiction==='QC') searchQuebec(fields());
+  else if(jurisdiction==='TO') searchToronto(fields());
+  else starter(snapshot.captures[0],false);
+});
+
 // Keep the search controls from submitting against a half-loaded configuration.
 $('submit').disabled = $('jurisdiction').disabled = $('show-saved').disabled = true;
 try {
@@ -283,16 +294,6 @@ function setJurisdiction(){
   $('query').placeholder=qc?'Business or operator':'All or part of the name';
   $('submit').textContent=ns?'Search official reports':qc?'Search Québec convictions':'Search Toronto capture';
 }
-$('jurisdiction').addEventListener('change',()=>{
-  const jurisdiction=$('jurisdiction').value;
-  setFields({jurisdiction});
-  $('results').replaceChildren();
-  resetAddress();
-  if(jurisdiction==='QC') searchQuebec(fields());
-  else if(jurisdiction==='TO') searchToronto(fields());
-  else starter(snapshot.captures[0],false);
-});
-
 function quebecCard(row){
   const card=el('article',undefined,'card qc-card');
   card.append(el('span','Québec · Judgment '+row.judgment,'eyebrow'),
@@ -322,21 +323,28 @@ async function searchQuebec(query){
   $('submit').disabled=true;
   status.textContent='Loading Québec convictions…';
   try{
-    const response=await fetch('./data/quebec.json');
-    if(!response.ok) throw Error('Capture unavailable');
-    const data=await response.json();
+    if(!quebecCapture){
+      const response=await fetch('./data/quebec.json');
+      if(!response.ok) throw Error('Capture unavailable');
+      quebecCapture=await response.json();
+    }
+    const data=quebecCapture;
     if(token!==generation)return;
     const rows=matchesQuebec(data.rows,query);
     const url=new URL(location.href);
     url.search='?jurisdiction=QC';
     url.hash='';
     for(const k of ['q','town','address']) if(query[k])url.searchParams.set(k,query[k]);
-    history.replaceState(null,'',url);
+    // Keep newly typed filters out of browser history until a visitor opens the share link.
+    const prior=new URL(location.href);
+    const unchanged=prior.searchParams.get('jurisdiction')==='QC' &&
+      ['q','town','address'].every(k=>(prior.searchParams.get(k)||'')===(query[k]||''));
+    if(!unchanged) history.replaceState(null,'',location.pathname+'?jurisdiction=QC');
     const summary=el('span');
     status.replaceChildren();
     if(data.retained)status.append(el('strong','The '+data.last_attempt_at.slice(0,10)+' refresh failed. Showing the earlier download. '));
     status.append(summary,' · Published '+data.earliest_publication+' to '+data.latest_publication+
-      ' · Downloaded '+data.checked_at.slice(0,10)+' UTC · ',link('Link to this search',url.href));
+      ' · Downloaded '+data.checked_at.slice(0,10)+' UTC · ',link('Share this search (includes filters)',url.href));
     const more=el('button','Show more convictions','quiet');
     let count=0;
     function showMore(){

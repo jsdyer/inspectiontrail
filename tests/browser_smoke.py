@@ -189,9 +189,21 @@ def main():
     page.locator('#query').fill('no-matching-fixture-xxxx')
     page.locator('#submit').click()
     page.get_by_text('No matching conviction',exact=False).first.wait_for()
+    assert 'no-matching-fixture' not in page.url and 'town=' not in page.url
+    assert 'no-matching-fixture' in page.get_by_role('link',name='Share this search').get_attribute('href')
     page.locator('#jurisdiction').select_option('NS')
     assert page.locator('#mode').is_visible()
     assert page.locator('#qc-help').is_hidden()
+    # Hold a deep-linked capture while switching provinces. A late result must not replace Nova Scotia.
+    pending=[]
+    page.route('**/data/quebec.json*',lambda route:pending.append(route))
+    page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/?jurisdiction=QC',wait_until='commit')
+    page.wait_for_function("document.querySelector('#status')?.textContent.includes('Loading Québec')")
+    page.locator('#jurisdiction').select_option('NS')
+    assert pending
+    pending[0].fulfill(status=503,body='')
+    page.wait_for_load_state()
+    assert 'Saved example' in page.locator('#status').inner_text()
     assert not errors,errors;browser.close()
    print('Browser task, persistence, safe text, source failures and mobile layout passed')
   finally:server.shutdown()
