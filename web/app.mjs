@@ -73,7 +73,40 @@ $('search').addEventListener('submit', async event => {
     if (token === generation) $('submit').disabled = false;
   }
 });
-$('show-saved').addEventListener('click',()=>{generation++;$('submit').disabled=false;resetAddress();$('results').replaceChildren();$('status').textContent=watch.length+' watched establishments · saved on this device';for(const item of watch){const card=el('article',undefined,'card'),button=el('button','Run saved search');card.append(el('h2',item.name),el('p',item.address),button);button.addEventListener('click',()=>{setFields(item.query);$('search').requestSubmit();});$('results').append(card);}if(!watch.length)$('results').append(el('p','Choose “Watch establishment” on a search result to save it here.'));});
+function showSaved(){
+  generation++;
+  $('submit').disabled=false;
+  resetAddress();
+  $('results').replaceChildren();
+  $('status').textContent=watch.length+(watch.length===1?' watched establishment':' watched establishments');
+  for(const item of watch){
+    const toronto=String(item.id).startsWith('TO:');
+    const card=el('article',undefined,'card'),actions=el('div',undefined,'actions');
+    const button=el('button',toronto?'Find this Toronto establishment':'Run saved search');
+    const remove=el('button','Remove from watchlist','quiet');
+    actions.append(button,remove);
+    card.append(el('span',toronto?'TORONTO':'NOVA SCOTIA','eyebrow'),el('h2',item.name),el('p',item.address),actions);
+    button.onclick=()=>{
+      if(toronto){
+        // The establishment ID survives name changes and distinguishes chain locations.
+        const query={jurisdiction:'TO',id:item.id.slice(3)};
+        setFields(query);
+        searchToronto(query);
+      }else{
+        setFields(item.query);
+        $('search').requestSubmit();
+      }
+    };
+    remove.onclick=()=>{
+      watch=watch.filter(w=>w.id!==item.id);
+      persist();
+      showSaved();
+    };
+    $('results').append(card);
+  }
+  if(!watch.length)$('results').append(el('p','Choose “Watch establishment” on a search result to save it here.'));
+}
+$('show-saved').addEventListener('click',showSaved);
 $('clear-saved').addEventListener('click',()=>{watch=[];persist();$('show-saved').click();});
 function openCaptured(params, query) {
   const id = params.get('capture');
@@ -149,5 +182,5 @@ function showMore(){more.remove();for(const row of rows.slice(shown,shown+50)){c
 save.onclick=()=>{const existing=watch.some(w=>w.id===key);watch=existing?watch.filter(w=>w.id!==key):[...watch,{id:key,name:row.name,address:row.address,query:{jurisdiction:'TO',q:row.name,address:''}}];save.textContent=existing?'Watch establishment':'Remove from watchlist';persist();};
 open.onclick=async()=>{if(open.getAttribute('aria-expanded')==='true'){area.hidden=true;open.setAttribute('aria-expanded','false');open.textContent='Read inspection history';return;}area.hidden=false;open.disabled=true;try{const report=await torontoReport(row);area.replaceChildren(torontoView(report,meta));open.setAttribute('aria-expanded','true');open.textContent='Hide inspection history';}catch(e){area.replaceChildren(el('p',e.message,'notice'));}finally{open.disabled=false;}};
 }shown=Math.min(rows.length,shown+50);$('status').textContent='Toronto capture · '+rows.length.toLocaleString()+(rows.length===1?' match':' matches')+' · showing '+shown+' · Source updated '+meta.source_updated+' · Retrieved '+meta.checked_at;if(shown<rows.length)$('results').append(more);}
-more.onclick=showMore;showMore();if(!rows.length)$('results').append(el('p','No match in this downloaded window. This does not establish that the establishment has no inspection history. Try another spelling or the official DineSafe search.','notice'));const u=new URL(location.href);u.search='';u.searchParams.set('jurisdiction','TO');for(const k of ['q','address','id'])if(query[k])u.searchParams.set(k,query[k]);history.replaceState(null,'',u);
+more.onclick=showMore;showMore();if(!rows.length)$('results').append(el('p',query.id?'This establishment ID is outside the current Toronto capture. Search by name or address to check other listings.':'No match in this downloaded window. This does not establish that the establishment has no inspection history. Try another spelling or the official DineSafe search.','notice'));const u=new URL(location.href);u.search='';u.searchParams.set('jurisdiction','TO');for(const k of ['q','address','id'])if(query[k])u.searchParams.set(k,query[k]);history.replaceState(null,'',u);
 }catch(e){if(token===generation)$('status').textContent=e.message+' The previous results below are unchanged.';}finally{if(token===generation)$('submit').disabled=false;}}
