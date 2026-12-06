@@ -1,3 +1,4 @@
+import {comparison} from './compare.mjs';
 // Keep the source's date, rating, counts and finding wording together on each row.
 const fold=value=>String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 export function searchRows(records,q){
@@ -27,7 +28,7 @@ export function reportText(row,data){
     'Directory edited '+data.directory_updated,'Reports edited '+data.reports_updated,
     'Inspection dates in the city file '+data.date_min+' to '+data.date_max,'Retrieved '+data.checked_at,
     'Directory names and addresses may have changed. Ratings apply only to the dated visit.',
-    ...Object.values(data.sources),
+    ...comparison(row.visits,'SU'),...Object.values(data.sources),
     ...(row.visits.length?row.visits.flatMap(v=>['',...visitLines(v),'Source row '+v.source_row]):
       ['No report matched this tracking number in the city file.'])].join('\n');
 }

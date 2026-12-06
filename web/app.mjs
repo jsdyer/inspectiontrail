@@ -1,3 +1,11 @@
+import {comparison,delay} from './compare.mjs';
+function compare(box,rows,area){
+  const [heading,...lines]=comparison(rows,area);
+  if(!heading)return;
+  const panel=el('section',undefined,'comparison');
+  panel.append(el('h4',heading),...lines.map(line=>el('p',line)));
+  box.append(panel);
+}
 import {searchRows,visitLines,reportText as surreyText} from './surrey.mjs';
 import {matchesQuebec} from './quebec.mjs';
 import {matchesToronto,torontoText} from './toronto.mjs';
@@ -95,6 +103,7 @@ function reportView(report,sourceDate,checkedAt,row){const box=el('div',undefine
   const source = el('p', 'Find ' + report.name + ' at ' + report.address + ' in ');
   source.append(link('Nova Scotia’s official search', config.official_search), '. Compare inspection dates with the provincial report.');
   box.append(source);
+  compare(box,report.inspections,'NS');
   if(report.advisories.length){box.append(el('h3','Boil-water advisory history'));for(const a of report.advisories)box.append(el('p',advisoryLabel(a),'timeline'));}else box.append(el('p','No boil-water advisory rows published in this report.','small'));
   for(const item of report.inspections){const section=el('section',undefined,'timeline');section.dataset.inspectionDate=item.date;section.append(el('h3','Inspected '+item.date));if(item.annotation)section.append(el('p',item.annotation));section.append(el('p',item.summary));for(const finding of item.findings){const block=el('div',undefined,'finding');block.append(el('strong',finding.status+' · at this inspection'),el('p',finding.finding),el('strong','Required remedy'),el('p',finding.remedy));section.append(block);}box.append(section);}
   const download=el('button','Download this dated report','quiet');download.addEventListener('click',()=>{const blob=new Blob([reportText(report,sourceDate,checkedAt)],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='inspectiontrail-'+report.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});box.append(download);return box;
@@ -333,6 +342,7 @@ function quebecCard(row){
   card.append(el('span','Québec · Judgment '+row.judgment,'eyebrow'),
     el('h2',row.name || row.operator),el('p',row.address),
     el('p','Offence '+row.offence+' · Fine '+(row.fine || 'not listed')));
+  if(delay(row))card.append(el('p',delay(row),'small'));
   if(row.name) card.append(el('p','Recorded operator · '+row.operator));
   if(row.note) {
     const note=el('p',row.note);
@@ -406,6 +416,7 @@ const source = el('p', 'Establishment ' + report.id + ' · ');
 source.append(link('City of Toronto DineSafe data', 'https://open.toronto.ca/dataset/dinesafe/'), ' · ',
   link('Link to this establishment', '?jurisdiction=TO&id=' + encodeURIComponent(report.id)));
 box.append(source);
+compare(box,report.groups,'TO');
 for(const g of report.groups){const section=el('section',undefined,'timeline');section.append(el('h3',g.date+' · '+g.status));for(const o of g.observations){const block=el('div',undefined,'finding');if(o.observation)block.append(el('p',o.observation));if(o.typeDesc)block.append(el('p',o.typeDesc));if(o.deficiencyDesc)block.append(el('p','Category: '+o.deficiencyDesc));if(o.severity)block.append(el('p','Published severity: '+o.severity));block.append(el('p',o.OutcomeDesc?'Outcome: '+o.OutcomeDesc+(o.OutcomeDate?' · '+o.OutcomeDate:''):'No enforcement outcome supplied in this row.'));if(o.amountFined)block.append(el('p','Published fine amount: '+o.amountFined));section.append(block);}box.append(section);}
 const download=el('button','Download this dated report','quiet');download.onclick=()=>{const url=URL.createObjectURL(new Blob([torontoText(report,meta)],{type:'text/plain;charset=utf-8'})),a=el('a');a.href=url;a.download='inspectiontrail-toronto-'+report.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};box.append(download);return box;}
 async function searchToronto(query){const token=++generation;$('submit').disabled=true;$('status').textContent='Loading the Toronto DineSafe capture…';try{const meta=await readToronto();if(token!==generation)return;const rows=matchesToronto(meta.records,query);$('results').dataset.label='Toronto · '+describeSearch(query);$('results').replaceChildren();let shown=0;const more=el('button','Show 50 more establishments','quiet');
@@ -456,6 +467,7 @@ function surreyCard({row,matches},q,data){
   const fill=()=>{
     if(details.childElementCount>1)return;
     details.append(el('p','Check the operator on the inspection date. A directory listing may be newer. A rating describes that visit only. Follow-ups can address different issues.'));
+    compare(details,row.visits,'SU');
     for(const v of row.visits){
       const section=el('section',undefined,'timeline');
       if(filtered && matches.includes(v))section.append(el('strong','Matches your visit filters'));

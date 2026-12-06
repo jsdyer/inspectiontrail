@@ -22,6 +22,7 @@ def main():
     page.goto(f'http://127.0.0.1:{server.server_port}/{ROOT.name}/');page.locator('.card').first.wait_for()
     page.set_viewport_size({'width':320,'height':700})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.locator('#questions article').count() >= 4
     assert page.locator('#query').bounding_box()['y'] < 700
     page.set_viewport_size({'width':1280,'height':1000})
     assert all(page.locator('#'+field).input_value()=='' for field in ['query','town','address'])
@@ -35,6 +36,7 @@ def main():
     assert '8 902550 003475' in guide.inner_text()
     page.locator('.card').first.get_by_role('button',name='Read inspection history',exact=True).click()
     page.locator('.report').first.wait_for();assert 'Inspected' in page.locator('.report').first.inner_text()
+    assert page.locator('.comparison').first.is_visible()
     assert page.locator('.report a').first.get_attribute('href').endswith('/Request.aspx')
     with page.expect_download() as download:
      page.locator('.report button').first.click()

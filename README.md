@@ -102,3 +102,17 @@ Follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/
 ## Commit and publication identity
 
 Push changes directly to this repository; never substitute a ZIP handoff. Use `911357+jsdyer@users.noreply.github.com` for both author and committer on human commits, verify both fields before pushing, and keep the authorized GitHub CLI login configured. Bot refresh commits retain their GitHub Actions noreply identity.
+
+### Questions and dated comparisons
+
+The questions below the lookup are rebuilt by `scripts/questions.py` on every
+offline build. Download `data/questions.json` for the counts and source check
+times. Toronto uses distinct dates within each establishment ID for the next
+result, including every status on a later date. A Pass with a graded observation
+uses the three named severity grades. Surrey counts source rows. Québec uses
+nonnegative calendar intervals and weights each conviction row equally. The
+saved Nova Scotia examples cannot support a provincial estimate.
+
+Edit the questions and their tests together. Run the normal build and checks
+before publishing. The two-date comparisons in histories and text downloads
+share `web/compare.mjs`. Same-day rows stay separate and no grade is inferred.
