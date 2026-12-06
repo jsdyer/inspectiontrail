@@ -137,6 +137,11 @@ function starter(c, fillForm=true) {
   generation++;
   $('submit').disabled=false;
   resetAddress();
+  if(!c){
+    $('results').replaceChildren();
+    $('status').textContent='Saved examples are unavailable. You can still run a live Nova Scotia search or choose another area.';
+    return;
+  }
   if (fillForm) setFields(c.query);
   render(c,c.query,snapshot.checked_at,'Saved example · '+c.query.label,c.reports);
 }
@@ -220,6 +225,10 @@ function openCaptured(params, query) {
   const capture = snapshot.captures.find(item => Object.hasOwn(item.reports, id));
   if (!capture) {
     setFields(query);
+    if(!snapshot.captures.length){
+      $('status').textContent='The saved examples could not load. Retry this link or search the provincial registry.';
+      return;
+    }
     $('status').textContent = 'This example is outside the current capture. Run the search to look up its latest provincial report.';
     return;
   }
@@ -256,9 +265,13 @@ $('submit').disabled = $('jurisdiction').disabled = $('show-saved').disabled = t
 try {
   [config, snapshot] = await Promise.all([
     fetch('./config.json').then(r => r.json()),
-    fetch('./data/latest.json').then(r => r.json())
+    fetch('./data/latest.json',{signal:AbortSignal.timeout(10000)})
+      .then(r=>r.ok?r.json():null)
+      .then(data=>Array.isArray(data?.captures)?data:{captures:[]})
+      .catch(()=>({captures:[]}))
   ]);
   $('submit').disabled = $('jurisdiction').disabled = $('show-saved').disabled = false;
+  setJurisdiction();
   for (const capture of snapshot.captures) {
     const button = el('button', capture.query.label, 'quiet');
     button.addEventListener('click', () => starter(capture));
@@ -299,13 +312,19 @@ try {
 function setJurisdiction(){
   const value=$('jurisdiction').value, ns=value==='NS', qc=value==='QC', su=value==='SU';
   for(const id of ['su-help','su-visit-label','su-year-label','su-finding-label'])$(id).hidden=!su;
-  $('ns-help').hidden=$('examples').hidden=!ns;
+  $('ns-help').hidden=!ns;
+  $('examples').hidden=!ns||!snapshot.captures.length;
+  $('search-scope').textContent=ns?'Nova Scotia searches go through CoolCode to the province. Enter at least two characters or choose a report list.':
+    su?'Search the Surrey download on this device. Narrow the results by year, visit type or words in a finding.':
+    qc?'Search Québec convictions on this device. Try a business, operator or town. The file excludes routine inspections.':
+    'Search the Toronto DineSafe download on this device. Try a street such as Danforth, then open a history to see visits and outcomes.';
   $('qc-help').hidden=!qc;
   $('town').disabled=value==='TO';
   $('mode').disabled=!ns;
-  $('mode').parentElement.hidden=qc||su;
+  $('town').parentElement.hidden=value==='TO';
+  $('mode').parentElement.hidden=!ns;
   $('town').placeholder=su?'Surrey':qc?'Montréal, Laval…':'Halifax, Sydney…';
-  $('address').placeholder=su?'King George, Fraser Hwy…':qc?'Rue, boulevard or postal code':'e.g. Spring Garden';
+  $('address').placeholder=su?'King George, Fraser Hwy…':qc?'Rue, boulevard or postal code':ns?'e.g. Spring Garden':'e.g. Danforth';
   $('query').placeholder=su?'Name or tracking number':qc?'Business or operator':'All or part of the name';
   $('submit').textContent=su?'Search Surrey records':ns?'Search official reports':qc?'Search Québec convictions':'Search Toronto capture';
 }
@@ -393,8 +412,18 @@ async function searchToronto(query){const token=++generation;$('submit').disable
 function showMore(){more.remove();for(const row of rows.slice(shown,shown+50)){const card=el('article',undefined,'card'),actions=el('div',undefined,'actions'),open=el('button','Read inspection history'),key='TO:'+row.id,save=el('button',watch.some(w=>w.id===key)?'Remove from watchlist':'Watch establishment','quiet'),area=el('div');open.setAttribute('aria-expanded','false');card.append(el('span','TORONTO · DATED DOWNLOAD','eyebrow'),el('h2',row.name),el('p',row.address),el('p','Latest recorded: '+row.latest_date+' · '+row.latest_statuses.join(' / '),'small'));actions.append(open,save);card.append(actions,area);$('results').append(card);
 save.onclick=()=>{const existing=watch.some(w=>w.id===key);watch=existing?watch.filter(w=>w.id!==key):[...watch,{id:key,name:row.name,address:row.address,query:{jurisdiction:'TO',q:row.name,address:''}}];save.textContent=existing?'Watch establishment':'Remove from watchlist';persist();};
 open.onclick=async()=>{if(open.getAttribute('aria-expanded')==='true'){area.hidden=true;open.setAttribute('aria-expanded','false');open.textContent='Read inspection history';return;}area.hidden=false;open.disabled=true;try{const report=await torontoReport(row);area.replaceChildren(torontoView(report,meta));open.setAttribute('aria-expanded','true');open.textContent='Hide inspection history';}catch(e){area.replaceChildren(el('p',e.message,'notice'));}finally{open.disabled=false;}};
-}shown=Math.min(rows.length,shown+50);$('status').textContent='Toronto capture · '+rows.length.toLocaleString()+(rows.length===1?' match':' matches')+' · showing '+shown+' · Source updated '+meta.source_updated+' · Retrieved '+meta.checked_at;if(shown<rows.length)$('results').append(more);}
-more.onclick=showMore;showMore();if(!rows.length)$('results').append(el('p',query.id?'This establishment ID is outside the current Toronto capture. Search by name or address to check other listings.':'No match in this downloaded window. This does not establish that the establishment has no inspection history. Try another spelling or the official DineSafe search.','notice'));const u=new URL(location.href);u.search='';u.searchParams.set('jurisdiction','TO');for(const k of ['q','address','id'])if(query[k])u.searchParams.set(k,query[k]);history.replaceState(null,'',u);
+}shown=Math.min(rows.length,shown+50);
+  $('status').replaceChildren('Toronto capture · '+rows.length.toLocaleString()+(rows.length===1?' match':' matches')+' · showing '+shown+' · Source updated '+meta.source_updated+' · Retrieved '+meta.checked_at,
+    ' · ',link('Share this Toronto search',u.href),' (includes the filters)');
+  if(shown<rows.length)$('results').append(more);
+}
+const u=new URL(location.href), prior=new URLSearchParams(u.search);
+u.search='';u.hash='';u.searchParams.set('jurisdiction','TO');
+for(const k of ['q','address','id'])if(query[k])u.searchParams.set(k,query[k]);
+const unchanged=prior.get('jurisdiction')==='TO'&&['q','address','id'].every(k=>(prior.get(k)||'')===(query[k]||''));
+history.replaceState(null,'',query.id||unchanged?u:location.pathname+'?jurisdiction=TO');
+more.onclick=showMore;showMore();
+if(!rows.length)$('results').append(el('p',query.id?'This establishment ID is outside the current Toronto capture. Search by name or address to check other listings.':'No match in this downloaded window. This does not establish that the establishment has no inspection history. Try another spelling or the official DineSafe search.','notice'));
 }catch(e){if(token===generation)$('status').textContent=e.message+' The previous results below are unchanged.';}finally{if(token===generation)$('submit').disabled=false;}}
 
 function surreyURL(q){

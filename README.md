@@ -6,9 +6,11 @@ Toronto address display omits a literal `None` missing-unit placeholder immediat
 
 <!-- coolcode:guide -->
 Pick a saved example to open a dated history without typing. In Surrey, try King George Boulevard or filter by inspection year, follow-up and words in a finding. Open the full history to see which visits matched. The city directory can be newer than the reports. Check the operator and use Fraser Health for later visits or other communities.
-In Nova Scotia, choose a month in the inspection calendar or run a live provincial search. In Toronto, try a street to see the city’s DineSafe observations and outcomes. Québec lists Food Products Act convictions. Compare the offence, judgment and publication dates before interpreting a fine.
+In Nova Scotia, choose a month in the inspection calendar or run a live provincial search. In Toronto, try a street to see the city’s DineSafe observations and outcomes. Use Share this Toronto search to repeat the filters without automatically adding typed terms to your browsing history. Québec lists Food Products Act convictions. Compare the offence, judgment and publication dates before interpreting a fine.
 An inspection describes conditions on that date. Check later entries and the official source. Watchlists stay on this device and send no alerts. Nova Scotia live terms go through CoolCode to the province. The other searches use dated downloads. Shared search links include submitted filters.
 <!-- /coolcode:guide -->
+
+If the Nova Scotia example file is temporarily unavailable, live searches and the other jurisdictions remain usable.
 
 After a successful provincial lookup, copy **Link to repeat this live search** to share the search terms. Opening that link queries the provincial source again, so matches can change. Save the dated text report to keep a specific result. Nova Scotia and Toronto include the official source and establishment identifier in downloads. Toronto timelines also link to the same establishment in the latest local capture.
 

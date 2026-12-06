@@ -70,3 +70,11 @@
 .su-card,.su-card li,#su-help,#surrey-source{overflow-wrap:anywhere}
 .su-card summary{cursor:pointer;font-weight:bold;padding:.75rem 0}
 #su-help[hidden]{display:none}
+.lookup-header .eyebrow{display:flex;align-items:center;gap:.55rem}
+#search-scope{margin:0;align-self:center;padding:.5rem .8rem;border-left:3px solid #34785e;background:#eef5ef;font-size:.94rem}
+#search .jump{align-self:center;justify-self:start;padding:.45rem 0;font-weight:650}
+#status{scroll-margin-top:1rem}
+#status:focus-visible{outline:3px solid #b47712;outline-offset:3px}
+@media(max-width:500px){#search-scope{grid-column:1/-1}}
+.lookup-header .eyebrow::before{content:"";width:28px;height:28px;background:url("./inspection.svg") center/contain no-repeat}
+.example-label{font-weight:650;margin-top:1.1rem}
