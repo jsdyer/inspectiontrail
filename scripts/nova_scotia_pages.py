@@ -6,6 +6,26 @@ from html import escape
 import json
 from urllib.parse import urlencode
 
+
+def place_searches(prefix):
+    links = []
+    for town, street, label in (
+        ("Halifax", "Argyle", "Argyle Street"),
+        ("Dartmouth", "Portland", "Portland Street"),
+        ("Wolfville", "Main", "Main Street"),
+        ("Lunenburg", "Montague", "Montague Street"),
+        ("Sydney", "Charlotte", "Charlotte Street"),
+        ("Digby", "Water", "Water Street"),
+    ):
+        query = urlencode(dict(jurisdiction="NS", lookup=1, town=town, address=street))
+        links.append(f'<a href="{prefix}?{escape(query)}#status">{label}, {town}</a>')
+    links.append(f'<a href="{prefix}?jurisdiction=NS&amp;lookup=1&amp;town=Halifax&amp;q=Donair#status">Halifax names containing “Donair”</a>')
+    return ('<section class="ns-places"><h2>Try a Nova Scotia search</h2>'
+            '<p>Each link runs a fresh provincial search through CoolCode. These are starting places, '
+            'chosen without regard to inspection outcomes. Match the street number before opening a report.</p>'
+            f'<div>{"".join(links)}</div></section>')
+
+
 TITLE = "Nova Scotia food inspection reports"
 DESCRIPTION = "Search Nova Scotia restaurant and food establishment inspection reports by name, community or street. Check an address, read findings and verify the provincial record."
 OFFICIAL_GUIDE = "https://www.novascotia.ca/food-establishment-inspection-reports"
@@ -109,6 +129,7 @@ def build_nova_scotia(stage, tool):
       <label>Community<input type="search" name="town" maxlength="100" placeholder="e.g. Halifax"></label>
       <label>Street or part of an address<input type="search" name="address" maxlength="120" placeholder="e.g. Barrington"></label>
       <button type="submit">Search provincial reports</button></form>
+      {place_searches("../../")}
       <p>Enter at least two characters in any one field. Submitting sends the search through CoolCode to the provincial registry. For the province’s own search, including inspection date ranges and closure notices, <a href="{original}">open Nova Scotia’s official food inspection search</a>.</p></section>
       <details><summary>Can’t find the restaurant or its latest report?</summary>
       <p>Try the street name alone. A sign may use a different name from the one on the report. For chains, match the civic number and community before opening the inspection history. If a broad search reaches the display limit, add the community or part of the name.</p>

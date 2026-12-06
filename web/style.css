@@ -88,3 +88,10 @@ header:not(.lookup-header) > a:first-child::before {
   margin-right: .55rem;
   background: url("./inspection.svg") center/contain no-repeat;
 }
+
+.ns-places {margin:1rem 0}
+.ns-places h2 {font-size:1.1rem;margin-bottom:.3rem}
+.ns-places p {margin:.3rem 0 .6rem}
+.ns-places div {display:flex;flex-wrap:wrap;gap:.45rem}
+.ns-places a {display:inline-block;border:1px solid currentColor;border-radius:.4rem;padding:.45rem .6rem;text-underline-offset:.15em}
+.ns-places a:is(:hover,:focus-visible) {outline:2px solid currentColor}

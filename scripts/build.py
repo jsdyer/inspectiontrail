@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 from search_metadata import add_search_metadata
 from collection import build_collection
-from nova_scotia_pages import build_nova_scotia
+from nova_scotia_pages import build_nova_scotia, place_searches
 from toronto_pages import build_toronto
 from quebec import build_quebec
 from surrey_pages import build_surrey
@@ -104,6 +104,7 @@ def build(root=ROOT):
             page = page.replace(placeholder, markup if on_coolcode else "")
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
+        page = page.replace("<!-- place-searches -->", place_searches("./"))
         page = add_search_metadata(page, tool)
         index.write_text(page, encoding="utf-8")
         build_quebec(stage)

@@ -27,6 +27,10 @@ class BuildTests(unittest.TestCase):
         self.edit(title='<img src=x onerror="bad()">')
         build(self.root)
         page = (self.root / "dist/index.html").read_text()
+        guide = (self.root / "dist/guides/nova-scotia/index.html").read_text()
+        for html, prefix in ((page, "./"), (guide, "../../")):
+            self.assertIn(prefix + "?jurisdiction=NS&amp;lookup=1&amp;town=Wolfville&amp;address=Main#status", html)
+            self.assertIn("town=Halifax&amp;q=Donair#status", html)
         self.assertIn('&lt;img', page)
         self.assertNotIn('<img', page)
         self.assertNotIn('{{', page)
