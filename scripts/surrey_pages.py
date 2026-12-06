@@ -43,7 +43,7 @@ def build_surrey(stage,tool):
         description='Search Fraser Health inspection records in '+label+'. Follow dated routine visits and follow-ups by tracking number, and check the limits of the city download.'
         url=tool['url']+'guides/'+slug+'/'
         page=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{h(title)} · Inspection Trail</title><meta name="description" content="{h(description)}"><link rel="stylesheet" href="../../style.css">
+<title>{h(title)} · Inspection Trail</title><meta name="description" content="{h(description)}"><link rel="icon" type="image/svg+xml" href="../../inspection.svg"><link rel="stylesheet" href="../../style.css">
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body><header class="lookup-header"><a href="../../">Inspection Trail</a><span class="eyebrow">BRITISH COLUMBIA · CITY OF SURREY DOWNLOAD</span><h1>{h(title)}</h1>
 <p>{dates}</p>{warning}<p><a href="{lookup(address=query)}">Search these records</a> · <a href="{lookup(address=query,visit='Follow-Up')}">Find follow-ups</a></p></header>

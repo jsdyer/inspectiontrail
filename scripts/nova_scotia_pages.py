@@ -99,7 +99,7 @@ def build_nova_scotia(stage, tool):
     page = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
       <title>{TITLE} · Inspection Trail</title><meta name="description" content="{DESCRIPTION}"><link rel="canonical" href="{canonical}">
       <meta property="og:title" content="{TITLE}"><meta property="og:description" content="{DESCRIPTION}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website">
-      <link rel="stylesheet" href="../../style.css"><script type="application/ld+json">{json.dumps(schema)}</script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
+      <link rel="icon" type="image/svg+xml" href="../../inspection.svg"><link rel="stylesheet" href="../../style.css"><script type="application/ld+json">{json.dumps(schema)}</script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
       <body class="ns-guide" data-tool-id="{escape(tool["id"])}"><header><a href="../../">Inspection Trail</a> · <a href="/">CoolCode</a>
       <h1>{TITLE}</h1><p class="intro">Search for a restaurant, takeout, grocery store or other food establishment. Match its address, then open a dated provincial report to read the findings and any required action.</p>
       <p class="commitments" data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></header>

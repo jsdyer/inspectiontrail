@@ -78,3 +78,13 @@
 @media(max-width:500px){#search-scope{grid-column:1/-1}}
 .lookup-header .eyebrow::before{content:"";width:28px;height:28px;background:url("./inspection.svg") center/contain no-repeat}
 .example-label{font-weight:650;margin-top:1.1rem}
+
+header:not(.lookup-header) > a:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+  margin-right: .55rem;
+  background: url("./inspection.svg") center/contain no-repeat;
+}
