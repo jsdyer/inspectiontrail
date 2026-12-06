@@ -96,3 +96,4 @@ header:not(.lookup-header) > a:first-child::before {
 .ns-places a {display:inline-block;border:1px solid currentColor;border-radius:.4rem;padding:.45rem .6rem;text-underline-offset:.15em}
 .ns-places a:is(:hover,:focus-visible) {outline:2px solid currentColor}
 .questions{scroll-margin-top:1rem}.questions .answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:1rem 0}.questions article,.comparison{background:#f5f8f3;color:#173831;padding:1rem;border-left:4px solid #277060;border-radius:.25rem}.questions article h3,.comparison h4{margin:.4rem 0;font-size:1.15rem}.questions article strong{color:#15574b}.comparison{margin:1rem 0}.comparison p{margin:.25rem 0}
+@media(max-width:480px){header{padding-block:16px}header h1{font-size:2rem;margin:10px 0}.lookup-main{padding-top:12px}}
