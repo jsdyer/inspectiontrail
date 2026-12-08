@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-07T23:12:13.527931+00:00",
+  "checked_at": "2026-12-08T11:41:50.552875+00:00",
   "record_count": 8,
   "captures": [
     {
@@ -11,7 +11,7 @@
         "mode": "search",
         "capture_reports": 4
       },
-      "source_updated": "7 Dec, 2026 3:16 AM",
+      "source_updated": "8 Dec, 2026 3:13 AM",
       "total": 6,
       "truncated": false,
       "establishments": [
@@ -53,6 +53,12 @@
           "address": "6422 QUINPOOL, HALIFAX",
           "advisories": [],
           "inspections": [
+            {
+              "date": "4 Dec, 2026",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and no deficiencies or Warning Reports were issued at the time of the inspection.",
+              "findings": []
+            },
             {
               "date": "12 Jun, 2026",
               "annotation": "",
@@ -706,7 +712,7 @@
         "mode": "search",
         "capture_reports": 2
       },
-      "source_updated": "7 Dec, 2026 3:16 AM",
+      "source_updated": "8 Dec, 2026 3:13 AM",
       "total": 6,
       "truncated": false,
       "establishments": [
@@ -857,7 +863,7 @@
         "mode": "search",
         "capture_reports": 2
       },
-      "source_updated": "7 Dec, 2026 3:16 AM",
+      "source_updated": "8 Dec, 2026 3:13 AM",
       "total": 1,
       "truncated": false,
       "establishments": [
@@ -930,7 +936,7 @@
         "mode": "current-closures",
         "capture_reports": 5
       },
-      "source_updated": "7 Dec, 2026 3:16 AM",
+      "source_updated": "8 Dec, 2026 3:13 AM",
       "total": 1,
       "truncated": false,
       "establishments": [
