@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-10T00:18:50.625965+00:00",
-  "last_attempt_at": "2026-12-10T00:18:50.625965+00:00",
+  "checked_at": "2026-12-10T11:35:14.278716+00:00",
+  "last_attempt_at": "2026-12-10T11:35:14.278716+00:00",
   "retained": false,
-  "record_count": 2431,
-  "earliest_publication": "2024-12-09",
-  "latest_publication": "2026-12-07"
+  "record_count": 2430,
+  "earliest_publication": "2024-12-11",
+  "latest_publication": "2026-12-09"
 }
