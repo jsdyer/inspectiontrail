@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-11T02:50:59.225886+00:00",
+  "checked_at": "2026-12-11T11:38:02.735501+00:00",
   "record_count": 8,
   "captures": [
     {
@@ -766,11 +766,6 @@
               "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
               "findings": [
                 {
-                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
-                  "status": "COMPLIED DURING INSPECTION",
-                  "remedy": "Hand sink in the kitchen must have paper towel in a dispenser."
-                },
-                {
                   "finding": "19(1)(c) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (c) that the surfaces and materials are durable, non-toxic and are easy to maintain, clean and sanitize;",
                   "status": "DEFICIENT",
                   "remedy": "In accordance with Section 2.3 of the NS Food Retail and Food Services Code, you must ensure walls and ceilings are constructed of finishes which are smooth, impermeable, and washable. In accordance with Section 2.4.2 of the NS Food Retail and Food Services Code, you must ensure all floors are durable, easily cleanable and non-slip. Replace/repair all missing wall and floor tiles in the kitchen."
@@ -779,6 +774,11 @@
                   "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
                   "status": "DEFICIENT",
                   "remedy": "In accordance with Section 2.3 of the NS Food Retail and Food Services Code, you must ensure walls and ceilings are kept in good repair. In accordance with Section 2.4.1 of the NS Food Retail and Food Services Code, you must ensure floors have coved floor-to-wall joints. In accordance with Section 2.17 of the NS Food Retail and Food Services Code, you must ensure exterior openings are protected against the entry of pests. Follow structural repair recommendations outlined by pest control company."
+                },
+                {
+                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Hand sink in the kitchen must have paper towel in a dispenser."
                 },
                 {
                   "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
@@ -953,6 +953,58 @@
           "address": "1983 UPPER WATER, HALIFAX",
           "advisories": [],
           "inspections": [
+            {
+              "date": "9 Dec, 2026",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(1)(c) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (c) that the surfaces and materials are durable, non-toxic and are easy to maintain, clean and sanitize;",
+                  "status": "DEFICIENT",
+                  "remedy": "Remove the green tarp from the bottom stainless steel shelf. Clean and sanitize the shelf and surrounding surfaces. Do not line shelves with tarps, cardboard, or other materials that cannot be easily cleaned and sanitized."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Arrange on site inspection by licensed pest control technician, obtain written report and provide to Public Health Inspector. Implement all recommendations from pest provider."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "DEFICIENT",
+                  "remedy": "Service the HOBART mechanical dishwasher to ensure it is operating as designed. Repair or replace the rinse-cycle temperature gauge/dial so the final rinse temperature can be monitored. Investigate and correct the excessive warm-up time observed for the unit. Ensure rinse aid is available and properly connected at all times. Maintain the dishwasher in good repair and verify that final rinse temperatures can be monitored during operation."
+                },
+                {
+                  "finding": "20 (1) Where a medical officer reasonably believes that (a) a health hazard exists or may exist; and (b) an order is necessary to prevent, remedy, mitigate or otherwise deal with the health hazard, the medical officer may make any order that the medical officer considers necessary to prevent, remedy, mitigate or otherwise deal with the health hazard. (2) A medical officer may make an order orally if a delay is likely to increase substantially the hazard to the public health. (3) Where an order is made orally pursuant to subsection (2), the contents and reasons for the order shall be put into writing and served on each person to whom the order was directed within seventy-two hours after the making of the oral order, but a failure to comply with this subsection does not invalidate the order. (4) A public health inspector has the same power as a medical officer to make an order under subsections (1) to (3) if the public health inspector reasonably believes that (a) a health hazard exists or may exist and an order is necessary to prevent, remedy, mitigate or otherwise deal with the health hazard; and (b) in the time necessary for a medical officer to make an order, a health hazard could arise that presents or may present a serious and imminent threat to the public health or an existing health hazard could worsen and pose a serious and imminent threat to the public health. (5) Any action taken pursuant to subsection (4) must be the minimum action that the public health inspector reasonably believes necessary to deal with the health hazard and protect the public health. (6) A public health inspector who takes action under subsection (4) must notify a medical officer about the action taken as soon as practicable.",
+                  "status": "DEFICIENT",
+                  "remedy": "Facility must address the Health hazards identified at the time of inspection to re-open: sanitation, excessive pest activity and pest contamination. Comply with sections 19(1)(c), 19(1)(e), 29(2)(a), 29(2)(b) 34 and 49(1)(a)."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "DEFICIENT",
+                  "remedy": "Remove all food ingredients, food packaging, equipment, and other stored items from shelving and storage areas as necessary to allow for thorough cleaning and sanitizing of all shelf and storage surfaces. Discard unnecessary or unused items. Once cleaning and sanitizing have been completed, reorganize and return only required items in a manner that minimizes clutter and maintains access for routine cleaning, inspection, and pest monitoring. Discard unnecessary items, including empty cans, cardboard, and other materials being retained without a food-safety purpose"
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "DEFICIENT",
+                  "remedy": "Remove oil, grease, food debris, and other accumulated contamination from beneath the cook line. Following cleaning, sanitize or otherwise appropriately disinfect affected floor surfaces."
+                },
+                {
+                  "finding": "29(2)(b) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (b) insects, rodents and other pests are controlled;",
+                  "status": "DEFICIENT",
+                  "remedy": "Clean and sanitize all areas affected by rodent droppings and urine, including but not limited to: stainless steel counter at front of prep kitchen (across from cook line), shelves beneath stainless steel counter, at all floor-wall junctions throughout the kitchen, beneath equipment, beneath and on top of wooden pallets storing bulk dry ingredients, beneath wire shelving, beneath dish pit, beneath cook line. Remove dead rodent from beneath cook line."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "DEFICIENT",
+                  "remedy": "Discard sauce bottles and ingredients contaminated by rodent droppings and urine on stainless steel shelves. Discontinue using garbage containers for the storage of food ingredients. Store bulk ingredients in food-grade containers with tight-fitting lids or maintain them in their original packaging within clean, pest-resistant containers."
+                },
+                {
+                  "finding": "49(1)(a) An operator must ensure that food ingredients and food packaging materials must be stored in a dry storage room or designated area that a) protects the food ingredient or food packaging material from contamination;",
+                  "status": "DEFICIENT",
+                  "remedy": "Ensure single-use food packaging is stored in pest-proof containers with tight-fitting lids or otherwise protected from contamination. Food packaging contaminated by rodents, along with open food packaging stored on contaminated shelving, must be discarded."
+                }
+              ]
+            },
             {
               "date": "8 Dec, 2026",
               "annotation": "",
