@@ -29,3 +29,16 @@ class TorontoTests(unittest.TestCase):
         broken=row();del broken['severity']
         with self.assertRaises(ValueError):normalize([broken])
         with self.assertRaises(ValueError):normalize([row(),row()])
+
+    def test_rows_keep_source_name_changes_and_link_only_distinct_dates(self):
+        from toronto_pages import repeat_link
+        rows=[row(),row('two',estName='Former',address='456 Example Street',inspectionStatus='Conditional Pass')]
+        report=normalize(rows)[0]
+        self.assertEqual(repeat_link(report),{})
+        other=report['groups'][1]['observations'][0]
+        self.assertEqual(other['sourceName'],'Former')
+        self.assertEqual(other['sourceAddress'],'456 Example Street')
+        self.assertNotIn('sourceName',report['groups'][0]['observations'][0])
+        rows.append(row('three',inspectionDate='2025-12-31',typeDesc=' RECORDED  finding '))
+        self.assertEqual(repeat_link(normalize(rows)[0]),{'repeat':'one'})
+        self.assertFalse(repeat_link(normalize([row(typeDesc='No infractions observed'),row('other',inspectionDate='2025-12-31',typeDesc='No infractions observed')])[0]))

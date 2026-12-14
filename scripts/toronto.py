@@ -31,6 +31,10 @@ def normalize(rows):
         r = records.setdefault(key, {'id':key, 'name':row['estName'].strip(), 'address':row['address'].strip(), 'groups':{}})
         group = r['groups'].setdefault((date,row['inspectionStatus']), {'date':date,'status':row['inspectionStatus'],'observations':[]})
         group['observations'].append({k:clean(row[k]) for k in ['unique_id','observation','typeDesc','deficiencyDesc','severity','OutcomeDate','OutcomeDesc','amountFined']})
+        # Keep any differing attribution on the exact published row.
+        for key, field, base in [('sourceName','estName','name'), ('sourceAddress','address','address')]:
+            if row[field].strip() != r[base]:
+                group['observations'][-1][key] = row[field].strip() or 'Unspecified'
     result=[]
     for r in records.values():
         r['groups']=sorted(r['groups'].values(),key=lambda g:(g['date'],g['status']),reverse=True)

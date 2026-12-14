@@ -8,7 +8,7 @@ function compare(box,rows,area){
 }
 import {searchRows,visitLines,reportText as surreyText} from './surrey.mjs';
 import {matchesQuebec} from './quebec.mjs';
-import {matchesToronto,torontoText} from './toronto.mjs';
+import {matchesToronto,torontoText,repeatedFindings,buildingLookup,observationNotes} from './toronto.mjs';
 import {parameters,loadWatchlist,storeWatchlist,advisoryLabel,reportText} from './model.mjs';
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const storage=(()=>{try{return localStorage}catch{return null}})();
@@ -301,6 +301,10 @@ try {
   } else if (params.get('jurisdiction') === 'TO') {
     const q = {jurisdiction: 'TO', q: params.get('q') || '', address: params.get('address') || '', id: params.get('id') || ''};
     setFields(q);
+    if(q.id) {
+      const key=params.has('row')?'row':'compare';
+      if(params.get(key))q[key]=params.get(key).slice(0,120);
+    }
     await searchToronto(q);
   } else if (params.get('jurisdiction') === 'NS' && (params.has('capture') || params.get('lookup') === '1')) {
     const query = {jurisdiction: 'NS', mode: 'search', q: (params.get('q') || '').slice(0,120),
@@ -326,7 +330,7 @@ function setJurisdiction(){
   $('search-scope').textContent=ns?'Nova Scotia searches go through CoolCode to the province. Enter at least two characters or choose a report list.':
     su?'Search the Surrey download on this device. Narrow the results by year, visit type or words in a finding.':
     qc?'Search Québec convictions on this device. Try a business, operator or town. The file excludes routine inspections.':
-    'Search the Toronto DineSafe download on this device. Try a street such as Danforth, then open a history to see visits and outcomes.';
+    'Search the Toronto DineSafe download on this device. Try a street such as Danforth, then compare findings across dates and check outcomes.';
   $('qc-help').hidden=!qc;
   $('town').disabled=value==='TO';
   $('mode').disabled=!ns;
@@ -411,18 +415,137 @@ async function searchQuebec(query){
 }
 async function readToronto(){if(torontoIndex)return torontoIndex;if(!torontoIndexPromise)torontoIndexPromise=fetch('./data/toronto-index.json').then(r=>{if(!r.ok)throw Error('Toronto capture could not load.');return r.json()}).then(d=>{torontoIndex=d;return d}).catch(e=>{torontoIndexPromise=null;throw e});return torontoIndexPromise;}
 async function torontoReport(row){if(!torontoChunks.has(row.chunk)){const r=await fetch('./data/toronto/'+row.chunk+'.json');if(!r.ok)throw Error('The captured Toronto timeline could not load.');torontoChunks.set(row.chunk,await r.json());}const found=torontoChunks.get(row.chunk).find(r=>r.id===row.id);if(!found)throw Error('The timeline is missing from this capture. Reload to get the latest index.');return found;}
-function torontoView(report,meta){const box=el('div',undefined,'report');box.append(el('h3','Toronto DineSafe timeline'),el('p','Source updated '+meta.source_updated+' · Retrieved '+meta.checked_at,'small'),el('p','Rows grouped by date and status; multiple same-day visits cannot be distinguished. Statuses and findings describe their published dates.'));
-const source = el('p', 'Establishment ' + report.id + ' · ');
-source.append(link('City of Toronto DineSafe data', 'https://open.toronto.ca/dataset/dinesafe/'), ' · ',
-  link('Link to this establishment', '?jurisdiction=TO&id=' + encodeURIComponent(report.id)));
-box.append(source);
-compare(box,report.groups,'TO');
-for(const g of report.groups){const section=el('section',undefined,'timeline');section.append(el('h3',g.date+' · '+g.status));for(const o of g.observations){const block=el('div',undefined,'finding');if(o.observation)block.append(el('p',o.observation));if(o.typeDesc)block.append(el('p',o.typeDesc));if(o.deficiencyDesc)block.append(el('p','Category: '+o.deficiencyDesc));if(o.severity)block.append(el('p','Published severity: '+o.severity));block.append(el('p',o.OutcomeDesc?'Outcome: '+o.OutcomeDesc+(o.OutcomeDate?' · '+o.OutcomeDate:''):'No enforcement outcome supplied in this row.'));if(o.amountFined)block.append(el('p','Published fine amount: '+o.amountFined));section.append(block);}box.append(section);}
-const download=el('button','Download this dated report','quiet');download.onclick=()=>{const url=URL.createObjectURL(new Blob([torontoText(report,meta)],{type:'text/plain;charset=utf-8'})),a=el('a');a.href=url;a.download='inspectiontrail-toronto-'+report.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};box.append(download);return box;}
+function torontoURL(report, params={}) {
+  return '?'+new URLSearchParams({jurisdiction:'TO',id:report.id,...params});
+}
+
+function repeatPanel(report, selected) {
+  const items=repeatedFindings(report.groups);
+  const panel=el('section',undefined,'repeat-panel');
+  panel.append(el('p',report.name+' · '+report.address,'small'),el('h4','Which findings appeared again?'));
+  if(report.groups.some(group=>group.observations.some(row=>row.sourceName||row.sourceAddress)))
+    panel.append(el('p','This ID has different names or addresses. Check the listings on each entry before comparing.','notice'));
+  if (!items.length) {
+    panel.append(el('p','No detailed finding appears on two different dates in this download. Only identical wording counts.'));
+    return panel;
+  }
+  const label=el('label','Compare a finding ('+items.length+')');
+  const choice=el('select');
+  items.forEach((item,i)=>choice.add(new Option(item.dates.size+' dates · '+item.text,i)));
+  label.append(choice);
+  if(items.length>1)panel.append(label);
+  const summary=el('div');
+  summary.setAttribute('aria-live','polite');
+  panel.append(summary);
+  function draw(item) {
+    const id=[...item.rows][0].unique_id;
+    summary.replaceChildren(el('p',item.text,'repeat-detail'),
+      el('strong','Recorded on '+item.dates.size+' different dates'),
+      el('p','Same wording for this establishment ID. A later pass or a gap cannot tell us if the issue was fixed. Operators may have changed.','small'),
+      link('Link to this comparison',torontoURL(report,{compare:id})));
+    for (const group of report.groups) {
+      const rows=group.observations.filter(row=>item.rows.has(row));
+      const entry=el('div',undefined,rows.length?'repeat-date':'repeat-date small');
+      entry.append(el('strong',group.date+' · '+group.status));
+      if (!rows.length) entry.append(el('div','This wording was absent.'));
+      for(const row of rows) {
+        for(const note of observationNotes(row))entry.append(el('div',note));
+        entry.append(link('See original entry for '+group.date,torontoURL(report,{row:row.unique_id})));
+      }
+      summary.append(entry);
+    }
+  }
+  const index=selected ? items.findIndex(item=>[...item.rows].some(row=>row.unique_id===selected)) : 0;
+  if(index<0) {
+    if(items.length===1)panel.insertBefore(label,summary);
+    choice.insertBefore(new Option('Choose another finding',''),choice.firstChild);
+    choice.value='';
+  } else {
+    choice.value=String(index);
+    draw(items[index]);
+  }
+  choice.onchange=()=>choice.value==='' ? summary.replaceChildren() : draw(items[choice.value]);
+  return panel;
+}
+
+function torontoView(report,meta,query) {
+  const box=el('div',undefined,'report');
+  box.append(el('h3','Toronto DineSafe timeline'),el('p','Source updated '+meta.source_updated+' · Retrieved '+meta.checked_at,'small'),
+    el('p','We group rows by date and status. There is no separate visit ID. Statuses describe the dates shown.'));
+  const source=el('p','Establishment '+report.id+' · ');
+  source.append(link('City of Toronto DineSafe data','https://open.toronto.ca/dataset/dinesafe/'),' · ',
+    link('Link to this establishment',torontoURL(report)));
+  box.append(source);
+  const panel=repeatPanel(report,query.compare);
+  box.append(panel);
+  compare(box,report.groups,'TO');
+
+  const lookup=buildingLookup(report.address);
+  if(lookup){
+    const next=el('p',undefined,'building-lookup');
+    next.append(link('Search rental buildings at '+lookup.street+' in Building Report',lookup.url),
+      el('span','Toronto apartment evaluations cover a separate program. Different premises can share an address.','small'));
+    box.append(next);
+  }
+  const label=el('label','Filter the full timeline by status');
+  const status=el('select');
+  status.add(new Option('All statuses',''));
+  for(const value of new Set(report.groups.map(g=>g.status)))status.add(new Option(value,value));
+  label.append(status);
+  if(status.options.length>2)box.append(label);
+  const timeline=el('div');
+  box.append(timeline);
+  let target=query.compare && panel.querySelector('.repeat-detail') ? panel : null;
+  for(const g of report.groups) {
+    const section=el('section',undefined,'timeline');
+    section.dataset.status=g.status;
+    section.append(el('h3',g.date+' · '+g.status));
+    for(const o of g.observations) {
+      const block=el('div',undefined,'finding');
+      if(query.row && query.row===o.unique_id) {
+        block.classList.add('linked-row');
+        block.append(el('strong',report.name+' · '+g.date+' · '+g.status));
+        target=block;
+      }
+      if(o.observation)block.append(el('p',o.observation));
+      if(o.typeDesc)block.append(el('p',o.typeDesc));
+      if(o.deficiencyDesc)block.append(el('p','Category: '+o.deficiencyDesc));
+      for(const note of observationNotes(o))block.append(el('p',note));
+      block.append(link('Link to this entry',torontoURL(report,{row:o.unique_id})));
+      section.append(block);
+    }
+    timeline.append(section);
+  }
+  status.onchange=()=>{
+    for(const section of timeline.children)section.hidden=!!status.value&&section.dataset.status!==status.value;
+  };
+  if(query.row||query.compare) {
+    if(!target) {
+      target=el('p','This linked entry or comparison is unavailable in the current download. Check the full timeline below.','notice');
+      box.insertBefore(target,panel);
+    }
+    target.tabIndex=-1;
+    target.dataset.target='true';
+  }
+  const download=el('button','Download this dated report','quiet');
+  download.onclick=()=>{
+    const url=URL.createObjectURL(new Blob([torontoText(report,meta)],{type:'text/plain;charset=utf-8'})),a=el('a');
+    a.href=url;a.download='inspectiontrail-toronto-'+report.id+'.txt';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  box.append(download);
+  return box;
+}
 async function searchToronto(query){const token=++generation;$('submit').disabled=true;$('status').textContent='Loading the Toronto DineSafe capture…';try{const meta=await readToronto();if(token!==generation)return;const rows=matchesToronto(meta.records,query);$('results').dataset.label='Toronto · '+describeSearch(query);$('results').replaceChildren();let shown=0;const more=el('button','Show 50 more establishments','quiet');
-function showMore(){more.remove();for(const row of rows.slice(shown,shown+50)){const card=el('article',undefined,'card'),actions=el('div',undefined,'actions'),open=el('button','Read inspection history'),key='TO:'+row.id,save=el('button',watch.some(w=>w.id===key)?'Remove from watchlist':'Watch establishment','quiet'),area=el('div');open.setAttribute('aria-expanded','false');card.append(el('span','TORONTO · DATED DOWNLOAD','eyebrow'),el('h2',row.name),el('p',row.address),el('p','Latest recorded: '+row.latest_date+' · '+row.latest_statuses.join(' / '),'small'));actions.append(open,save);card.append(actions,area);$('results').append(card);
+function showMore(){more.remove();for(const row of rows.slice(shown,shown+50)){const card=el('article',undefined,'card'),actions=el('div',undefined,'actions'),open=el('button','Read inspection history'),key='TO:'+row.id,save=el('button',watch.some(w=>w.id===key)?'Remove from watchlist':'Watch establishment','quiet'),area=el('div');open.setAttribute('aria-expanded','false');card.append(el('span','TORONTO · DATED DOWNLOAD','eyebrow'),el('h2',row.name),el('p',row.address),el('p','Latest recorded: '+row.latest_date+' · '+row.latest_statuses.join(' / '),'small'));actions.append(open,save);
+if(row.repeat)actions.append(link('Compare repeated findings',torontoURL(row,{compare:row.repeat})));
+card.append(actions,area);$('results').append(card);
 save.onclick=()=>{const existing=watch.some(w=>w.id===key);watch=existing?watch.filter(w=>w.id!==key):[...watch,{id:key,name:row.name,address:row.address,query:{jurisdiction:'TO',q:row.name,address:''}}];save.textContent=existing?'Watch establishment':'Remove from watchlist';persist();};
-open.onclick=async()=>{if(open.getAttribute('aria-expanded')==='true'){area.hidden=true;open.setAttribute('aria-expanded','false');open.textContent='Read inspection history';return;}area.hidden=false;open.disabled=true;try{const report=await torontoReport(row);area.replaceChildren(torontoView(report,meta));open.setAttribute('aria-expanded','true');open.textContent='Hide inspection history';}catch(e){area.replaceChildren(el('p',e.message,'notice'));}finally{open.disabled=false;}};
+open.onclick=async()=>{if(open.getAttribute('aria-expanded')==='true'){area.hidden=true;open.setAttribute('aria-expanded','false');open.textContent='Read inspection history';return;}area.hidden=false;open.disabled=true;try{const report=await torontoReport(row);area.replaceChildren(torontoView(report,meta,query));
+const target=area.querySelector('[data-target]');
+if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}
+open.setAttribute('aria-expanded','true');open.textContent='Hide inspection history';}catch(e){area.replaceChildren(el('p',e.message,'notice'));}finally{open.disabled=false;}};
+if(query.id && (query.row || query.compare))open.click();
 }shown=Math.min(rows.length,shown+50);
   $('status').replaceChildren('Toronto capture · '+rows.length.toLocaleString()+(rows.length===1?' match':' matches')+' · showing '+shown+' · Source updated '+meta.source_updated+' · Retrieved '+meta.checked_at,
     ' · ',link('Share this Toronto search',u.href),' (includes the filters)');
@@ -430,7 +553,7 @@ open.onclick=async()=>{if(open.getAttribute('aria-expanded')==='true'){area.hidd
 }
 const u=new URL(location.href), prior=new URLSearchParams(u.search);
 u.search='';u.hash='';u.searchParams.set('jurisdiction','TO');
-for(const k of ['q','address','id'])if(query[k])u.searchParams.set(k,query[k]);
+for(const k of ['q','address','id','row','compare'])if(query[k])u.searchParams.set(k,query[k]);
 const unchanged=prior.get('jurisdiction')==='TO'&&['q','address','id'].every(k=>(prior.get(k)||'')===(query[k]||''));
 history.replaceState(null,'',query.id||unchanged?u:location.pathname+'?jurisdiction=TO');
 more.onclick=showMore;showMore();

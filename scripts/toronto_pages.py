@@ -5,6 +5,19 @@ from urllib.parse import urlencode
 from collections import Counter
 from toronto import PAGE, OFFICIAL
 
+def repeat_link(record):
+    """Surface a direct link to the most frequent detail, as in repeatedFindings()."""
+    details = {}
+    for group in record['groups']:
+        for row in group['observations']:
+            key = ' '.join(row['typeDesc'].lower().split())
+            if not key or re.match(r'no (infractions?|violations?)\b', key):
+                continue
+            dates, uid = details.setdefault(key, (set(), row['unique_id']))
+            dates.add(group['date'])
+    dates, uid = max(details.values(), key=lambda pair: len(pair[0]), default=(set(), None))
+    return {'repeat': uid} if len(dates) > 1 else {}
+
 def folded(value): return unicodedata.normalize('NFKD',value).encode('ascii','ignore').decode().lower()
 def encode(value): return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 
@@ -27,7 +40,7 @@ def build_toronto(stage,tool):
     for start in range(0,len(records),100):
         rows=records[start:start+100];payload=encode(rows);key=hashlib.sha256(payload.encode()).hexdigest()[:20]
         (chunks/(key+'.json')).write_text(payload)
-        index.extend({k:r[k] for k in ['id','name','address','latest_date','latest_statuses']}|{'chunk':key} for r in rows)
+        index.extend({k:r[k] for k in ['id','name','address','latest_date','latest_statuses']}|{'chunk':key}|repeat_link(r) for r in rows)
     meta={k:v for k,v in capture.items() if k!='records'}
     (stage/'data/toronto-index.json').write_text(encode(meta|{'records':index}))
     import shutil

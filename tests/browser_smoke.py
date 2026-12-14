@@ -210,6 +210,24 @@ def main():
     page.wait_for_load_state()
     assert 'Saved example' in page.locator('#status').inner_text()
     base=f'http://127.0.0.1:{server.server_port}/{ROOT.name}/'
+    # Exercise deep links against the current Toronto capture, independent of any one business.
+    records=json.loads((ROOT/'dist/data/toronto-index.json').read_text())['records']
+    candidate=next(row for row in records if row.get('repeat') and row['address'][:1].isdigit())
+    page.set_viewport_size({'width':320,'height':800})
+    address=base+'?jurisdiction=TO&id='+candidate['id']
+    page.goto(address)
+    page.get_by_text('Compare repeated findings',exact=True).click()
+    panel=page.locator('.repeat-panel')
+    panel.locator('.repeat-detail').wait_for()
+    assert panel.locator('a[href*="row="]').count()>=2
+    assert page.locator('.building-lookup a').get_attribute('href').startswith('/buildingreport/?city=toronto&q=')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    panel.locator('a[href*="row="]').first.click()
+    page.locator('.linked-row').wait_for()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.goto(address+'&compare=expired')
+    page.locator('.report .notice[data-target]').wait_for()
+    assert not panel.locator('.repeat-detail').count()
     page.set_viewport_size({'width':360,'height':844})
     page.goto(base+'guides/surrey/')
     page.locator('a[href*="&id="]').first.click()

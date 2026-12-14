@@ -97,3 +97,14 @@ header:not(.lookup-header) > a:first-child::before {
 .ns-places a:is(:hover,:focus-visible) {outline:2px solid currentColor}
 .questions{scroll-margin-top:1rem}.questions .answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:1rem 0}.questions article,.comparison{background:#f5f8f3;color:#173831;padding:1rem;border-left:4px solid #277060;border-radius:.25rem}.questions article h3,.comparison h4{margin:.4rem 0;font-size:1.15rem}.questions article strong{color:#15574b}.comparison{margin:1rem 0}.comparison p{margin:.25rem 0}
 @media(max-width:480px){header{padding-block:16px}header h1{font-size:2rem;margin:10px 0}.lookup-main{padding-top:12px}}
+
+.repeat-panel,.linked-row{scroll-margin-top:1rem;background:#eef5eb;padding:1rem;border:1px solid #b5cebb;border-radius:8px;overflow-wrap:anywhere}
+.repeat-panel h4{margin:0 0 .65rem;font-size:1.15rem}
+.repeat-panel label,.report label{min-width:0}
+.repeat-panel select{min-width:0;text-overflow:ellipsis}
+.repeat-detail{font-size:1.04rem;font-weight:700;line-height:1.4}
+.repeat-date{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #bfd2c2}
+.repeat-date strong{display:block}
+.repeat-date a,.building-lookup span{display:block;margin-top:.25rem}
+.report .linked-row{border:2px solid #316448;padding:1rem}
+@media print{.repeat-panel a,.building-lookup,.report label,.finding a{display:none}}
