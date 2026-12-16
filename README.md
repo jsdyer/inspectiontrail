@@ -34,7 +34,7 @@ The city supplies critical and non-critical counts, inspection types, occasional
 
 ## Toronto source and limitations
 
-Toronto uses the daily [DineSafe open dataset](https://open.toronto.ca/dataset/dinesafe/) under the Open Government Licence – Toronto. The importer selects the current `Dinesafe.csv` resource explicitly, rather than the older trademark-named resources. Missing columns, duplicate observation IDs and unexpectedly small captures fail validation before replacing the previous capture. Publisher resource timestamp, retrieval timestamp, source-row SHA-256 and observed date range are stored separately in `web/data/toronto-status.json`.
+Toronto uses the daily [DineSafe open dataset](https://open.toronto.ca/dataset/dinesafe/) under the Open Government Licence – Toronto. The importer selects the current `Dinesafe.csv` resource explicitly, rather than the older trademark-named resources. A mismatch with the city’s published file size, missing or repeated columns, malformed rows, duplicate observation IDs and unexpectedly small captures fail validation before replacing the previous capture. Publisher resource timestamp, retrieval timestamp, source-row SHA-256 and observed date range are stored separately in `web/data/toronto-status.json`.
 
 The source has one row per published observation, with no inspection-visit ID. Grouping by establishment, date and status is for display only. Same-day different statuses are all preserved. The downloadable window is not a complete lifetime history. `None` outcome fields mean no outcome supplied, not that a problem was resolved. A previous closure does not mean an establishment remains closed. Address text is retained from the source.
 

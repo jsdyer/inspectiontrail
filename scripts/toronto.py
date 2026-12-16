@@ -49,6 +49,24 @@ def fetch(url,limit=100_000_000):
     if len(raw)>limit: raise ValueError('DineSafe source exceeded size limit')
     return raw
 
+def read_export(raw, source):
+    # Toronto publishes the size in bytes of this exact downloadable CSV.
+    # A lost final line can otherwise leave the same number of establishments.
+    size = source.get('size')
+    if type(size) is not int or size <= 0 or len(raw) != size:
+        raise ValueError('DineSafe CSV size differs from the selected city edition')
+    reader = csv.DictReader(io.StringIO(raw.decode('utf-8-sig'), newline=''), strict=True)
+    fields = reader.fieldnames or []
+    if len(set(fields)) != len(fields) or not REQUIRED.issubset(fields):
+        raise ValueError('DineSafe columns changed or repeated')
+    rows = []
+    for row in reader:
+        if None in row or None in row.values():
+            raise ValueError(f'Wrong number of fields at DineSafe line {reader.line_num}')
+        rows.append(row)
+    return rows
+
+
 def refresh(cache=None):
     package=json.loads((cache/'toronto-package.json').read_bytes()) if cache else json.loads(fetch(PACKAGE))['result']
     if package.get('license_id')!='open-government-licence-toronto': raise ValueError('Review changed DineSafe licence')
@@ -56,7 +74,7 @@ def refresh(cache=None):
     if len(candidates)!=1: raise ValueError('Review DineSafe resource selection')
     source=candidates[0]
     raw=(cache/'toronto.csv').read_bytes() if cache else fetch(source['url'])
-    rows=list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))));records=normalize(rows)
+    rows=read_export(raw,source);records=normalize(rows)
     if len(records)<1000: raise ValueError('DineSafe capture unexpectedly small; previous capture retained')
     now=datetime.now(timezone.utc).isoformat()
     capture={'schema':1,'checked_at':now,'source_updated':source.get('last_modified'), 'source':PAGE,'download_url':source['url'],'licence':'Open Government Licence – Toronto','sha256':hashlib.sha256(raw).hexdigest(),'row_count':len(rows),'record_count':len(records),'date_min':min(r['inspectionDate'] for r in rows),'date_max':max(r['inspectionDate'] for r in rows),'records':records}

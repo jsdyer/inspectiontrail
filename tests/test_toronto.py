@@ -1,7 +1,7 @@
 import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from toronto import normalize,REQUIRED
+from toronto import normalize,REQUIRED,read_export
 from toronto_pages import display_address
 
 def row(uid='one',**changes):
@@ -24,6 +24,26 @@ class TorontoTests(unittest.TestCase):
         data=normalize([row(),row('two',estId='New999',inspectionStatus='New publisher wording')])
         self.assertEqual(len(data),2)
         self.assertEqual(data[1]['latest_statuses'],['New publisher wording'])
+
+    def test_city_file_size_and_record_width(self):
+        import csv, io
+        stream=io.StringIO(newline='')
+        writer=csv.DictWriter(stream,fieldnames=sorted(REQUIRED))
+        writer.writeheader()
+        writer.writerow(row(typeDesc="First, second\nthird"))
+        short=stream.getvalue().encode('utf-8-sig')
+        writer.writerow(row('two'))
+        whole=stream.getvalue().encode('utf-8-sig')
+        source={'size':len(whole)}
+        rows=read_export(whole,source)
+        self.assertEqual(rows[0]['typeDesc'],"First, second\nthird")
+        self.assertEqual(len(normalize(rows)[0]['groups'][0]['observations']),2)
+        with self.assertRaisesRegex(ValueError, 'size'):
+            read_export(short,source)
+        for bad in (whole.replace(b'estId',b'address',1),
+                    whole+b'short,row\n',whole.rstrip()+b',extra\n'):
+            with self.assertRaises(ValueError):
+                read_export(bad,{'size':len(bad)})
 
     def test_schema_loss_or_duplicate_rows_fail_closed(self):
         broken=row();del broken['severity']
