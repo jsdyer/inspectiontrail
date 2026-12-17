@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-16T22:46:14.470870+00:00",
-  "record_count": 8,
+  "checked_at": "2026-12-17T11:36:01.865534+00:00",
+  "record_count": 7,
   "captures": [
     {
       "query": {
@@ -11,7 +11,7 @@
         "mode": "search",
         "capture_reports": 4
       },
-      "source_updated": "15 Dec, 2026 3:14 AM",
+      "source_updated": "17 Dec, 2026 3:10 AM",
       "total": 6,
       "truncated": false,
       "establishments": [
@@ -712,7 +712,7 @@
         "mode": "search",
         "capture_reports": 2
       },
-      "source_updated": "15 Dec, 2026 3:14 AM",
+      "source_updated": "17 Dec, 2026 3:10 AM",
       "total": 6,
       "truncated": false,
       "establishments": [
@@ -863,7 +863,7 @@
         "mode": "search",
         "capture_reports": 2
       },
-      "source_updated": "15 Dec, 2026 3:14 AM",
+      "source_updated": "17 Dec, 2026 3:10 AM",
       "total": 1,
       "truncated": false,
       "establishments": [
@@ -936,213 +936,11 @@
         "mode": "current-closures",
         "capture_reports": 5
       },
-      "source_updated": "15 Dec, 2026 3:14 AM",
-      "total": 1,
+      "source_updated": "17 Dec, 2026 3:10 AM",
+      "total": 0,
       "truncated": false,
-      "establishments": [
-        {
-          "id": "3667085",
-          "name": "Alexandra's Pizza Woodside",
-          "address": "205 PLEASANT, DARTMOUTH"
-        }
-      ],
-      "reports": {
-        "3667085": {
-          "id": "3667085",
-          "name": "Alexandra's Pizza Woodside",
-          "address": "205 PLEASANT, DARTMOUTH",
-          "advisories": [],
-          "inspections": [
-            {
-              "date": "27 Nov, 2026",
-              "annotation": "",
-              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
-              "findings": [
-                {
-                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
-                  "status": "DEFICIENT",
-                  "remedy": "In accordance with Section 2.3 of the NS Food Retail and Food Services Code, you must ensure walls and ceilings are kept in good repair. In accordance with Section 2.4.1 of the NS Food Retail and Food Services Code, you must ensure floors have coved floor-to-wall joints. In accordance with Section 2.9 of the NS Food Retail and Food Services Code, you must ensure: all shelving and food is maintained a minimum of 15 cm (6 inches) off the floor; storage areas are located in a dry, pest-free location. In accordance with Section 2.17 of the NS Food Retail and Food Services Code, you must ensure exterior openings are protected against the entry of pests. In accordance with Section 4.3.3 of the NS Food Retail and Food Services Code, you must immediately treat the presence of pests by inspecting and discarding any adulterated food."
-                },
-                {
-                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
-                  "status": "DEFICIENT",
-                  "remedy": "In accordance with Section 2.15 of the NS Food Retail and Food Services Code, you must equip toilet rooms for staff and the public with hand washing stations. Handwash stations must have soap and paper towel in dispensing units."
-                },
-                {
-                  "finding": "19(3) A food establishment must have lighting, ventilation, heating, refrigeration and plumbing that is appropriate to the specific activities of the food establishment and that is considered acceptable by the Minister.",
-                  "status": "DEFICIENT",
-                  "remedy": "In accordance with Section 2.7 of the NS Food Retail and Food Services Code, you must supply the food premise with artificial light to ensure the safe and sanitary production of food. Ensure light is added to dry storage room."
-                },
-                {
-                  "finding": "23(1)(b) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (b) allow adequate cleaning, sanitizing and maintenance.",
-                  "status": "DEFICIENT",
-                  "remedy": "In accordance with Section 4.1 of the NS Food Retail and Food Services Code, you must ensure all equipment is maintained and functional for its intended use. Ensure leaking grease trap is repaired or replaced."
-                },
-                {
-                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
-                  "status": "DEFICIENT",
-                  "remedy": "Pest droppings observed throughout facility, on food contact surfaces and inside equipment. Ensure areas affected by droppings are thoroughly cleaned and disinfected."
-                },
-                {
-                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
-                  "status": "DEFICIENT",
-                  "remedy": "Three compartment sink taps/sprayer leaking. Drainage pipe leaking underneath three compartment sink. Ensure the leaks are repaired. Sprayer/taps need to be repaired or replaced to provide adequate pressure."
-                },
-                {
-                  "finding": "29(2)(b) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (b) insects, rodents and other pests are controlled;",
-                  "status": "DEFICIENT",
-                  "remedy": "In accordance with Section 4.3.4 of the NS Food Retail and Food Services Code, you must ensure: a. Pest control devices that are used are designed and located to effectively control the presence of pests in a food premises. b. Insect control devices that are used to electrocute flying insects are located at least 2 metres (6 feet) away from any food handling area. Ensure these devices are equipped with an escape resistant trap, and are emptied and cleaned regularly. c. Insect control devices used that are designed to trap insects by adhesive or devices that may expel the insects or insect fragments are installed so that the dead insects or insect fragments cannot fall onto exposed food or equipment. Ensure insect traps (sticky tapes or similar devices) are changed regularly or when loaded with insects. d. Eradication of uncontrolled pests is carried out by a certified pest control operator utilizing approved chemicals and methods. Ensure facility is serviced by a certified Pest Control Operator on an on-going basis."
-                },
-                {
-                  "finding": "29(3) A food establishment must provide facilities and equipment to implement the maintenance, cleaning and sanitation program and must identify in their program the cleaning and sanitizing agents used in the food establishment, including their concentration and uses.",
-                  "status": "DEFICIENT",
-                  "remedy": "In accordance with Section 4.2.1(b) of the NS Food Retail and Food Services Code, you must identify all cleaning and sanitizing agents used in the Food Establishment and their concentrations. Facility must have a food grade sanitizer on-site for all food contact surfaces, cookware and dishes."
-                }
-              ]
-            },
-            {
-              "date": "17 Apr, 2026",
-              "annotation": "",
-              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and no deficiencies or Warning Reports were issued at the time of the inspection.",
-              "findings": []
-            },
-            {
-              "date": "3 Feb, 2026",
-              "annotation": "",
-              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
-              "findings": [
-                {
-                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
-                  "status": "DEFICIENT",
-                  "remedy": "In accordance with Section 2.14 of the NS Food Retail and Food Services Code, you must provide at least one hand washing station in each food preparation area. Ensure hand washing stations are equipped with single use soap and paper towel in dispensing units."
-                },
-                {
-                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
-                  "status": "DEFICIENT",
-                  "remedy": "Ensure a food grade sanitizer, mixed at the proper concentration, is used for dishes, cookware and food contact surfaces."
-                },
-                {
-                  "finding": "33(2) The operator must ensure that all refrigeration and heat-holding equipment has a temperature measuring device that is accurate and in good repair.",
-                  "status": "NON CRITICAL",
-                  "remedy": "In accordance with Section 4.1.11 of the Nova Scotia Food Services and Food Retail Code, you must: have a functioning thermometer(s) on all heating and cooling equipment; and calibrate all thermometers routinely and maintain calibration logs. Ensure each refrigeration unit has a functional thermometer."
-                }
-              ]
-            },
-            {
-              "date": "9 Apr, 2025",
-              "annotation": "",
-              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and no deficiencies or Warning Reports were issued at the time of the inspection.",
-              "findings": []
-            },
-            {
-              "date": "3 Apr, 2025",
-              "annotation": "",
-              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
-              "findings": [
-                {
-                  "finding": "19(1)(a) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (a) that the risk of contaminating the food is minimized;",
-                  "status": "DEFICIENT",
-                  "remedy": "In accordance with Section 2.3 and Section 2.4.2 of the NS Food Retail and Food Services Code, you must keep all floors, walls and ceilings in food preparation, processing and storage areas in good repair. Observed a hole in the wall in the back room. Repair hole."
-                },
-                {
-                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
-                  "status": "DEFICIENT",
-                  "remedy": "Observed no hand soap and no paper towel at the back hand wash station. Provide hand soap and paper towel in a paper towel dispenser."
-                },
-                {
-                  "finding": "20(2) A washroom facility must be constructed, equipped, and designed in accordance with the Nova Scotia Building Code.",
-                  "status": "DEFICIENT",
-                  "remedy": "Observed paper towel in the staff washroom not in the paper towel dispenser. Put paper towels in the paper towel dispenser."
-                }
-              ]
-            },
-            {
-              "date": "25 Mar, 2025",
-              "annotation": "",
-              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
-              "findings": [
-                {
-                  "finding": "19(1)(a) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (a) that the risk of contaminating the food is minimized;",
-                  "status": "DEFICIENT",
-                  "remedy": "In accordance with Section 2.3 and Section 2.4.2 of the NS Food Retail and Food Services Code, you must keep all floors, walls and ceilings in food preparation, processing and storage areas in good repair. Observed a hole in the wall in the back room. Repair hole. In accordance with Section 2.9 of the NS Food Retail and Food Services Code, you must protect all food items from contamination such as water leakage, pest infestation or any other unsanitary condition. Observed rodent droppings. Thoroughly clean areas where rodent droppings are seen."
-                },
-                {
-                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
-                  "status": "DEFICIENT",
-                  "remedy": "Observed no hand soap and no paper towel at the back hand wash station. Provide hand soap and paper towel in a paper towel dispenser."
-                },
-                {
-                  "finding": "20(2) A washroom facility must be constructed, equipped, and designed in accordance with the Nova Scotia Building Code.",
-                  "status": "DEFICIENT",
-                  "remedy": "Observed no paper towel in the public washroom. Provided paper towel in the paper towel dispenser. Observed paper towel in the staff washroom not in the paper towel dispenser. Put paper towels in the paper towel dispenser."
-                },
-                {
-                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
-                  "status": "DEFICIENT",
-                  "remedy": "Observed accumulation of debris inside all stand up fridges. Thoroughly clean inside all stand up fridges."
-                }
-              ]
-            },
-            {
-              "date": "11 Mar, 2025",
-              "annotation": "",
-              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
-              "findings": [
-                {
-                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
-                  "status": "DEFICIENT",
-                  "remedy": "Observed accumulation of debris inside all stand up fridges. Thoroughly clean inside all stand up fridges."
-                },
-                {
-                  "finding": "19(1)(a) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (a) that the risk of contaminating the food is minimized;",
-                  "status": "DEFICIENT",
-                  "remedy": "In accordance with Section 2.3 and Section 2.4.2 of the NS Food Retail and Food Services Code, you must keep all floors, walls and ceilings in food preparation, processing and storage areas in good repair. Observed a hole in the wall in the back room. Repair hole. In accordance with Section 2.9 of the NS Food Retail and Food Services Code, you must protect all food items from contamination such as water leakage, pest infestation or any other unsanitary condition. Observed rodent droppings. Thoroughly clean areas where rodent droppings are seen."
-                },
-                {
-                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
-                  "status": "DEFICIENT",
-                  "remedy": "Observed harbourage in a storage area. Remove and/or discard harbourage/items that are not being used for day to day operations."
-                },
-                {
-                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
-                  "status": "DEFICIENT",
-                  "remedy": "Observed no hand soap and no paper towel at the back hand wash station. Provide hand soap and paper towel in a paper towel dispenser."
-                },
-                {
-                  "finding": "20(2) A washroom facility must be constructed, equipped, and designed in accordance with the Nova Scotia Building Code.",
-                  "status": "COMPLIED DURING INSPECTION",
-                  "remedy": "Observed no hand soap and no paper towel in the staff washroom. Hand soap and paper towel were provided at this time. Ensure paper towel is always in the paper towel dispenser."
-                },
-                {
-                  "finding": "20(2) A washroom facility must be constructed, equipped, and designed in accordance with the Nova Scotia Building Code.",
-                  "status": "DEFICIENT",
-                  "remedy": "Observed no paper towel in the public washroom. Provided paper towel in the paper towel dispenser."
-                },
-                {
-                  "finding": "23(1)(a) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (a) protect food from contamination;",
-                  "status": "COMPLIED DURING INSPECTION",
-                  "remedy": "In accordance with Section 3.6 of the NS Food Retail and Food Services Code, you must store foods in food grade containers (plastic or glass) only. Observed food being stored in opened metal cans. Food was discarded at this time. Food must be stored in food grade containers."
-                },
-                {
-                  "finding": "23(1)(a) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (a) protect food from contamination;",
-                  "status": "DEFICIENT",
-                  "remedy": "Observed food being stored on the floor. Store food at least 15cm off the floor."
-                },
-                {
-                  "finding": "29(3) A food establishment must provide facilities and equipment to implement the maintenance, cleaning and sanitation program and must identify in their program the cleaning and sanitizing agents used in the food establishment, including their concentration and uses.",
-                  "status": "DEFICIENT",
-                  "remedy": "Observed no label on the sanitizer bottle. Label the sanitizer bottle so all staff members know what is in the bottle."
-                },
-                {
-                  "finding": "8(2) A permit must be posted in a conspicuous location in the food establishment.",
-                  "status": "NON CRITICAL",
-                  "remedy": "Observed no permit being posted. Post permit in a conspicuous location in the food establishment."
-                }
-              ]
-            }
-          ]
-        }
-      }
+      "establishments": [],
+      "reports": {}
     }
   ]
 }
