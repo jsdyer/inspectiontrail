@@ -1,19 +1,61 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Restaurant inspection lookup · Toronto, Surrey, Nova Scotia and Québec convictions</title><link rel="icon" type="image/svg+xml" href="./inspection.svg"><link rel="stylesheet" href="./style.css">{{VISIT_COUNTER}}</head><body data-tool-id="{{TOOL_ID}}"><header class="lookup-header">
-<a href="https://coolcode.ca/">CoolCode / Public records</a>
-<span class="eyebrow">{{TITLE}}</span>
-<h1>Restaurant inspection reports</h1>
-<p class="intro">Find a restaurant by name or street. Compare dated visits in Toronto, Surrey and Nova Scotia, or look up Québec food convictions.</p>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Restaurant inspection lookup · Toronto, Surrey, Nova Scotia and Québec convictions</title><link rel="icon" type="image/svg+xml" href="./inspection.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./lookup.css">{{VISIT_COUNTER}}</head><body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#search">Skip to search</a>
+<header class="lookup-header">
+  <nav aria-label="Inspection Trail">
+    <a href="https://coolcode.ca/">CoolCode<span> / Public records</span></a>
+    <a href="#guides">Guides</a>
+    <a href="#questions" class="questions-link">Reading reports</a>
+    <button id="show-saved" type="button" class="quiet"><svg aria-hidden="true" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 2h14v18l-7-4-7 4Z"/></svg>My watchlist<span id="watch-count" hidden></span></button>
+  </nav>
+  <div class="streetfront">
+    <div>
+      <span class="eyebrow">Restaurant inspection reports</span>
+      <h1>{{TITLE}}</h1>
+      <p class="intro">Compare inspection visits in Toronto, Surrey and Nova Scotia, or look up Québec food convictions.</p>
+    </div>
+    <div class="shopfront" aria-hidden="true"></div>
+  </div>
+</header>
+<main class="lookup-main">
+<form id="search" tabindex="-1" class="searchpanel" role="search" aria-label="Inspection reports and convictions"><label class="wide location">Search area<select id="jurisdiction" aria-describedby="search-scope"><option value="NS">Nova Scotia · Live lookup</option><option value="TO">Toronto · DineSafe</option><option value="SU">Surrey, BC · Fraser Health</option><option value="QC">Québec · Food convictions</option></select></label>
+<p id="search-scope" class="wide">Nova Scotia searches go through CoolCode to the province. Enter at least two letters or choose a report list.</p>
+<label class="wide business">Establishment name<input id="query" type="search" placeholder="All or part of the name" maxlength="120"></label>
+<label>Community<input id="town" type="search" placeholder="Halifax, Sydney…" maxlength="100"></label>
+<label class="street">Street<input id="address" type="search" placeholder="e.g. Spring Garden" maxlength="120"></label>
+<label class="wide">Report search<select id="mode"><option value="search">Search establishments</option><option value="current-closures">Current closures</option><option value="closures-year">Closures in past 12 months</option><option value="warnings-year">Warnings in past 12 months</option></select></label>
+<label hidden id="su-visit-label">Inspection type<select id="su-visit"><option value="">All types</option></select></label>
+<label hidden id="su-year-label">Inspection year<input id="su-year" inputmode="numeric" maxlength="4" placeholder="Any year"></label>
+<label hidden id="su-finding-label" class="wide">Words in a finding<input type="search" id="su-finding" maxlength="120" placeholder="e.g. temperature"></label>
+<button id="submit" type="submit">Search official reports</button>
+</form>
+<div class="shortcuts">
+  <p class="example-label">Try a local example</p><div class="trail-picks" aria-label="Open saved examples"><!-- saved-examples --><a href="?jurisdiction=SU&amp;address=King+George">King George · Surrey</a><a href="?jurisdiction=TO&amp;address=Danforth">Danforth · Toronto</a><a href="?jurisdiction=QC&amp;town=Montréal">Montréal convictions</a></div>
+  <a class="jump" href="#status">Go to results ↓</a>
+</div>
+<div class="publication"><p data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></div>
+<div class="workspace">
+  <div class="directory">
+    <div class="overline"><h2>Results</h2><a href="#search">Edit search ↑</a></div>
+    <div id="status" tabindex="-1" role="status" class="loading">Loading the starter capture…</div><p id="storage-status" role="status" class="small"></p><p class="small">An inspection describes conditions that day. Check later reports for follow-up. Inspection Trail does not assign safety scores.</p>
 
-</header><main class="lookup-main">
-<form id="search" class="searchpanel"><label class="wide">Where are you searching?<select id="jurisdiction"><option value="NS">Nova Scotia — live official lookup</option><option value="TO">Toronto — dated DineSafe download</option><option value="SU">Surrey, BC — Fraser Health city download</option><option value="QC">Québec — food convictions</option></select></label><p id="search-scope" class="wide">Nova Scotia searches go through CoolCode to the province. Enter at least two letters or choose a report list.</p><label class="wide">Establishment name<input id="query" type="search" placeholder="All or part of the name" maxlength="120"></label><label>Community<input id="town" type="search" placeholder="Halifax, Sydney…" maxlength="100"></label><label>Street<input id="address" type="search" placeholder="e.g. Spring Garden" maxlength="120"></label><label class="wide">Report search<select id="mode"><option value="search">Search establishments</option><option value="current-closures">Current closures</option><option value="closures-year">Closures in past 12 months</option><option value="warnings-year">Warnings in past 12 months</option></select></label><label hidden id="su-visit-label">Inspection type<select id="su-visit"><option value="">All types</option></select></label><label hidden id="su-year-label">Inspection year<input id="su-year" inputmode="numeric" maxlength="4" placeholder="Any year"></label><label hidden id="su-finding-label" class="wide">Words in a finding<input type="search" id="su-finding" maxlength="120" placeholder="e.g. temperature"></label><button id="submit" type="submit">Search official reports</button><button id="show-saved" type="button" class="quiet">My watchlist</button><a class="jump" href="#status">Go to results ↓</a></form><p class="guide-link" id="other-jurisdictions"><strong>Outside these areas?</strong> Search <a href="https://www.vch.ca/en/service/restaurant-inspections-and-reports">Vancouver Coastal Health</a>, <a href="https://www.fraserhealth.ca/health-topics-a-to-z/food-safety/food-facilities-inspection-reports-and-violation-tickets">Fraser Health (including Langley)</a>, <a href="https://www.albertahealthservices.ca/eph/page3149.aspx">Alberta</a> or the <a href="https://inspection.canada.ca/en/food-safety-consumers/where-report-complaint/restaurants-and-food-services">official Canada-wide directory</a>. These additional records are not searched here.</p><p><a href="#questions">Can a restaurant pass with findings? See what the records say →</a></p><p class="example-label">Try a local example</p><div class="trail-picks" aria-label="Open saved examples"><!-- saved-examples --><a href="?jurisdiction=SU&amp;address=King+George">King George · Surrey</a><a href="?jurisdiction=TO&amp;address=Danforth">Danforth · Toronto</a><a href="?jurisdiction=QC&amp;town=Montréal">Montréal convictions</a></div><p class="guide-link"><a href="./guides/surrey/">Surrey, BC inspection guide</a> · <a href="./guides/nova-scotia/">Nova Scotia food inspection guide</a> · <a href="./guides/toronto/">Toronto DineSafe guide</a> · <a href="?jurisdiction=QC">Québec food convictions</a></p>
-<p data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
-<div id="ns-help"><p>Enter at least two characters in any one field, or choose a closure search or warnings from the past 12 months. Nova Scotia does not currently offer a current-warnings list. Nova Scotia searches go through CoolCode to the province. You can also <a href="https://novascotia.ca/nse/food-protection/reports/Request.aspx">search the official provincial registry</a>.</p><!-- place-searches --></div>
+    <div id="results" class="report-list"></div>
+  </div>
+  <aside id="guides" aria-label="Search help and inspection guides">
+    <h2>Reading the records</h2>
+    <p><a href="#questions">Can a restaurant pass with findings? See what the records say →</a></p><p class="guide-link"><a href="./guides/surrey/">Surrey, BC inspection guide</a><br><a href="./guides/nova-scotia/">Nova Scotia food inspection guide</a><br><a href="./guides/toronto/">Toronto DineSafe guide</a><br><a href="?jurisdiction=QC">Québec food convictions</a></p>
+<p><a href="#packaged-food">Checking a packaged food for a recall?</a></p>
+
+    <p class="guide-link" id="other-jurisdictions"><strong>Outside these areas?</strong> Search <a href="https://www.vch.ca/en/service/restaurant-inspections-and-reports">Vancouver Coastal Health</a>, <a href="https://www.fraserhealth.ca/health-topics-a-to-z/food-safety/food-facilities-inspection-reports-and-violation-tickets">Fraser Health (including Langley)</a>, <a href="https://www.albertahealthservices.ca/eph/page3149.aspx">Alberta</a> or the <a href="https://inspection.canada.ca/en/food-safety-consumers/where-report-complaint/restaurants-and-food-services">official Canada-wide directory</a>. These additional records are not searched here.</p>
+    <div class="context"><div id="ns-help"><p>Enter at least two characters in any one field, or choose a closure search or warnings from the past 12 months. Nova Scotia does not currently offer a current-warnings list. Nova Scotia searches go through CoolCode to the province. You can also <a href="https://novascotia.ca/nse/food-protection/reports/Request.aspx">search the official provincial registry</a>.</p><!-- place-searches --></div>
 <div id="su-help" hidden><p>Search the City of Surrey download locally by directory name, tracking number or street. Visit filters must match the same dated row. Opening a history shows every available row for that ID. A directory entry can have no matching inspections.</p><p><!-- surrey-shortcuts --> · <a href="?jurisdiction=SU&amp;visit=Follow-Up">Follow-ups</a> · <a href="?jurisdiction=SU&amp;finding=temperature">Temperature findings</a> · <a href="?jurisdiction=SU">Clear Surrey filters</a></p><p><a href="./guides/surrey/">Browse dated examples</a> · <a href="#surrey-source">Coverage and official lookup</a></p></div>
 <p id="qc-help" hidden>Try Montréal under Community or leave the form blank to browse. Both location fields search the full address. Each row is a Food Products Act conviction. One business can have several rows, and operators can change. Routine inspections are outside this file. <a href="https://www.donneesquebec.ca/recherche/dataset/condamnations-des-etablissements-alimentaires-et-condamnations-concernant-le-bien-etre-des-anim">Official MAPAQ dataset</a> · <a href="#qc-credit">Source and licence</a>. Check the dates and any operator note before drawing conclusions.</p>
 <noscript><p>Enable JavaScript for this search, or use the provincial registry above or <a href="https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/food-safety/dinesafe/">Toronto’s DineSafe website</a>.</p></noscript>
-<details id="examples"><summary>Browse saved Nova Scotia examples</summary><p>These are dated copies. For an updated result, choose an example and submit the search above.</p><div id="starters" class="search-tips" aria-label="Starter searches"></div></details><div id="status" tabindex="-1" role="status" class="loading">Loading the starter capture…</div><p id="storage-status" role="status" class="small"></p><p class="small">An inspection describes conditions that day. Check later reports for follow-up. Inspection Trail does not assign safety scores.</p>
-<p><a href="#packaged-food">Checking a packaged food for a recall?</a></p>
-<div id="results" class="report-list"></div><!-- questions --><section id="packaged-food" class="sources" aria-labelledby="recall-heading">
+<details id="examples"><summary>Browse saved Nova Scotia examples</summary><p>These are dated copies. For an updated result, choose an example and submit the search above.</p><div id="starters" class="search-tips" aria-label="Starter searches"></div></details></div>
+    <a href="#search">Back to search ↑</a>
+
+  </aside>
+</div>
+<!-- questions --><section id="packaged-food" class="sources" aria-labelledby="recall-heading">
 <h2 id="recall-heading">How do I check a packaged food for a recall?</h2>
 <p>A restaurant inspection records what the inspector observed at that address on a particular date. To check something you bought, <a href="https://coolcode.ca/recallradar/?issuer=CFIA#search-title">search Canadian Food Inspection Agency notices in Recall Radar</a> using the brand or product. Open the official notice and compare the package size, UPC and the lot or date codes it lists.</p>
 <p>For example, the <a href="https://recalls-rappels.canada.ca/en/alert-recall/vaaniy-foods-brand-frozen-porotta-recalled-due-undeclared-milk">March 2025 Vaaniy Foods Frozen Porotta notice</a> listed undeclared milk in Ontario. The affected package had six pieces, weighed 400 g, carried UPC <b>8 902550 003475</b> and showed a best-before date of <b>August 2026</b>. The notice names the product and its codes. It does not identify which restaurants served it.</p>

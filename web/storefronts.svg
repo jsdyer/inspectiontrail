@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 214" fill="none" stroke="#193d38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="tree">
+      <path d="M-6 0l3-72h6L6 0Z" fill="#f9bd70"/>
+      <path d="M-23-41c-17-4-21-27-9-38-6-13 2-26 11-29-1-33 44-31 44 0 12 5 15 21 10 30 15 13 5 33-9 37-11 11-34 10-47 0Z" fill="#82b889"/>
+      <path d="M-26-54C-1-60 13-80 14-108c0-7-1-12-4-17 8 4 10 9 10 19 10 6 15 16 10 29 12 11 7 28-9 34-11 10-31 10-42 0Z" fill="#4f9177" stroke="none"/>
+      <path d="M0-26v-69m0 28 17-15M0-57l-18-17m-10 9 2-3m2-24 2-4m9-10 2-2m34 48 2-3"/>
+    </g>
+    <g id="pot">
+      <path d="M0-15C-16-16-19-30-19-30c6-1 11 1 15 6C-10-40 0-47 0-47s8 7 5 23c4-5 9-7 14-6 0 7-5 15-19 15Z" fill="#81b286"/>
+      <path d="M-14-18h28L10 0h-20Z" fill="#e76f51"/>
+      <path d="M-15-19h30v5h-30Z" fill="#ffc069"/>
+    </g>
+    <g id="upper">
+      <path fill="#fff5d8" d="M0 0h34v37H0z"/>
+      <path fill="#598d87" d="M5 5h24v32H5z"/>
+      <path d="M4 16h25M17 5v32M-2 38h38v4H-2z" fill="#fff5d8"/>
+    </g>
+    <g id="coffee" stroke="currentColor">
+      <path d="M-13-4h21c0 9-4 13-10 13s-10-4-11-13ZM8-2c11-3 9 8-2 7M-14 10h27M-6-9q-2-2 1-6m5 6q-2-3 1-7"/>
+    </g>
+    <g id="light">
+      <path d="M0 0v11"/>
+      <circle cy="15" r="5" fill="#ffe596"/>
+      <path d="M-8 15a8 8 0 0 1 16 0Z" fill="#f28160"/>
+    </g>
+    <g id="chair">
+      <path d="M0 0h23v5H0zM0 0v-13m3 18-3 14m20-14 3 14" fill="#ffdf91"/>
+      <path d="M0-8h23v-9H0Z" fill="#f67f50"/>
+    </g>
+    <g id="chalk">
+      <path d="M0 0l6-40h28l5 40H24M0 0h4l1-4h20l1 4h4l4-40L30 0" fill="#f1a66a"/>
+      <path d="M6-9h19l3-26H9Z" fill="#215651"/>
+      <path d="M13-29h10M12-23h8m-9 5h10m-10 4h5" stroke="#fefadd" stroke-width="1.8"/>
+    </g>
+    <pattern id="stripe" width="30" height="26" patternUnits="userSpaceOnUse"><path fill="#fff6de" stroke="none" d="M0 0h15v26H0z"/></pattern>
+    <pattern id="edge" width="30" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 0v3a7.5 7.5 0 0 0 15 0V0" fill="#fff6de"/>
+      <path d="M15 0v3a7.5 7.5 0 0 0 15 0V0" fill="#e15e41"/>
+    </pattern>
+    <g id="bricks" stroke-width="2"><path d="M0 0h9M7-5h11M11 0h5"/></g>
+  </defs>
+  <!-- Low roofs and overhead tram lines -->
+  <path d="M47 146V64h23V36h19v6h16v44h43V56h37V30h20V14h18v48h36v124h169V47h19V17h39v37h21V41h29v45h22v68" stroke="none" fill="#dbe8d8"/>
+  <path d="M29 79h58M97 30h14m17 1h12m-23-8h11m278 1h15m-8 6h18m107 21h16" stroke="#94b1a3"/>
+  <path d="M76 12q7-4 12 4 4-8 11-7M125 12q5-2 8 3 3-5 8-4"/>
+  <path d="M49 209h503" stroke="#90b49b" stroke-width="10"/>
+  <use href="#tree" transform="translate(45 209) scale(1.02 1.19)"/>
+  <use href="#tree" transform="translate(539 209) scale(.98 1.12)"/>
+  <!-- Corner cafe -->
+  <path d="M86 86V52h14v34M142 63V34h16v29" fill="#ed9d61"/>
+  <path fill="#fff1c9" d="M139 29h22v6h-22z"/>
+  <path d="M74 70h149v143H74z" fill="#fed688"/>
+  <path d="M73 67h146v14H73z" fill="#d98a4f" stroke="none"/>
+  <path d="M67 61h148v10H67z" fill="#fcb369"/>
+  <path d="M95 91h97v26H95z" fill="#ffedc4"/>
+  <path d="M108 87h64a8 8 0 0 1 8 8v16H100V95a8 8 0 0 1 8-8Z" fill="#fff4d8"/>
+  <path d="M84 92v-5m109 5v-5"/>
+  <use href="#bricks" transform="translate(79 103)" opacity=".5"/>
+  <text x="140" y="106" text-anchor="middle" stroke="none" fill="#193d38" font-family="Georgia,serif" font-weight="bold" font-size="19" letter-spacing="2">CAFÉ</text>
+  <path d="M84 134h83v62H84zM175 129h32v84h-32z" fill="#3c756e"/>
+  <path d="M93 142h67v45H93zM181 140h20v53h-20z" fill="#9acdc4"/>
+  <path d="M98 158l9-9m-9 20 15-15m28 12 12-12m31 6 10-10" stroke="#e6f3e6" stroke-width="4"/>
+  <path d="M126 140v45m-30-6h61m28 9h4"/>
+  <use href="#light" transform="translate(143 137) scale(.87)"/>
+  <path d="M72 114h150v23H65Z" fill="#e15e41"/>
+  <path d="M72 114h150v23H65Z" fill="url(#stripe)"/>
+  <g transform="translate(0 136)">
+    <path fill="url(#edge)" d="M65 0h153v11H65" stroke="none"/>
+    <path d="M65 0h152"/>
+  </g>
+  <use href="#pot" transform="translate(65 213) scale(1.12)"/>
+  <use href="#chair" transform="translate(91 194) scale(.9 1)"/>
+  <use href="#chair" transform="translate(164 194) scale(-.9 1)"/>
+  <path d="M128 187v26m-10 0h20M107 182h42v6h-42z" fill="#fff2cc"/>
+  <path d="M123 174h10l-2 8h-6z" fill="#eb7048"/>
+  <path d="M127 174l-4-6m5 6 3-6"/>
+  <!-- Tall brick noodle shop -->
+  <path d="M211 24h164v189H211z" fill="#eb8a62"/>
+  <path d="M212 25h161v11H212z" fill="#cb6749" stroke="none"/>
+  <path d="M204 15h178v11H204z" fill="#ffe8b2"/>
+  <path d="M213 7h160v8H213z" fill="#ea8d60"/>
+  <path d="M257 7V2h70v5" fill="#faaf7c"/>
+  <use href="#upper" x="227" y="41"/><use href="#upper" x="276" y="41"/><use href="#upper" x="325" y="41"/>
+  <use href="#bricks" transform="translate(257 35)" opacity=".6"/>
+  <use href="#bricks" transform="translate(313 92)" opacity=".6"/>
+  <use href="#bricks" transform="translate(214 94)" opacity=".6"/>
+  <path d="M214 145h157v68H214z" fill="#3a7367"/>
+  <path d="M210 98h166v43H210z" fill="#264d47"/>
+  <text x="299" y="123" text-anchor="middle" font-size="17" font-family="sans-serif" letter-spacing="2.5" font-weight="bold" fill="#fff2d0" stroke="none">NOODLES</text>
+  <path d="M205 133h174v10H205z" fill="#ffc66a"/>
+  <path d="M226 150h38v63h-38zM274 151h87v48h-87z" fill="#f8c976"/>
+  <path d="M232 156h26v43h-26zM280 156h75v37h-75z" fill="#8abfb6"/>
+  <path d="M236 172l10-10m-10 21 16-16m36 8 9-9m32 16 15-15" stroke="#def2e8" stroke-width="3"/>
+  <path d="M319 156v37m-64-6h-4"/>
+  <use href="#light" transform="translate(303 157) scale(.75)"/>
+  <path d="M226 145h38v30l-9 3-10-3-10 3-9-3z" fill="#cc4a3a"/>
+  <path d="M245 149v29m-11-18h3m16 0h3" stroke="#ffd492" stroke-width="3"/>
+  <use href="#pot" transform="translate(210 213) scale(.85)"/>
+  <use href="#chalk" transform="translate(282 213) scale(.9)"/>
+  <use href="#pot" transform="translate(353 213) scale(.82)"/>
+  <!-- Pizzeria -->
+  <path d="M382 63h146v150H382z" fill="#90c4b1"/>
+  <path d="M382 64h147v9H382z" stroke="none" fill="#659f89"/>
+  <path d="M407 54V36h25v18m-29-22h33v7h-33Z" fill="#ffdea5"/>
+  <path d="M376 54h158v11H376z" fill="#317762"/>
+  <path d="M394 158h77v36h-77zM479 140h37v73h-37z" fill="#286557"/>
+  <path d="M399 161h67v28h-67zM485 149h25v47h-25z" fill="#ffd174"/>
+  <path d="M434 162v27m55 0h4"/>
+  <path d="M399 161h67v7h-67z" fill="#e76c45"/>
+  <path d="M404 189v-4c0-8 22-8 22 0v4m19 0v-4c0-6 14-6 14 0v4" fill="#fff8d0"/>
+  <text x="459" y="100" font-weight="bold" font-style="italic" font-size="26" font-family="Georgia,serif" text-anchor="middle" fill="#193d38" stroke="none">Pizza</text>
+  <path fill="#fed980" d="M382 115h147l8 20v10h-148z"/>
+  <path d="M389 136h148m-127-21-3 20m30-20-1 20m31-20 1 20m30-20 3 20m17-20 5 20"/>
+  <path d="M351 115h40v13m-29-20 14 7"/>
+  <circle cx="390" cy="140" r="22" fill="#ffefcb"/>
+  <path d="M376 140h28q-1 11-14 12-12-1-14-12Z" fill="#ee744c"/>
+  <path d="M385 152h10m-13-15h12l9-10m-13 9 8-13" stroke-width="2.1"/>
+  <use href="#chalk" transform="translate(389 213) scale(.8)"/>
+  <use href="#pot" transform="translate(518 213) scale(1.13)"/>
+  <path d="M81 93H53v11m28-20-17 9"/>
+  <circle cx="52" cy="122" r="21" fill="#205b53"/>
+  <use href="#coffee" transform="translate(53 124)" color="#fff2ce"/>
+  <path d="M0 213h592" stroke-width="3"/>
+</svg>

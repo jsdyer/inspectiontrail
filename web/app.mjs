@@ -15,7 +15,26 @@ const storage=(()=>{try{return localStorage}catch{return null}})();
 let quebecCapture,surreyCapture;
 let torontoIndex,torontoIndexPromise;const torontoChunks=new Map();
 let watch=loadWatchlist(storage),generation=0,config,snapshot;
-function persist(){$('storage-status').textContent=storeWatchlist(storage,watch)?'Watchlist saved on this device. Re-run a search to check for updates.':'Browser storage is unavailable. Your list will last only while this tab is open.';}
+function watchCount() {
+  $('watch-count').hidden = !watch.length;
+  $('watch-count').textContent = watch.length.toLocaleString('en-CA');
+}
+watchCount();
+function displayTimestamp(value) {
+  // Keep the publisher’s date, precision and offset accessible without parsing local time.
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?(Z|[+-]\d{2}:\d{2})?$/.exec(value);
+  if (!match) return String(value);
+  const stamp = el('time', match[1] + ' ' + match[2] +
+    (match[3] ? (['Z','+00:00'].includes(match[3]) ? ' UTC' : ' ' + match[3]) : ''));
+  stamp.dateTime = value;
+  stamp.title = value;
+  return stamp;
+}
+function focusResults() {
+  $('status').focus({preventScroll:true});
+  $('status').scrollIntoView({block:'start'});
+}
+function persist(){watchCount();$('storage-status').textContent=storeWatchlist(storage,watch)?'Watchlist saved on this device. Re-run a search to check for updates.':'Browser storage is unavailable. Your list will last only while this tab is open.';}
 function fields(){return {jurisdiction:$('jurisdiction').value,q:$('query').value.trim(),town:$('town').value.trim(),address:$('address').value.trim(),mode:$('mode').value,...($('jurisdiction').value==='SU'?{visit:$('su-visit').value,year:$('su-year').value.trim(),finding:$('su-finding').value.trim()}:{})};}
 function setFields(q){
   if(q.visit && ![...$('su-visit').options].some(o=>o.value===q.visit))$('su-visit').add(new Option(q.visit,q.visit));
@@ -113,7 +132,8 @@ function render(data,query,checkedAt,kind,reports={}){
   $('results').replaceChildren();
   const count=data.truncated ? 'Showing the first '+data.establishments.length+' of '+data.total+' listings. Narrow your search to see other matches.' :
     data.total+(data.total===1?' listing':' listings');
-  $('status').textContent=kind+' · '+count+' · Province’s upload: '+data.source_updated+' · Retrieved: '+checkedAt;
+  $('status').replaceChildren(el('strong',kind+' · '+count),' · ',
+    'Province’s upload: '+data.source_updated+' · Retrieved: ', displayTimestamp(checkedAt));
   if(!data.establishments.length)$('results').append(el('p','No establishments matched this search. Try a shorter name, a community or the official source.','notice'));
   const buttons=[];
   const saveLabel=row=>watch.some(w=>sameListing(w,row))?'Remove from watchlist':'Watch establishment';
@@ -156,6 +176,7 @@ function starter(c, fillForm=true) {
 }
 $('search').addEventListener('submit', async event => {
   event.preventDefault();
+  if(event.submitter === $('submit')) focusResults();
   const q = fields();
   if (q.jurisdiction === 'SU') return searchSurrey(q);
   if (q.jurisdiction === 'QC') return searchQuebec(q);
@@ -227,7 +248,7 @@ function showSaved(){
   }
   if(!watch.length)$('results').append(el('p','Choose “Watch establishment” on a search result to save it here.'));
 }
-$('show-saved').addEventListener('click',showSaved);
+$('show-saved').addEventListener('click',()=>{ showSaved(); focusResults(); });
 $('clear-saved').addEventListener('click',()=>{watch=[];persist();$('show-saved').click();});
 function openCaptured(params, query) {
   const id = params.get('capture');
@@ -283,7 +304,7 @@ try {
   setJurisdiction();
   for (const capture of snapshot.captures) {
     const button = el('button', capture.query.label, 'quiet');
-    button.addEventListener('click', () => starter(capture));
+    button.addEventListener('click', () => { starter(capture); focusResults(); });
     $('starters').append(button);
   }
   const params = new URL(location.href).searchParams;
@@ -547,7 +568,8 @@ if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'star
 open.setAttribute('aria-expanded','true');open.textContent='Hide inspection history';}catch(e){area.replaceChildren(el('p',e.message,'notice'));}finally{open.disabled=false;}};
 if(query.id && (query.row || query.compare))open.click();
 }shown=Math.min(rows.length,shown+50);
-  $('status').replaceChildren('Toronto capture · '+rows.length.toLocaleString()+(rows.length===1?' match':' matches')+' · showing '+shown+' · Source updated '+meta.source_updated+' · Retrieved '+meta.checked_at,
+  $('status').replaceChildren(el('strong','Toronto capture · '+rows.length.toLocaleString()+(rows.length===1?' match':' matches')+' · showing '+shown),el('br'),
+    'Source updated ',displayTimestamp(meta.source_updated),' · Retrieved ',displayTimestamp(meta.checked_at),
     ' · ',link('Share this Toronto search',u.href),' (includes the filters)');
   if(shown<rows.length)$('results').append(more);
 }

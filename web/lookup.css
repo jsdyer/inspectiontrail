@@ -1,0 +1,177 @@
+/* Styles for the finder only. Generated provincial guides use style.css. */
+:root {
+  --green:#113e36;
+  --ivy:#236756;
+  --gold:#ffcf73;
+  --brick:#983923;
+  --paper:#fffcf4;
+  --detail:#c8d1c1;
+  --display:Georgia,"Times New Roman",serif;
+  --label:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  background:#faf6e9;
+  color:var(--green);
+}
+a {color:#145f4d;text-decoration-thickness:1px}
+a:hover {color:#93351e}
+a,button {touch-action:manipulation}
+:focus-visible {outline-color:#b34d27}
+.skip {position:absolute;left:1rem;background:white;z-index:1;padding:.65rem;clip-path:inset(100%)}
+.skip:focus {clip-path:none}
+.lookup-header,.lookup-main,footer {max-width:1220px;padding:0 clamp(16px,3vw,36px)}
+.lookup-header nav {display:flex;align-items:center;gap:clamp(16px,2.25vw,36px);border-bottom:1px solid #b0bead;padding:10px 0;font-weight:650;font-size:.9rem}
+.lookup-header nav a {text-decoration:none}
+.lookup-header nav a:hover {text-decoration:underline}
+.lookup-header nav a:first-child {margin-right:auto;letter-spacing:-.03em;font-size:1rem;font-weight:800}
+.lookup-header nav a span {font-size:.875rem;font-weight:500;letter-spacing:0;margin-left:.35rem}
+#show-saved {display:flex;gap:8px;align-items:center;min-height:38px;padding:6px 12px;font-size:inherit;border-radius:6px;border:1px solid currentColor}
+#show-saved svg {width:15px;height:17px}
+#watch-count {background:var(--green);color:white;padding:1px 6px;border-radius:5px;font-size:.85rem}
+.streetfront {display:grid;grid-template-columns:1fr 49%;align-items:end}
+.streetfront>div:first-child {align-self:center;padding:clamp(15px,2.25vw,28px) 0}
+.streetfront .eyebrow {margin:0;gap:8px;font:700 clamp(.69rem,1.08vw,.83rem)/1.4 var(--label);letter-spacing:.095em;color:var(--brick)}
+.streetfront .eyebrow::before {width:22px;height:22px}
+.streetfront h1 {display:block;font-family:var(--display);color:var(--green);font-weight:700;font-size:clamp(3.1rem,7vw,5.45rem);letter-spacing:-.051em;margin:5px 0 7px;line-height:1.06}
+.streetfront .intro {max-width:49ch;margin:0;color:#364f46;font-size:clamp(.95rem,1.45vw,1.08rem);line-height:1.48}
+.shopfront {width:100%;aspect-ratio:592/214;background:url("./storefronts.svg") center bottom/contain no-repeat}
+
+/* Report controls follow the order of the form, including when filters change. */
+.searchpanel {
+  padding:clamp(17px,2.2vw,27px);
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  border:0;border-radius:8px;gap:16px;align-items:end;
+  color:#fffbeb;background:var(--green);
+  box-shadow:0 4px 0 #103129;
+}
+#search label {color:#fffef7;min-width:0;grid-column:span 3;line-height:1.35;gap:7px;font-size:.92rem}
+#search .location {grid-column:span 4}
+#search-scope {grid-column:span 8;background:none;color:#d9ece0;border-color:#5e9281;align-self:end;margin:0 0 1px;padding:.1rem 0 .1rem 1rem;max-width:71ch;font-size:.9rem;line-height:1.45}
+#search label.business, #search label:has(#mode) {grid-column:span 5}
+#search .street,#search #su-finding-label {grid-column:span 4}
+#search #su-year-label {grid-column:span 2}
+#search input,#search select {letter-spacing:-.01em;min-width:0;border:none;border-radius:5px;min-height:46px;color:var(--green);background:white;font-weight:500}
+#search input::placeholder {color:#60716a;opacity:1}
+#search select {padding-inline:8px}
+#search :focus-visible {outline:3px solid #ffce68;outline-offset:3px}
+#search #jurisdiction {font-weight:700;color:var(--green);background-color:var(--paper)}
+#submit {background:var(--gold);color:#173b35;border:0;grid-column:span 3;min-height:46px;line-height:1.35;font-weight:750;padding:10px 6px;letter-spacing:-.015em}
+#submit:hover {background:#ffe59c}
+#search:has(#mode:enabled) label:has(#mode) {grid-column:span 8}
+#search:has(#mode:enabled) #submit {grid-column:span 4}
+#search:has(#jurisdiction option[value="QC"]:checked) label.business {grid-column:span 4}
+#search:has(#jurisdiction option[value="QC"]:checked) label:has(#town) {grid-column:span 2}
+#search:has(#jurisdiction option[value="QC"]:checked) label.street {grid-column:span 3}
+
+.shortcuts {display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;border-bottom:1px solid #a9b6a5;padding:20px 0 15px;font-size:.92rem}
+.shortcuts .example-label {margin:0}
+.trail-picks {margin:0;gap:8px 18px}
+.trail-picks a {font-size:inherit;background:none;min-height:28px;padding:2px 0;border:none;text-decoration:underline}
+.trail-picks a:hover {text-decoration-thickness:2px}
+.jump {margin-left:auto;font-weight:700}
+.workspace {display:grid;grid-template-columns:minmax(0,2.5fr) minmax(280px,1fr);margin-top:24px;gap:clamp(24px,3.5vw,44px)}
+.overline {display:flex;gap:12px;align-items:center;justify-content:space-between}
+.overline a {font-size:.91rem;font-weight:650}
+.overline h2,#guides h2 {margin:0;font:700 1.75rem/1.25 var(--display);letter-spacing:-.03em}
+#status {scroll-margin-top:4.5rem;padding:12px 15px;border-left:4px solid var(--ivy);background:#e8eee0;font-size:.93rem;font-variant-numeric:tabular-nums}
+#status:has(.lookup-error) {border:0}
+#storage-status:empty {margin:0}
+#guides {font-size:.94rem;line-height:1.55;scroll-margin-top:1rem;overflow-wrap:anywhere;align-self:start}
+#guides h2 {font-size:1.55rem;padding-bottom:11px;border-bottom:2px solid var(--green)}
+#guides p {margin:12px 0}
+#guides .guide-link:not(#other-jurisdictions) a {display:inline-block;margin-bottom:4px}
+#guides #other-jurisdictions {border-top:1px solid var(--detail);padding-top:12px}
+#guides strong {display:block}
+.publication {display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;color:#485d54;font-size:.84rem}
+.publication p {margin:0}
+#guides .context {margin-bottom:1rem}
+#guides .context:has(> :not([hidden],noscript)) {border-top:1px solid var(--detail)}
+#guides .ns-places {margin:.5rem 0}
+#guides .ns-places h2 {font:650 1rem/1.5 system-ui,sans-serif;border:0;padding:0}
+#guides .ns-places a {font-size:.88rem}
+#guides details {margin-bottom:1.2rem}
+#results {margin-top:1rem}
+.report-list .card {padding:18px 22px;border:1px solid #bdc8b8;border-radius:6px;background:var(--paper);box-shadow:0 3px #e4e1d3}
+.report-list .eyebrow {font:700 .79rem/1.45 var(--label);letter-spacing:.07em;color:var(--brick)}
+.report-list h2 {font-weight:750;margin:5px 0;font-size:1.3rem;line-height:1.25;letter-spacing:-.02em}
+.report-list h2+p {margin:0;color:#445c51}
+.report-list .actions {padding-top:13px;border-top:1px dashed var(--detail);gap:8px 12px;margin:14px 0 0;font-size:.93rem}
+.card .quiet {border-color:#7a9a8e}
+.timeline {position:relative;border-left:2px solid #90b8a9;padding-left:20px}
+.timeline::before {content:"";position:absolute;top:.4rem;left:-6px;width:8px;height:8px;background:var(--gold);border:1.5px solid var(--green);border-radius:50%}
+.timeline h3 {font-variant-numeric:tabular-nums}
+.report .finding {background:#f3f2e8}
+footer {margin:36px auto 0;padding-block:20px 32px}
+@media(max-width:1060px){
+  #search label.business {grid-column:span 4}
+  #search label:has(#town) {grid-column:span 4}
+  #search:has(#town:disabled) .street {grid-column:span 4}
+  #search .location, #search label:has(#mode) {grid-column:span 5}
+  #search-scope {grid-column:span 7}
+  #search #submit {grid-column:span 4}
+  #search #su-finding-label {grid-column:span 3}
+  #search:has(#jurisdiction option[value="QC"]:checked) label.business,
+  #search:has(#jurisdiction option[value="QC"]:checked) label:has(#town),
+  #search:has(#jurisdiction option[value="QC"]:checked) label.street {grid-column:span 4}
+  #search:has(#jurisdiction option[value="QC"]:checked) #submit {grid-column:9/-1}
+}
+@media(max-width:860px){
+  .streetfront .intro {font-size:.89rem}
+  .workspace {grid-template-columns:minmax(0,1fr)}
+  #guides {border-top:1px solid var(--detail);padding-top:20px}
+  .searchpanel {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #search label,#search #submit,#search-scope {grid-column:span 1!important}
+  #search .location {align-self:center}
+  #search:has(#jurisdiction option[value="NS"]:checked) #submit,
+  #search:has(#jurisdiction option[value="QC"]:checked) #submit {grid-column:span 1!important}
+  .jump {margin:0}
+  .shortcuts {gap:9px 14px}
+  .trail-picks {gap:5px 14px}
+  #search-scope {padding-left:10px;font-size:.85rem}
+  .lookup-header nav a span {display:none}
+  #search #submit {grid-column:1/-1!important}
+}
+@media(max-width:650px){
+  .streetfront {grid-template-columns:1fr}
+  .streetfront>div:first-child {padding:16px 0 0}
+  .streetfront h1 {font-size:clamp(2.55rem,11.4vw,4.4rem);margin:3px 0 6px}
+  .streetfront .eyebrow {font-size:.68rem;letter-spacing:.07em}
+  .streetfront .eyebrow::before {width:18px;height:18px}
+  .shopfront {width:100%;max-height:108px;margin:5px auto 0}
+  .streetfront .intro {font-size:.92rem;max-width:100%}
+  .lookup-header nav {gap:14px;padding:6px 0;font-size:.84rem}
+  .lookup-header .questions-link {display:none}
+  .lookup-header nav a:first-child {font-size:.9rem}
+  #show-saved {padding:5px 8px;gap:4px;min-height:36px}
+  #show-saved svg {width:13px}
+  #search {padding:16px;gap:12px}
+  #search label {font-size:.86rem;gap:5px}
+  #search .location,#search-scope {grid-column:1/-1!important}
+  #search-scope {font-size:.84rem;padding:0 0 0 9px;line-height:1.45}
+  .report-list .card {padding:15px}
+  .report-list .actions button {flex:auto}
+  .workspace {margin-top:17px;gap:20px}
+  .shortcuts {padding:17px 0 10px}
+  .trail-picks {display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;width:100%}
+  .trail-picks a {line-height:1.35}
+  #guides .ns-places a {font-size:.95rem}
+  footer {gap:10px}
+}
+@media(max-width:540px){
+  #search label,#search:has(#jurisdiction option:checked) #submit {grid-column:1/-1!important}
+  .shopfront {max-height:98px}
+  #submit {margin-top:2px}
+}
+@media(max-width:365px){
+  .lookup-header nav {gap:8px;flex-wrap:wrap}
+  .streetfront h1 {font-size:12.8vw}
+  .streetfront .intro {font-size:.855rem}
+  #show-saved svg {display:none}
+  #search {padding:13px}
+  #search #jurisdiction {font-size:.94rem}
+  .streetfront .eyebrow {font-size:.64rem}
+  .shortcuts {font-size:.87rem}
+}
+@media print {
+  .skip,.lookup-header nav,.shortcuts,.searchpanel,#guides,.overline a,.report-list .actions,#search,footer {display:none}
+  .workspace {display:block}
+  .report-list .card {break-inside:avoid;box-shadow:none}
+}

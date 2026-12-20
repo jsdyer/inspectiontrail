@@ -42,7 +42,10 @@ def main():
      page.locator('.report button').first.click()
     assert '/Request.aspx' in Path(download.value.path()).read_text()
     page.locator('.card').first.get_by_role('button',name='Watch establishment',exact=True).click()
+    assert page.locator('#watch-count').inner_text()=='1'
     page.reload();page.locator('.card').first.wait_for();page.locator('#show-saved').click()
+    assert page.locator('#watch-count').inner_text()=='1'
+    assert page.evaluate('document.activeElement.id')=='status'
     assert page.locator('.card').count()==1
     payload={'fetched_at':'2026-11-25T12:00:00Z','data':{'source_updated':'24 Nov, 2026 3:12 AM','total':1,'truncated':False,'establishments':[{'id':'999','name':'<img src=x onerror=alert(1)> New Cafe','address':'123 New Town'}]}}
     page.route('**/api/inspectiontrail/search?**',lambda route:route.fulfill(status=200,json=payload))
@@ -119,6 +122,8 @@ def main():
     page.wait_for_function("document.querySelector('#status').textContent.startsWith('Toronto capture')")
     assert page.locator('#mode').is_hidden() and page.locator('#town').is_hidden()
     page.locator('#query').fill('cafe');page.locator('#submit').click()
+    assert page.evaluate('document.activeElement.id')=='status'
+    assert page.locator('#status time').last.get_attribute('datetime')==page.locator('#status time').last.get_attribute('title')
     assert 'q=cafe' in page.get_by_role('link',name='Share this Toronto search').get_attribute('href')
     assert 'q=cafe' not in page.url
     page.wait_for_function("document.querySelector('#status').textContent.startsWith('Toronto capture')")
