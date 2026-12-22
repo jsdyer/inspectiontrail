@@ -1,0 +1,83 @@
+/* Printed summaries and dated source entries. Keep all status colours neutral. */
+.card .report, .card.su-card>details {color:#123b36}
+.card .report{border-top:1px dashed #b5c8c1;margin-top:1rem;padding-top:1.2rem}
+.card .report>h3:first-of-type{font:650 clamp(1.3rem,2vw,1.55rem)/1.18 var(--display);margin:.1rem 0 .75rem;letter-spacing:-.025em}
+.card .report>p,.card .report>strong,.card.su-card>details>p{max-width:74ch}
+.card .report p,.card.su-card details p{line-height:1.55}
+.card .report p.small,.card.su-card details p.small,.card.qc-card p.small{color:#4a655e;font-size:.875rem}
+.card .comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.5rem .7rem;border:none;border-radius:.85rem;background:#e9f3ee;padding:clamp(.85rem,2vw,1.3rem);margin-block:1rem}
+.card .comparison h4,.card .comparison p:first-of-type,.card .comparison p:last-child{grid-column:1/-1}
+.card .comparison h4,.card .repeat-panel h4{font:650 1.16rem/1.23 var(--display);letter-spacing:-.014em;margin:0}
+.card .comparison p{margin:0;line-height:1.45;font-size:.92rem}
+.card .comparison p:not(:first-of-type,:last-child){font-variant-numeric:tabular-nums;padding:.75rem .85rem;background:#fff;border-radius:.5rem;font-weight:600}
+.card .comparison p:last-child{color:#36574f;font-size:.86rem;margin-top:.1rem}
+.card .report .repeat-panel,.card.qc-card details{margin:1rem 0 .45rem;background:#faf8f2;border:1px solid #e6dbc1;border-radius:.68rem;padding:0 .9rem}
+.card .report .repeat-panel>summary,.card.qc-card summary,.card.su-card summary{font-weight:700;color:#07605b;padding:.75rem 0;line-height:1.45}
+.card .report .repeat-panel[open],.card.qc-card details[open]{padding-bottom:.7rem}
+.card .report .repeat-panel h4{margin:.7rem 0}
+.card .report .repeat-panel p.repeat-detail,.card .report .repeat-panel .repeat-date{font-size:.94rem}
+.card .report .repeat-panel .repeat-date.small{font-size:.86rem}
+.card .report .repeat-panel .repeat-date{border-top-color:#d7cdb7}
+.card .report .repeat-panel label{display:block}
+.card .report .repeat-panel select{display:block;margin-top:.25rem;width:100%;max-width:100%;font-size:1rem}
+.card .report .building-lookup{font-size:.9rem}
+.card .report>button.quiet,.card.su-card>details>button.quiet{margin:.3rem 0 .2rem;font-size:.9rem}
+
+/* Query and jump controls affect only the dated rows in the current report. */
+.card .visit-tools{margin-block:1rem;padding-block:1rem;border-block:1px solid #cad9d2;scroll-margin-top:1.2rem}
+.visit-filter,.visit-jump,.visit-count{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem}
+.visit-tools :is(input,select){font-size:1rem;font-weight:400;background:#fff;border:1px solid #97b4aa;min-width:0;padding:.5rem .65rem;height:2.75rem;color:#123b36;scroll-margin-top:5rem}
+.visit-tools input::placeholder{color:#536c65;opacity:1}
+.visit-tools select{text-overflow:ellipsis}
+.visit-tools label{font:700 .87rem/1.4 var(--sans,system-ui);min-width:0;flex:1 1 8.5rem;gap:.23rem}
+.visit-tools .visit-filter label:first-child{flex:2 1 13rem}
+.visit-tools .visit-limit{margin-top:.6rem;display:flex;align-items:center;flex-direction:row;gap:.5rem;cursor:pointer}
+.visit-tools .visit-limit input{width:1.12rem;min-height:0;height:1.12rem;flex:none;margin:0;accent-color:#07605b}
+.visit-tools .visit-count{margin:.75rem 0 .37rem;justify-content:space-between;align-items:center;color:#07605b;font-size:.92rem;line-height:1.35}
+.visit-jump label{flex:auto}
+.visit-jump{flex-wrap:nowrap}
+.visit-jump .visit-go{min-height:2.75rem;flex:none;min-width:3.25rem}
+.card :is(.visit-clear,.visit-return){min-height:2.3rem;padding:.2rem 0;background:transparent;border:0;color:#07605b;font:700 .86rem/1.35 var(--sans,system-ui);text-decoration:underline;text-underline-offset:.2rem}
+.card :is(.visit-clear,.visit-return):hover{color:#973f26;background:none}
+.card .visit-return{display:block;margin-top:.4rem}
+
+/* A line links the date markers through the entire displayed history. */
+.card .dated-entries{margin:1.2rem 0 .25rem .4rem;display:flex;flex-direction:column;min-width:0}
+.dated-entries .timeline{scroll-margin-top:1rem;padding:0 0 1rem clamp(.9rem,2.1vw,1.4rem);margin:0;position:relative;border-left:2px solid #9fbcaf}
+.dated-entries .timeline:last-child{padding-bottom:0}
+.dated-entries .timeline::before{position:absolute;content:"";width:.73rem;height:.73rem;border:2px solid #07605b;background:#ffcd74;border-radius:50%;left:-.55rem;top:.15rem}
+.dated-entries .timeline:focus,.report .repeat-panel:focus{outline:2px solid #af3f27;outline-offset:.35rem;border-radius:.12rem}
+.dated-entries .timeline h3{font:700 1.05rem/1.4 var(--sans,system-ui);font-variant-numeric:tabular-nums;letter-spacing:0;color:#124f46;margin:0 0 .4rem}
+.dated-entries .timeline :is(p,li){font-size:.94rem;max-width:75ch}
+.dated-entries .timeline .visit-hit{display:block;color:#8f361e;font-size:.85rem;margin-bottom:.45rem}
+.dated-entries .timeline ul{padding-left:1.1rem}
+.dated-entries .timeline .visit-finding{margin-left:-1.1rem;list-style:none;background:#faf8f2;border-radius:.55rem;padding:.7rem .88rem}
+.dated-entries .timeline .visit-finding strong{font-size:.86rem;color:#704225}
+.dated-entries .timeline .visit-finding p{margin:.15rem 0 0}
+.dated-entries .timeline li+li{margin-top:.4rem}
+.dated-entries .timeline .finding{margin:.7rem 0 .6rem;padding:.8rem 1rem;background:#faf8f2;border:1px solid #e8e3d5;border-radius:.68rem}
+.dated-entries .timeline .finding.linked-row{border:2px solid #af3f27;background:#fff6df}
+.dated-entries .timeline .finding strong{font-size:.88rem;color:#704225}
+.dated-entries .timeline .finding p{margin:.2rem 0 .6rem}
+.dated-entries .timeline .finding :last-child{margin-bottom:0}
+.dated-entries .timeline a{font-size:.89rem}
+.dated-entries .timeline mark{background-color:#ffdf97;color:#2b321e}
+.qc-card .judgment-dates{margin:.88rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.4rem),1fr));gap:.6rem;padding-block:.8rem;border-block:1px solid #d5dfda;font-size:.95rem;font-variant-numeric:tabular-nums}
+.qc-card .judgment-dates dt{color:#506962;font-size:.84rem}
+.qc-card .judgment-dates dd{font-weight:700;margin:0}
+.card.qc-card [lang=fr]{font-size:.96rem;line-height:1.56}
+@media(max-width:470px){
+  .visit-tools .visit-filter label:first-child{flex-basis:100%}
+  .visit-tools .visit-filter label{flex-basis:6.6rem}
+  .visit-tools .visit-count{gap:.15rem .6rem}
+  .card .dated-entries{margin-left:.3rem}
+  .dated-entries .timeline .finding{padding:.75rem}
+  .dated-entries .timeline h3{font-size:1rem}
+  .qc-card .judgment-dates{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+  .card .visit-tools,.card .visit-return{display:none!important}
+  .card .dated-entries .timeline[hidden]{display:block!important}
+  .card .dated-entries .timeline mark{color:inherit;background:transparent}
+  .card .dated-entries .timeline .finding,.card .comparison{break-inside:avoid}
+}

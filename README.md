@@ -11,6 +11,13 @@ An inspection describes conditions on that date. Check later entries and the off
 For Vancouver, Langley, Alberta or another jurisdiction outside the integrated sources, open the official authority links beside the location selector. Coverage is not nationwide; a missing result does not mean a clean inspection.
 <!-- /coolcode:guide -->
 
+Choose an area to see which records can be searched. Nova Scotia opens with a labelled saved example. **Check live** submits the displayed example to the provincial service through CoolCode. Choosing a closure or warning list disables the individual search fields. For Toronto, Surrey and Québec the browser suggests names from the selected download after two characters. Search results can be sorted by name, address or the date of the latest inspection, matching visit or judgment respectively. Sorts cover all matches, including rows that have not yet been displayed. **Copy search link** includes the submitted terms and sort order. Treat shared links as public.
+
+Open [Danforth Avenue in Toronto](https://coolcode.ca/inspectiontrail/?jurisdiction=TO&address=Danforth&order=date) and choose an establishment. Search within a long history or jump to a date. Local timeline filters affect only what is visible. The report download and comparisons keep their full scope. Nova Scotia links to individual visits use the saved examples. For other live results, repeat the lookup on the provincial site. The watchlist filter runs on this device and only appears with multiple entries.
+
+[Browse the guides](https://coolcode.ca/inspectiontrail/guides/) by street or area. A street guide can hand its search, including a Surrey inspection year, to the main lookup. Québec entries show offence, judgment and publication dates separately. An inspection finding, an advisory and a conviction describe different events.
+
+
 If the Nova Scotia example file is temporarily unavailable, live searches and the other jurisdictions remain usable.
 
 After a successful provincial lookup, copy **Link to repeat this live search** to share the search terms. Opening that link queries the provincial source again, so matches can change. Save the dated text report to keep a specific result. Nova Scotia and Toronto include the official source and establishment identifier in downloads. Toronto timelines also link to the same establishment in the latest local capture.
@@ -72,6 +79,8 @@ At least one ordinary search field must contain two characters. Inputs are bound
 The maintained helper is [inspection-gateway.js in the hub](https://github.com/jsdyer/jsdyer.github.io/blob/main/services/cloudflare-visitor/inspection-gateway.js). Its parser matches `web/source.mjs`. Update and test both when the source changes. The generated Worker must be deployed after adapter changes; adding a repo ID alone does not deploy the live search implementation. There are no new secrets or bindings.
 
 ## Expand or customize
+
+Change `suggestion_limit` in `web/config.json` to a positive integer for more or fewer name suggestions. This affects the menu only. The publisher determines the available records. `web/browse.mjs` handles suggestions and sorting, and `web/visits.mjs` handles dated entries. For presentation changes build from the saved inputs and run the checks below. A push to main runs the existing refresh and publishes after validation. Check the public dates and any notice of a retained capture.
 
 For Surrey, edit `surrey_streets` in `web/config.json` to add a guide with a unique slug, label and literal address fragment. The offline build includes streets with matching histories. The full directory search remains available. If the city moves a layer, update `BASE`, `LAYERS` and the source links in `scripts/surrey.py`. Run `python3 scripts/surrey.py`, inspect the coverage and dates, test, then commit the compressed capture and status together. A failed refresh keeps the previous validated data and check time with a visible warning. The existing daily workflow calls this collector. Its separate probe at `/inspectiontrail/data/surrey-status.json` uses `checked_at` and `record_count` (dated inspection rows). No gateway change is needed.
 

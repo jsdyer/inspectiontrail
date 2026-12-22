@@ -5,6 +5,7 @@ from html import escape as h
 from urllib.parse import urlencode
 from search_metadata import add_search_metadata
 from surrey import SOURCES
+from collection import guide_assets, guide_header, local_form, streets
 
 
 def lookup(**query):
@@ -24,13 +25,12 @@ def build_surrey(stage,tool):
     rows.sort(key=lambda r:(not r['visits'],not r['name'],r['name'].casefold(),r['id']))
     (stage/'data/surrey.json').write_text(json.dumps(dict(meta,records=rows,sources=SOURCES),separators=(',',':'),ensure_ascii=False))
     archive.unlink()
-    streets=json.loads((stage/'config.json').read_text())['surrey_streets']
+    configured_streets=json.loads((stage/'config.json').read_text())['surrey_streets']
     groups=[('surrey','Surrey, BC','',rows)]
-    for item in streets:
+    for item in configured_streets:
         matches=[r for r in rows if item['query'].casefold() in r['address'].casefold()]
         if any(r['visits'] for r in matches):
             groups.append(('surrey-'+item['slug'],item['label']+', Surrey',item['query'],matches))
-    links=' · '.join(f'<a href="../{slug}/">{h(label)}</a>' for slug,label,_,_ in groups)
     sources=' · '.join(f'<a href="{url}">{h(label)}</a>' for label,url in SOURCES.items())
     credit=f'Contains information licensed under the Open Government License – City of Surrey. Adapted from City of Surrey open data and Fraser Health inspection reports. Independent presentation. {sources}'
     dates=f'Inspection dates in the city download run from {meta["date_min"]} to {meta["date_max"]}. The inspection layer was edited {meta["reports_updated"][:10]} and the directory {meta["directory_updated"][:10]}. Last successful check {meta["checked_at"][:10]} UTC.'
@@ -38,18 +38,30 @@ def build_surrey(stage,tool):
     scope=f'{meta["record_count"]:,} dated rows cover {meta["report_ids"]:,} tracking numbers. After trimming spaces, {meta["matched_ids"]:,} match one listing in the separate directory of {meta["directory_ids"]:,} IDs. The {meta["unassigned_rows"]:,} rows without a unique listing remain searchable by tracking number. We excluded {meta["blank_rows"]} entirely blank source rows.'
     for slug,label,query,subset in groups:
         examples=sorted((r for r in subset if r['name'] and r['visits']),key=lambda r:(r['visits'][0]['date'],len(r['visits'])),reverse=True)[:8]
-        entries=''.join(f'<li><a href="{lookup(id=r["id"])}">{h(r["name"])}</a> · {h(r["address"])} · {len(r["visits"])} dated entries · latest {r["visits"][0]["date"]}</li>' for r in examples)
+        entries=''.join(f'''<li><a href="{lookup(id=r["id"])}">{h(r["name"])}</a><p>{h(r["address"])}</p>
+<p>Latest entry · {h(r["visits"][0]["date"])}</p><small>{len(r["visits"])} dated entries</small></li>''' for r in examples)
         title=label+' restaurant inspection reports'
         description='Search Fraser Health inspection records in '+label+'. Follow dated routine visits and follow-ups by tracking number, and check the limits of the city download.'
         url=tool['url']+'guides/'+slug+'/'
+        selected=[v for r in subset for v in r["visits"]]
+        years=sorted({v["date"][:4] for v in visits},reverse=True)
+        options=''.join(f'<option>{h(year)}</option>' for year in years)
+        extra=f'<label>Inspection year<select name="year"><option value="">All years</option>{options}</select></label>'
+        intro=f'{len(selected):,} inspection rows in this selection. The latest inspection in the city download is dated {meta["date_max"]}. Checked {meta["checked_at"][:10]}.'
+        header=guide_header(title,'British Columbia · Fraser Health',intro,
+                            [('find','Search'),('streets','Streets'),('histories','Histories'),('source','Source')])
         page=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{h(title)} · Inspection Trail</title><meta name="description" content="{h(description)}"><link rel="icon" type="image/svg+xml" href="../../inspection.svg"><link rel="stylesheet" href="../../style.css">
+<title>{h(title)} · Inspection Trail</title><meta name="description" content="{h(description)}"><link rel="icon" type="image/svg+xml" href="../../inspection.svg">{guide_assets()}
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
-<body><header class="lookup-header"><a href="../../">Inspection Trail</a><span class="eyebrow">BRITISH COLUMBIA · CITY OF SURREY DOWNLOAD</span><h1>{h(title)}</h1>
-<p>{dates}</p>{warning}<p><a href="{lookup(address=query)}">Search these records</a> · <a href="{lookup(address=query,visit='Follow-Up')}">Find follow-ups</a></p></header>
-<main class="lookup-main"><h2>Open a dated history</h2><p>{sum(len(r["visits"]) for r in subset):,} inspection rows in this selection. Examples show recent entries in the file. Street links match address text and can miss alternate spellings.</p><ul>{entries}</ul>
-<h2>Browse other streets</h2><p>{links}</p><h2>What the city publishes</h2><p>{scope}</p>
-<p>Coverage is limited to the Surrey release. The directory can be newer than a visit. Verify the operator and address before interpreting findings. A follow-up alone cannot establish that a particular issue was resolved. Historical ratings describe that visit only. For newer reports or other Fraser Health communities, use the official lookup.</p><p>{credit}</p></main></body></html>'''
+<body class="guide" data-tool-id="{h(tool["id"])}">{header}<main>{warning}
+{local_form("SU",query,extra)}
+<p class="g-shortcuts"><a href="{lookup(address=query)}">Search these records</a> · <a href="{lookup(address=query,visit='Follow-Up')}">Find follow-ups</a></p>
+{streets(((key,name) for key,name,*_ in groups),slug)}
+<section id="histories"><h2>Open a dated history</h2>
+<p>Examples show recent entries in the file. Street links match address text and can miss alternate spellings. Verify the operator and address before interpreting findings.</p>
+<ul class="g-entries">{entries}</ul><a href="#find">Back to search ↑</a></section>
+<section class="sources" id="source"><h2>What the city publishes</h2><p>{dates}</p><p>{scope}</p>
+<p>Coverage is limited to the Surrey release. The directory can be newer than a visit. A follow-up alone cannot establish that a particular issue was resolved. Historical ratings describe that visit only. For newer reports or other Fraser Health communities, use the official lookup.</p><p>{credit}</p></section></main></body></html>'''
         folder=stage/'guides'/slug
         folder.mkdir(parents=True)
         (folder/'index.html').write_text(add_search_metadata(page,dict(tool,title=title,description=description,url=url)))

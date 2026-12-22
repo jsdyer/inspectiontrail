@@ -4,6 +4,8 @@ from html import escape as h
 from urllib.parse import urlencode
 from collections import Counter
 from toronto import PAGE, OFFICIAL
+from collection import guide_assets, guide_header, local_form, streets
+from search_metadata import add_search_metadata
 
 def repeat_link(record):
     """Surface a direct link to the most frequent detail, as in repeatedFindings()."""
@@ -55,11 +57,40 @@ def build_toronto(stage,tool):
         folder=stage/'guides'/slug;folder.mkdir(parents=True)
         title='Food inspection histories: '+label
         counts=Counter(s for r in rows for s in r['latest_statuses'])
-        search=tool['url']+'?'+urlencode({'jurisdiction':'TO','address':query})+'#search'
-        cards=''.join('<article class="card"><h2>'+h(r['name'])+'</h2><p>'+h(r['address'])+'</p><p>Latest published date: '+h(r['latest_date'])+' · '+h(' / '.join(r['latest_statuses']))+'</p><p>'+str(len(r['groups']))+' date/status groups in this capture. These are not necessarily separate inspection visits.</p><a href="'+h(tool['url']+'?'+urlencode({'jurisdiction':'TO','id':r['id']}))+'#search">Read the captured timeline</a></article>' for r in rows[:30])
-        body='<h1>'+h(title)+'</h1><p>'+str(len(rows))+' establishments in Toronto’s DineSafe download'+(' whose address contains “'+h(query)+'”' if query else '')+'.</p><p class="notice">Statuses describe published inspections, not conditions today. Pass, Conditional Pass, Closed and Temporarily Not Operating retain Toronto’s meanings. A past Closed notice does not establish that a restaurant is closed now.</p><h2>Latest recorded status in this selection</h2><ul>'+''.join('<li>'+h(k)+': '+str(v)+' establishments</li>' for k,v in sorted(counts.items()))+'</ul><p>An establishment with multiple statuses on its latest date appears in each applicable count.</p><a href="'+h(search)+'">Search all '+str(len(rows))+' matching establishments</a><p>Showing the first '+str(min(30,len(rows)))+' names alphabetically; use the search for the rest.</p>'+cards
-        body+='<h2>Source and dates</h2><p>City of Toronto, DineSafe. Open Government Licence – Toronto. Resource updated '+h(capture['source_updated'] or 'date not supplied')+'; retrieved '+h(capture['checked_at'])+'. Inspection dates in the citywide capture: '+h(capture['date_min'])+' to '+h(capture['date_max'])+'. This is the current downloadable window, not a complete lifetime history. CoolCode groups observation rows by date and status and preserves all findings and outcomes.</p><p><a href="'+PAGE+'">Dataset and licence</a> · <a href="'+OFFICIAL+'">Official DineSafe lookup and definitions</a></p><p><a href="../../#packaged-food">How to check the UPC and date code on a packaged food</a> · <a href="https://coolcode.ca/waternotice/">Water Notice</a> · <a href="https://coolcode.ca/field-notes/provincial-records-without-false-equivalence/">How to compare provincial records</a> · <a href="../../">Nova Scotia and Toronto search</a></p>'
-        url='https://coolcode.ca'+tool['url']+'guides/'+slug+'/'
-        page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · Inspection Trail</title><meta name="description" content="'+h(str(len(rows))+' Toronto establishments with dated food inspection histories, source wording and official links in '+label,quote=True)+'"><link rel="canonical" href="'+url+'"><link rel="icon" type="image/svg+xml" href="../../inspection.svg"><link rel="stylesheet" href="../../style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">Inspection Trail</a><p>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></header><main>'+body+'</main></body></html>'
+        search='../../?'+urlencode({'jurisdiction':'TO','address':query})+'#status'
+        summary=f'{len(rows):,} establishments in Toronto’s DineSafe download'
+        if query:
+            summary+=f' with “{query}” in the address'
+        header=guide_header(title,'Toronto · DineSafe',summary+'. Checked '+capture["checked_at"][:10]+'.',
+                            [('find','Search'),('streets','Streets'),('counts','Status counts'),('histories','Timelines'),('source','Source')])
+        cards=[]
+        for r in rows[:30]:
+            url='../../?'+urlencode({'jurisdiction':'TO','id':r['id']})+'#status'
+            cards.append(f'''<li><a href="{h(url)}">{h(r["name"])}</a>
+<p>{h(r["address"])}</p><p>Latest recorded · {h(r["latest_date"])}<br>{h(" / ".join(r["latest_statuses"]))}</p>
+<small>{len(r["groups"])} date/status groups</small></li>''')
+        totals=''.join(f'<div><dt>{h(key)}</dt><dd>{value:,}</dd></div>' for key,value in sorted(counts.items()))
+        url=tool['url']+'guides/'+slug+'/'
+        description=f'{len(rows):,} Toronto establishments with dated food inspection histories, source wording and official links in {label}.'
+        page=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{h(title)} · Inspection Trail</title><meta name="description" content="{h(description)}">
+<link rel="icon" type="image/svg+xml" href="../../inspection.svg">{guide_assets()}
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
+<body class="guide" data-tool-id="{h(tool["id"])}">{header}<main>
+{local_form("TO",query)}
+{streets(((key,name) for key,name,*_ in guides),slug)}
+<section id="counts" class="g-paper"><h2>Latest recorded status in this selection</h2>
+<p class="notice">Toronto’s statuses describe the inspection date. A past Closed notice cannot establish whether a restaurant is closed today.</p>
+<dl class="g-totals">{totals}</dl>
+<p>Each count is a number of establishments. If Toronto lists multiple statuses for one establishment on its latest date, it appears in each applicable count.</p>
+<a href="{h(search)}">Search all {len(rows):,} matching establishments →</a></section>
+<section id="histories"><h2>Open a captured timeline</h2>
+<p>First {len(cards)} names in alphabetical order. Match the address and check later reports. Each group combines observations by date and status. Two groups can refer to the same visit.</p>
+<ul class="g-entries">{"".join(cards)}</ul><a href="#find">Back to search ↑</a></section>
+<section class="sources" id="source"><h2>Source and dates</h2>
+<p>City of Toronto, DineSafe. Open Government Licence – Toronto. Resource updated {h(capture["source_updated"] or "date not supplied")}. Retrieved {h(capture["checked_at"])}. The citywide file covers inspection dates from {h(capture["date_min"])} to {h(capture["date_max"])}. It can omit earlier visits. CoolCode groups observation rows by date and status and preserves all findings and outcomes. Address matches can miss alternate spellings.</p>
+<p><a href="{PAGE}">Dataset and licence</a> · <a href="{OFFICIAL}">Official DineSafe lookup and definitions</a></p>
+<p><a href="../../#packaged-food">How to check the UPC and date code on a packaged food</a> · <a href="https://coolcode.ca/waternotice/">Water Notice</a> · <a href="https://coolcode.ca/field-notes/provincial-records-without-false-equivalence/">How to compare provincial records</a> · <a href="../../">Nova Scotia and Toronto search</a></p></section></main></body></html>'''
+        page=add_search_metadata(page,dict(tool,title=title,description=description,url=url))
         (folder/'index.html').write_text(page);links.append('<li><a href="./guides/'+slug+'/">'+h(label)+'</a> · '+str(len(rows))+' establishments</li>')
     main=stage/'index.html';main.write_text(main.read_text().replace('<!-- toronto-guides -->','<ul>'+''.join(links)+'</ul>').replace('<!-- toronto-count -->',f'{len(records):,}'))

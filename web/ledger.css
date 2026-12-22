@@ -1,0 +1,16 @@
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans_400Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/display.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+ --sans:"DM Sans",system-ui,sans-serif;--display:Fraunces,Georgia,serif;
+ --paper:#faf8f2;--ink:#123b36;--ivy:#07605b;--green:#123b36;--detail:#d5dcd3;--gold:#ffce70;--brick:#af3f27;
+ font:400 1rem/1.5 var(--sans);color:var(--ink);background:var(--paper);
+}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:var(--display);font-weight:620;line-height:1.16;letter-spacing:-.032em}
+a{color:var(--ivy);text-underline-offset:.18em}
+a:hover{color:var(--brick)}
+input,select,button{font-family:var(--sans);accent-color:var(--ivy)}
+button,summary,select{cursor:pointer}
+:focus-visible{outline:3px solid #b74c2e;outline-offset:3px}
+[hidden]{display:none!important}

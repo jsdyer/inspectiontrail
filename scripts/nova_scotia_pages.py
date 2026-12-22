@@ -5,6 +5,7 @@ from datetime import datetime
 from html import escape
 import json
 from urllib.parse import urlencode
+from collection import guide_assets, guide_header
 
 
 def place_searches(prefix):
@@ -116,21 +117,23 @@ def build_nova_scotia(stage, tool):
               "description": DESCRIPTION, "inLanguage": "en-CA", "citation": OFFICIAL_GUIDE}
     folder = stage / "guides/nova-scotia"
     folder.mkdir(parents=True, exist_ok=True)
+    header = guide_header(TITLE, 'Nova Scotia · Provincial registry',
+                          'Match the street address, then open a dated report to read findings and any required action.',
+                          [('lookup-title','Live search'),('datebook-title','Inspection calendar'),('source','Reading reports')])
     page = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
       <title>{TITLE} · Inspection Trail</title><meta name="description" content="{DESCRIPTION}"><link rel="canonical" href="{canonical}">
       <meta property="og:title" content="{TITLE}"><meta property="og:description" content="{DESCRIPTION}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website">
-      <link rel="icon" type="image/svg+xml" href="../../inspection.svg"><link rel="stylesheet" href="../../style.css"><script type="application/ld+json">{json.dumps(schema)}</script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
-      <body class="ns-guide" data-tool-id="{escape(tool["id"])}"><header><a href="../../">Inspection Trail</a> · <a href="/">CoolCode</a>
-      <h1>{TITLE}</h1><p class="intro">Search for a restaurant, takeout, grocery store or other food establishment. Match its address, then open a dated provincial report to read the findings and any required action.</p>
-      <p class="commitments" data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></header>
-      <main><section aria-labelledby="lookup-title"><h2 id="lookup-title">Find an establishment in Nova Scotia</h2>
-      <form class="ns-lookup" action="../../#search" method="get" hidden><input type="hidden" name="jurisdiction" value="NS"><input type="hidden" name="lookup" value="1">
+      <link rel="icon" type="image/svg+xml" href="../../inspection.svg">{guide_assets()}<script type="application/ld+json">{json.dumps(schema)}</script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
+      <body class="guide ns-guide" data-tool-id="{escape(tool["id"])}">{header}
+      <main><section class="g-paper" aria-labelledby="lookup-title"><h2 id="lookup-title">Find an establishment in Nova Scotia</h2>
+      <p>Enter at least two characters in any one field. Submitting sends the search through CoolCode to the provincial registry.</p>
+      <form class="ns-lookup g-search" action="../../#search" method="get" hidden><input type="hidden" name="jurisdiction" value="NS"><input type="hidden" name="lookup" value="1">
       <label>Establishment name or part of a name<input type="search" name="q" maxlength="120" placeholder="e.g. Donair"></label>
       <label>Community<input type="search" name="town" maxlength="100" placeholder="e.g. Halifax"></label>
       <label>Street or part of an address<input type="search" name="address" maxlength="120" placeholder="e.g. Barrington"></label>
       <button type="submit">Search provincial reports</button></form>
+      <p>For the province’s own search, including inspection date ranges and closure notices, <a href="{original}">open Nova Scotia’s official food inspection search</a>.</p></section>
       {place_searches("../../")}
-      <p>Enter at least two characters in any one field. Submitting sends the search through CoolCode to the provincial registry. For the province’s own search, including inspection date ranges and closure notices, <a href="{original}">open Nova Scotia’s official food inspection search</a>.</p></section>
       <details><summary>Can’t find the restaurant or its latest report?</summary>
       <p>Try the street name alone. A sign may use a different name from the one on the report. For chains, match the civic number and community before opening the inspection history. If a broad search reaches the display limit, add the community or part of the name.</p>
       <p>Check the inspection date against the province’s upload date above the search results. The calendar below contains selected examples. Use the search above for other addresses.</p>
@@ -140,8 +143,8 @@ def build_nova_scotia(stage, tool):
       <noscript><p>All captured calendars and entry dates are listed below. To read full findings with JavaScript disabled, use the establishment name and address in the <a href="{original}">official provincial search</a>.</p></noscript>
       <div class="datebook-controls" hidden><label>Example establishment<select id="datebook-establishment">{options}</select></label></div>
       {panels or "<p>This capture contains no saved establishment histories. Use the provincial search above.</p>"}</section>
-      <section class="sources"><h2>How to read a report</h2><p>Compare the inspector’s observation, its status and the required remedy on the same dated entry. Read later entries separately. A finding count alone cannot tell you whether a location is safe today.</p>
+      <section class="sources" id="source"><h2>How to read a report</h2><p>Compare the inspector’s observation, its status and the required remedy on the same dated entry. Read later entries separately. A finding count alone cannot tell you whether a location is safe today.</p>
       <p>The province usually posts reports within three days of the inspection. To reproduce a captured report in the provincial portal, search the establishment name and match the address. <a href="{OFFICIAL_GUIDE}">About the provincial reports</a> · <a href="https://novascotia.ca/nse/food-protection/reports/definitions.aspx">Provincial definitions</a></p>
-      <p><a href="../../">Search Nova Scotia and Toronto</a> · <a href="../toronto/">Toronto DineSafe guide</a></p></section></main><footer><a href="https://coolcode.ca/report/?tool=inspectiontrail">Report an issue</a></footer>
+      <p><a href="#lookup-title">Back to search ↑</a> · <a href="../../">Search Nova Scotia and Toronto</a> · <a href="../toronto/">Toronto DineSafe guide</a></p></section></main><footer><a href="https://coolcode.ca/report/?tool=inspectiontrail">Report an issue</a></footer>
       <script type="module" src="../../datebook.mjs"></script></body></html>'''
     (folder / "index.html").write_text(page)
