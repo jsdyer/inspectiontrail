@@ -115,6 +115,8 @@ Builds are offline; collection uses only Python and Node standard libraries. Tes
 
 ## Operations
 
+On a code push, a Nova Scotia network failure can retain the last complete starter capture for the same queries if it is under 36 hours old. The workflow warns and leaves its timestamp, reports and status file unchanged. Scheduled and manual collection still fail on network errors. A changed schema, incomplete or mismatched capture, or a failed parse cannot use this fallback. The historical 2017 table is independent of the live search.
+
 `.github/workflows/pages.yml` runs at **09:31 UTC daily**, on main changes and manual dispatch. Collection step: **Refresh official inspection starter captures**. The separate schedule guard allowlists `pages.yml` and itself. Small probe `https://coolcode.ca/inspectiontrail/data/status.json` has `checked_at` (successful full configured capture, 36-hour tolerance) and `record_count` (captured full establishment reports, not all establishments or inspections). No dispatch inputs or API keys are required. Grant the independent watchdog’s existing GitHub App access to this repo and register that collector and probe centrally.
 
 Follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md) for catalogue, guide, sitemap, repository audit, Worker deployment and watchdog integration.
