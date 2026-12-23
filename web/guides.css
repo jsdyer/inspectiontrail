@@ -119,3 +119,23 @@
   .guide .g-banner :is(h1,p){max-width:none}
   .g-entries li,.year-strip{break-inside:avoid}
 }
+
+.ns-archive { margin-block: 2rem; scroll-margin-top: 1rem; }
+.ns-archive .archive-kicker { color: #43675a; font-weight: 750; margin-top: 0; }
+.ns-archive label { max-width: 31rem; }
+.ns-archive select { width: 100%; min-width: 0; }
+.ns-archive [hidden] { display: none !important; }
+.ns-archive article { max-width: 43rem; border-radius: .85rem; padding: clamp(.65rem, 2vw, 1.5rem); margin-top: 1rem; background: #173e3b; color: #fff; }
+.ns-archive article h3, .ns-archive article p { color: inherit; margin: 0; }
+.ns-archive article a { color: #c8eed9; }
+.ns-archive ul { list-style: none; padding: 0; font-variant-numeric: tabular-nums; }
+.ns-archive li { display: grid; grid-template-columns: 6.5rem 1fr 4rem 4rem; gap: .65rem; align-items: center; padding: .4rem 0; }
+.ns-archive li b, .ns-archive li span:last-child { text-align: right; }
+.band-track { display: block; height: .7rem; background: #335954; border-radius: .2rem; overflow: hidden; }
+.band-track span { display: block; background: #abdfbf; height: 100%; }
+.ns-archive li:last-child .band-track span { background: repeating-linear-gradient(45deg, #ffde9e 0 3px, #eab960 3px 6px); }
+@media (max-width: 590px) {
+  .ns-archive li { grid-template-columns: 1fr auto auto; gap: .35rem; font-size: .9rem; }
+  .band-track { grid-row: 2; grid-column: 1 / -1; }
+  .ns-archive li span:last-child { min-width: 3.6rem; }
+}

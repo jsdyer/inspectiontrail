@@ -45,4 +45,16 @@ def check_guides(page, home):
             assert query['year'] == [yr]
         expect(page.locator('#jurisdiction')).to_have_value(code)
         expect(page.locator('#address')).to_have_value(street)
+    page.goto(home + 'guides/nova-scotia/#food-2017')
+    active = page.locator('[data-permit]:visible')
+    expect(active).to_have_count(1)
+    expect(active).to_contain_text('6,266 rows')
+    page.select_option('#permit-type', '65030')
+    expect(active).to_contain_text('Public market · 830 rows')
+    expect(active.locator('li').last).to_contain_text('264')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    with page.expect_download() as download:
+        page.click('#food-2017 a[download]')
+    text = download.value.path().read_text()
+    assert len(text.splitlines()) == 9 and '70011,Pushcart,38' in text
     page.set_viewport_size(original)

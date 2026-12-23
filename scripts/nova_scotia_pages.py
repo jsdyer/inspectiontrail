@@ -6,6 +6,7 @@ from html import escape
 import json
 from urllib.parse import urlencode
 from collection import guide_assets, guide_header
+from ns_archive import archive_html
 
 
 def place_searches(prefix):
@@ -119,7 +120,7 @@ def build_nova_scotia(stage, tool):
     folder.mkdir(parents=True, exist_ok=True)
     header = guide_header(TITLE, 'Nova Scotia · Provincial registry',
                           'Match the street address, then open a dated report to read findings and any required action.',
-                          [('lookup-title','Live search'),('datebook-title','Inspection calendar'),('source','Reading reports')])
+                          [('lookup-title','Live search'),('datebook-title','Inspection calendar'),('food-2017','2017 register'),('source','Reading reports')])
     page = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
       <title>{TITLE} · Inspection Trail</title><meta name="description" content="{DESCRIPTION}"><link rel="canonical" href="{canonical}">
       <meta property="og:title" content="{TITLE}"><meta property="og:description" content="{DESCRIPTION}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website">
@@ -143,6 +144,7 @@ def build_nova_scotia(stage, tool):
       <noscript><p>All captured calendars and entry dates are listed below. To read full findings with JavaScript disabled, use the establishment name and address in the <a href="{original}">official provincial search</a>.</p></noscript>
       <div class="datebook-controls" hidden><label>Example establishment<select id="datebook-establishment">{options}</select></label></div>
       {panels or "<p>This capture contains no saved establishment histories. Use the provincial search above.</p>"}</section>
+      {archive_html(stage)}
       <section class="sources" id="source"><h2>How to read a report</h2><p>Compare the inspector’s observation, its status and the required remedy on the same dated entry. Read later entries separately. A finding count alone cannot tell you whether a location is safe today.</p>
       <p>The province usually posts reports within three days of the inspection. To reproduce a captured report in the provincial portal, search the establishment name and match the address. <a href="{OFFICIAL_GUIDE}">About the provincial reports</a> · <a href="https://novascotia.ca/nse/food-protection/reports/definitions.aspx">Provincial definitions</a></p>
       <p><a href="#lookup-title">Back to search ↑</a> · <a href="../../">Search Nova Scotia and Toronto</a> · <a href="../toronto/">Toronto DineSafe guide</a></p></section></main><footer><a href="https://coolcode.ca/report/?tool=inspectiontrail">Report an issue</a></footer>

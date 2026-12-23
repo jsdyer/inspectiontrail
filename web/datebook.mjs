@@ -48,3 +48,15 @@ if (histories.length) {
   window.addEventListener('popstate', () => selectEntry(location.hash.slice(1)));
   selectEntry(location.hash.slice(1));
 }
+
+// The archive works as a complete set of tables without JavaScript.
+const permitType = document.querySelector('#permit-type');
+const categories = document.querySelectorAll('[data-permit]');
+function showCategory() {
+  for (const panel of categories) panel.hidden = panel.dataset.permit !== permitType.value;
+}
+if (permitType) {
+  showCategory();
+  document.getElementById('permit-control').hidden = false;
+  permitType.addEventListener('change', showCategory);
+}

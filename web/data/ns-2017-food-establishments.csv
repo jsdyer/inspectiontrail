@@ -1,0 +1,9 @@
+code,category,rows,Low,Medium,High,Unresolved,first_pdf_page,last_pdf_page
+65000,Eating establishment,3983,861,2760,272,90,3,77
+65015,Food shop,1052,860,166,6,20,3,77
+65030,Public market,830,421,129,16,264,3,77
+65010,Seasonal eating establishment,175,78,90,2,5,4,75
+70010,Mobile eating establishment,105,38,50,11,6,11,74
+65020,Seasonal food shop,60,48,8,0,4,3,74
+70011,Pushcart,38,24,4,0,10,6,74
+70013,Seasonal mobile eating establishment,23,11,4,2,6,29,74
