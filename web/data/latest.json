@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-31T17:27:29.685823+00:00",
-  "record_count": 7,
+  "checked_at": "2027-01-01T11:38:31.839355+00:00",
+  "record_count": 8,
   "captures": [
     {
       "query": {
@@ -11,7 +11,7 @@
         "mode": "search",
         "capture_reports": 4
       },
-      "source_updated": "30 Dec, 2026 3:10 AM",
+      "source_updated": "31 Dec, 2026 3:13 AM",
       "total": 6,
       "truncated": false,
       "establishments": [
@@ -712,7 +712,7 @@
         "mode": "search",
         "capture_reports": 2
       },
-      "source_updated": "30 Dec, 2026 3:10 AM",
+      "source_updated": "31 Dec, 2026 3:13 AM",
       "total": 6,
       "truncated": false,
       "establishments": [
@@ -863,7 +863,7 @@
         "mode": "search",
         "capture_reports": 2
       },
-      "source_updated": "30 Dec, 2026 3:10 AM",
+      "source_updated": "31 Dec, 2026 3:13 AM",
       "total": 1,
       "truncated": false,
       "establishments": [
@@ -936,11 +936,903 @@
         "mode": "current-closures",
         "capture_reports": 5
       },
-      "source_updated": "30 Dec, 2026 3:10 AM",
-      "total": 0,
+      "source_updated": "31 Dec, 2026 3:13 AM",
+      "total": 1,
       "truncated": false,
-      "establishments": [],
-      "reports": {}
+      "establishments": [
+        {
+          "id": "2653501",
+          "name": "MIZU Buffet",
+          "address": "212 CHAIN LAKE, HALIFAX"
+        }
+      ],
+      "reports": {
+        "2653501": {
+          "id": "2653501",
+          "name": "MIZU Buffet",
+          "address": "212 CHAIN LAKE, HALIFAX",
+          "advisories": [],
+          "inspections": [
+            {
+              "date": "31 Dec, 2026",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(1)(c) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (c) that the surfaces and materials are durable, non-toxic and are easy to maintain, clean and sanitize;",
+                  "status": "DEFICIENT",
+                  "remedy": "Address the cloth curtain situation by the doorways to the kitchen to prevent cross-contamination."
+                },
+                {
+                  "finding": "25(1) Food service personnel must report any illness or condition to the operator if they have been diagnosed with or believe or should reasonably suspect that they are infected with a notifiable disease or condition that is transmissible through food. [sic]",
+                  "status": "DEFICIENT",
+                  "remedy": "Develop and implement a a staff illness policy in accordance with Section 5.8 of the Nova Scotia Food Retail and Food Services Code."
+                },
+                {
+                  "finding": "27(d) A food establishment must develop and demonstrate policies and procedures for personnel that ensure that a person entering a food handling area or engaging in an operation in a food establishment who comes into contact with food meets all of the following: (d) the person washes their hands as often as is necessary to prevent contamination of food;",
+                  "status": "DEFICIENT",
+                  "remedy": "Food handlers must wash their hands in between tasks and as often as is necessary to prevent contamination of food."
+                },
+                {
+                  "finding": "28(3) A person in a food establishment who comes into contact with food must be trained or instructed in food hygiene to a level appropriate to the activity that the person performs.",
+                  "status": "DEFICIENT",
+                  "remedy": "In accordance with Section 6.1 of the NS Food Retail and Food Services Code, you must ensure food handlers have the necessary knowledge and skill to enable them to handle food hygienically. Retrain all food handlers in an approved food hygiene training program."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "DEFICIENT",
+                  "remedy": "Address the mold inside the ice machines."
+                },
+                {
+                  "finding": "29(3) A food establishment must provide facilities and equipment to implement the maintenance, cleaning and sanitation program and must identify in their program the cleaning and sanitizing agents used in the food establishment, including their concentration and uses.",
+                  "status": "DEFICIENT",
+                  "remedy": "Ensure the cloth towels are stored in sanitizer solution to prevent cross contamination."
+                },
+                {
+                  "finding": "35(1) If directed by an inspector, a food establishment must have a quality assurance system in place that identifies, implements, monitors and verifies critical factors in the processing and preparation of food and that effectively prevents contamination or adulteration of food and ensures food safety.",
+                  "status": "DEFICIENT",
+                  "remedy": "Develop and implement a Food Safety Management System and Sanitation Program in accordance with Sections 3.1.2 and 4.2.1 of the Nova Scotia Food Retail and Food Services Code. Ensure the plan addresses issues identified during previous inspections, including but not limited to cloth towel storage."
+                },
+                {
+                  "finding": "83(1) An administrator shall not issue or renew a permit, or may suspend or revoke a permit, in respect of a food establishment to an applicant under Section 82 or a person providing notification under Section 82A where the administrator is of the opinion that:",
+                  "status": "DEFICIENT",
+                  "remedy": "Permit suspended under an administrative closure; facility to address the issues identified in previous inspections."
+                },
+                {
+                  "finding": "19(1)(c) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (c) that the surfaces and materials are durable, non-toxic and are easy to maintain, clean and sanitize;",
+                  "status": "DEFICIENT",
+                  "remedy": "Address the cloth curtain situation by the doorways to the kitchen to prevent cross-contamination."
+                },
+                {
+                  "finding": "28(3) A person in a food establishment who comes into contact with food must be trained or instructed in food hygiene to a level appropriate to the activity that the person performs.",
+                  "status": "DEFICIENT",
+                  "remedy": "In accordance with Section 6.1 of the NS Food Retail and Food Services Code, you must ensure food handlers have the necessary knowledge and skill to enable them to handle food hygienically. Retrain all food handlers in an approved food hygiene training program."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "DEFICIENT",
+                  "remedy": "Address the mold inside the ice machines."
+                },
+                {
+                  "finding": "29(3) A food establishment must provide facilities and equipment to implement the maintenance, cleaning and sanitation program and must identify in their program the cleaning and sanitizing agents used in the food establishment, including their concentration and uses.",
+                  "status": "DEFICIENT",
+                  "remedy": "Ensure the cloth towels are stored in sanitizer solution to prevent cross contamination."
+                },
+                {
+                  "finding": "35(1) If directed by an inspector, a food establishment must have a quality assurance system in place that identifies, implements, monitors and verifies critical factors in the processing and preparation of food and that effectively prevents contamination or adulteration of food and ensures food safety.",
+                  "status": "DEFICIENT",
+                  "remedy": "Develop and implement a Food Safety Management System and Sanitation Program in accordance with Sections 3.1.2 and 4.2.1 of the Nova Scotia Food Retail and Food Services Code. Ensure the plan addresses issues identified during previous inspections, including but not limited to cloth towel storage."
+                },
+                {
+                  "finding": "83(1) An administrator shall not issue or renew a permit, or may suspend or revoke a permit, in respect of a food establishment to an applicant under Section 82 or a person providing notification under Section 82A where the administrator is of the opinion that:",
+                  "status": "DEFICIENT",
+                  "remedy": "Permit suspended under an administrative closure; facility to address the issues identified in previous inspections."
+                },
+                {
+                  "finding": "25(1) Food service personnel must report any illness or condition to the operator if they have been diagnosed with or believe or should reasonably suspect that they are infected with a notifiable disease or condition that is transmissible through food. [sic]",
+                  "status": "DEFICIENT",
+                  "remedy": "Develop and implement a a staff illness policy in accordance with Section 5.8 of the Nova Scotia Food Retail and Food Services Code."
+                },
+                {
+                  "finding": "27(d) A food establishment must develop and demonstrate policies and procedures for personnel that ensure that a person entering a food handling area or engaging in an operation in a food establishment who comes into contact with food meets all of the following: (d) the person washes their hands as often as is necessary to prevent contamination of food;",
+                  "status": "DEFICIENT",
+                  "remedy": "Food handlers must wash their hands in between tasks and as often as is necessary to prevent contamination of food."
+                }
+              ]
+            },
+            {
+              "date": "31 Dec, 2026",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "27(d) A food establishment must develop and demonstrate policies and procedures for personnel that ensure that a person entering a food handling area or engaging in an operation in a food establishment who comes into contact with food meets all of the following: (d) the person washes their hands as often as is necessary to prevent contamination of food;",
+                  "status": "WARNING REPORT",
+                  "remedy": "Food handlers must wash their hands in between tasks and as often as is necessary to prevent contamination of food."
+                },
+                {
+                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
+                  "status": "WARNING REPORT",
+                  "remedy": "In accordance with Section 2.14 of the NS Food Retail and Food Services Code, you must provide at least one hand washing station in each food preparation area."
+                },
+                {
+                  "finding": "27(d) A food establishment must develop and demonstrate policies and procedures for personnel that ensure that a person entering a food handling area or engaging in an operation in a food establishment who comes into contact with food meets all of the following: (d) the person washes their hands as often as is necessary to prevent contamination of food;",
+                  "status": "WARNING REPORT",
+                  "remedy": "Food handlers must wash their hands in between tasks and as often as is necessary to prevent contamination of food."
+                },
+                {
+                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
+                  "status": "WARNING REPORT",
+                  "remedy": "In accordance with Section 2.14 of the NS Food Retail and Food Services Code, you must provide at least one hand washing station in each food preparation area."
+                }
+              ]
+            },
+            {
+              "date": "30 Dec, 2026",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(1)(b) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (b) that operations are carried out in an area of the food establishment that is sanitized and appropriate to the operation;",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Food preparation must be conducted only in approved locations."
+                },
+                {
+                  "finding": "19(1)(c) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (c) that the surfaces and materials are durable, non-toxic and are easy to maintain, clean and sanitize;",
+                  "status": "DEFICIENT",
+                  "remedy": "Address the cloth curtain situation by the doorways to the kitchen to prevent cross-contamination."
+                },
+                {
+                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "In accordance with Section 2.14 of the NS Food Retail and Food Services Code, you must provide at least one hand washing station in each food preparation area."
+                },
+                {
+                  "finding": "20(2) A washroom facility must be constructed, equipped, and designed in accordance with the Nova Scotia Building Code.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Ensure staff washrooms are provided with adequate supplies in appropriate dispensers."
+                },
+                {
+                  "finding": "27(d) A food establishment must develop and demonstrate policies and procedures for personnel that ensure that a person entering a food handling area or engaging in an operation in a food establishment who comes into contact with food meets all of the following: (d) the person washes their hands as often as is necessary to prevent contamination of food;",
+                  "status": "DEFICIENT",
+                  "remedy": "Food handlers must wash their hands in between tasks and as often as is necessary to prevent contamination of food."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "DEFICIENT",
+                  "remedy": "Address the mold inside the ice machines."
+                },
+                {
+                  "finding": "29(3) A food establishment must provide facilities and equipment to implement the maintenance, cleaning and sanitation program and must identify in their program the cleaning and sanitizing agents used in the food establishment, including their concentration and uses.",
+                  "status": "DEFICIENT",
+                  "remedy": "Ensure the cloth towels are stored in sanitizer solution to prevent cross contamination."
+                },
+                {
+                  "finding": "33(1) An operator must ensure that the temperature of food is controlled so that the food does not deteriorate or become inedible or unsafe.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "In accordance with Section 3.3.2 of the Nova Scotia Food Services and Food Retail Code, you must thaw foods appropriately."
+                },
+                {
+                  "finding": "19(1)(b) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (b) that operations are carried out in an area of the food establishment that is sanitized and appropriate to the operation;",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Food preparation must be conducted only in approved locations."
+                },
+                {
+                  "finding": "19(1)(c) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (c) that the surfaces and materials are durable, non-toxic and are easy to maintain, clean and sanitize;",
+                  "status": "DEFICIENT",
+                  "remedy": "Address the cloth curtain situation by the doorways to the kitchen to prevent cross-contamination."
+                },
+                {
+                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "In accordance with Section 2.14 of the NS Food Retail and Food Services Code, you must provide at least one hand washing station in each food preparation area."
+                },
+                {
+                  "finding": "20(2) A washroom facility must be constructed, equipped, and designed in accordance with the Nova Scotia Building Code.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Ensure staff washrooms are provided with adequate supplies in appropriate dispensers."
+                },
+                {
+                  "finding": "27(d) A food establishment must develop and demonstrate policies and procedures for personnel that ensure that a person entering a food handling area or engaging in an operation in a food establishment who comes into contact with food meets all of the following: (d) the person washes their hands as often as is necessary to prevent contamination of food;",
+                  "status": "DEFICIENT",
+                  "remedy": "Food handlers must wash their hands in between tasks and as often as is necessary to prevent contamination of food."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "DEFICIENT",
+                  "remedy": "Address the mold inside the ice machines."
+                },
+                {
+                  "finding": "29(3) A food establishment must provide facilities and equipment to implement the maintenance, cleaning and sanitation program and must identify in their program the cleaning and sanitizing agents used in the food establishment, including their concentration and uses.",
+                  "status": "DEFICIENT",
+                  "remedy": "Ensure the cloth towels are stored in sanitizer solution to prevent cross contamination."
+                },
+                {
+                  "finding": "33(1) An operator must ensure that the temperature of food is controlled so that the food does not deteriorate or become inedible or unsafe.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "In accordance with Section 3.3.2 of the Nova Scotia Food Services and Food Retail Code, you must thaw foods appropriately."
+                }
+              ]
+            },
+            {
+              "date": "17 Nov, 2026",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Provide the most recent pest control service report to the Public Health Inspector."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "NON CRITICAL",
+                  "remedy": "Install ceiling tiles above the storage storage area next to walk-in cooler/walk-in freezer."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Provide the most recent pest control service report to the Public Health Inspector."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "NON CRITICAL",
+                  "remedy": "Install ceiling tiles above the storage storage area next to walk-in cooler/walk-in freezer."
+                }
+              ]
+            },
+            {
+              "date": "30 Oct, 2026",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Fill the following gaps/holes to prevent the entry and movement of pests: around the plumbing under the mop sink, in the wall above the mop sink, in the left side of the back receiving door, around pipes/wires above the dish pit, and in the wall under the dish pit drain board. Install ceiling tiles above the storage storage area and walk-in cooler/walk-in freezer."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Provide the most recent pest control service report to the Public Health Inspector."
+                },
+                {
+                  "finding": "20(2) A washroom facility must be constructed, equipped, and designed in accordance with the Nova Scotia Building Code.",
+                  "status": "DEFICIENT",
+                  "remedy": "Repair handle on the faucet of the hand wash sink in the female staff washroom."
+                },
+                {
+                  "finding": "23(1)(b) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (b) allow adequate cleaning, sanitizing and maintenance.",
+                  "status": "DEFICIENT",
+                  "remedy": "Replace cutting boards observed with excessive gashes and staining as they are no longer easily cleanable."
+                },
+                {
+                  "finding": "29(1) An operator of a food establishment must have a maintenance, cleaning and sanitation program in place to control the risk of contamination of food, equipment, utensils and other facilities in the food establishment.",
+                  "status": "DEFICIENT",
+                  "remedy": "Repair the high-temperature dish washer so that the final sanitize rinse measures 82 degrees Celsius. Sanitize dishes in the two-compartment sink using a chlorine/bleach solution mixed to 100ppm (1/2 teaspoon of unscented household bleach per 1 liter of water)."
+                },
+                {
+                  "finding": "29(2)(b) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (b) insects, rodents and other pests are controlled;",
+                  "status": "DEFICIENT",
+                  "remedy": "Clean and sanitize the following areas affected by rodent droppings: on the floor under the dry storage shelves and on the shelves, in the staff washrooms, under the mop sink, in the dry storage area next to the walk-in freezer, between the walk-in freezer and walk-cooler, under the dry storage shelves by the back exit, and under the dish pit."
+                },
+                {
+                  "finding": "29(3) A food establishment must provide facilities and equipment to implement the maintenance, cleaning and sanitation program and must identify in their program the cleaning and sanitizing agents used in the food establishment, including their concentration and uses.",
+                  "status": "DEFICIENT",
+                  "remedy": "Chemicals removed from original containers must be clearly labelled to identify contents."
+                },
+                {
+                  "finding": "33(2) The operator must ensure that all refrigeration and heat-holding equipment has a temperature measuring device that is accurate and in good repair.",
+                  "status": "DEFICIENT",
+                  "remedy": "Obtain a probe thermometer with the ability to measure hot and cold internal temperatures of food."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "DEFICIENT",
+                  "remedy": "Store food at least 6 inches off the floor to protect from contamination and to facilitate cleaning of the floor. Obtain additional shelving units."
+                },
+                {
+                  "finding": "35(1) If directed by an inspector, a food establishment must have a quality assurance system in place that identifies, implements, monitors and verifies critical factors in the processing and preparation of food and that effectively prevents contamination or adulteration of food and ensures food safety.",
+                  "status": "DEFICIENT",
+                  "remedy": "Potentially hazardous foods intended for immediate consumption and displayed or held for service at room temperature for more than two hours must be consumed within four hours from the time they were removed from temperature control or discarded. The foods referred to above must be marked with the time at which they were removed from temperature control. Implement time marking procedure for holding of shrimp tempura below 60 degrees Celsius in the hot holding cabinet in the sushi prep area."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Fill the following gaps/holes to prevent the entry and movement of pests: around the plumbing under the mop sink, in the wall above the mop sink, in the left side of the back receiving door, around pipes/wires above the dish pit, and in the wall under the dish pit drain board. Install ceiling tiles above the storage storage area and walk-in cooler/walk-in freezer."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Provide the most recent pest control service report to the Public Health Inspector."
+                },
+                {
+                  "finding": "20(2) A washroom facility must be constructed, equipped, and designed in accordance with the Nova Scotia Building Code.",
+                  "status": "DEFICIENT",
+                  "remedy": "Repair handle on the faucet of the hand wash sink in the female staff washroom."
+                },
+                {
+                  "finding": "23(1)(b) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (b) allow adequate cleaning, sanitizing and maintenance.",
+                  "status": "DEFICIENT",
+                  "remedy": "Replace cutting boards observed with excessive gashes and staining as they are no longer easily cleanable."
+                },
+                {
+                  "finding": "29(1) An operator of a food establishment must have a maintenance, cleaning and sanitation program in place to control the risk of contamination of food, equipment, utensils and other facilities in the food establishment.",
+                  "status": "DEFICIENT",
+                  "remedy": "Repair the high-temperature dish washer so that the final sanitize rinse measures 82 degrees Celsius. Sanitize dishes in the two-compartment sink using a chlorine/bleach solution mixed to 100ppm (1/2 teaspoon of unscented household bleach per 1 liter of water)."
+                },
+                {
+                  "finding": "29(2)(b) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (b) insects, rodents and other pests are controlled;",
+                  "status": "DEFICIENT",
+                  "remedy": "Clean and sanitize the following areas affected by rodent droppings: on the floor under the dry storage shelves and on the shelves, in the staff washrooms, under the mop sink, in the dry storage area next to the walk-in freezer, between the walk-in freezer and walk-cooler, under the dry storage shelves by the back exit, and under the dish pit."
+                },
+                {
+                  "finding": "29(3) A food establishment must provide facilities and equipment to implement the maintenance, cleaning and sanitation program and must identify in their program the cleaning and sanitizing agents used in the food establishment, including their concentration and uses.",
+                  "status": "DEFICIENT",
+                  "remedy": "Chemicals removed from original containers must be clearly labelled to identify contents."
+                },
+                {
+                  "finding": "33(2) The operator must ensure that all refrigeration and heat-holding equipment has a temperature measuring device that is accurate and in good repair.",
+                  "status": "DEFICIENT",
+                  "remedy": "Obtain a probe thermometer with the ability to measure hot and cold internal temperatures of food."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "DEFICIENT",
+                  "remedy": "Store food at least 6 inches off the floor to protect from contamination and to facilitate cleaning of the floor. Obtain additional shelving units."
+                },
+                {
+                  "finding": "35(1) If directed by an inspector, a food establishment must have a quality assurance system in place that identifies, implements, monitors and verifies critical factors in the processing and preparation of food and that effectively prevents contamination or adulteration of food and ensures food safety.",
+                  "status": "DEFICIENT",
+                  "remedy": "Potentially hazardous foods intended for immediate consumption and displayed or held for service at room temperature for more than two hours must be consumed within four hours from the time they were removed from temperature control or discarded. The foods referred to above must be marked with the time at which they were removed from temperature control. Implement time marking procedure for holding of shrimp tempura below 60 degrees Celsius in the hot holding cabinet in the sushi prep area."
+                }
+              ]
+            },
+            {
+              "date": "29 Oct, 2026",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Fill the following gaps/holes to prevent the entry and movement of pests: around the plumbing under the mop sink, in the wall above the mop sink, in the left side of the back receiving door, around pipes/wires above the dish pit, and in the wall under the dish pit drain board. Install ceiling tiles above the storage storage area and walk-in cooler/walk-in freezer."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Provide the most recent pest control service report to the Public Health Inspector."
+                },
+                {
+                  "finding": "19(2)(a) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (a) a supply of potable hot and cold water at adequate pressure and volume with the appropriate facilities to store and distribute the water and to control the water temperature;",
+                  "status": "DEFICIENT",
+                  "remedy": "Provide hot water at 45 degrees Celsius and in sufficient quantities to meet the peak demands throughout the food establishment."
+                },
+                {
+                  "finding": "19(2)(c) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (c) change rooms and lunch rooms, if appropriate;",
+                  "status": "NON CRITICAL",
+                  "remedy": "Provide hooks and/or lockers for storage of employee personal belongings."
+                },
+                {
+                  "finding": "29(1) An operator of a food establishment must have a maintenance, cleaning and sanitation program in place to control the risk of contamination of food, equipment, utensils and other facilities in the food establishment.",
+                  "status": "DEFICIENT",
+                  "remedy": "Repair the high-temperature dish washer so that the final sanitize rinse measures 82 degrees Celsius. Sanitize dishes in the two-compartment sink using a chlorine/bleach solution mixed to 100ppm (1/2 teaspoon of unscented household bleach per 1 liter of water)."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "NON CRITICAL",
+                  "remedy": "Clean the ceiling vents and tiles around the vents to remove dust build-up. Clean the floors in the walk-in cooler and walk-in freezer to remove debris build-up."
+                },
+                {
+                  "finding": "20 (1) Where a medical officer reasonably believes that (a) a health hazard exists or may exist; and (b) an order is necessary to prevent, remedy, mitigate or otherwise deal with the health hazard, the medical officer may make any order that the medical officer considers necessary to prevent, remedy, mitigate or otherwise deal with the health hazard. (2) A medical officer may make an order orally if a delay is likely to increase substantially the hazard to the public health. (3) Where an order is made orally pursuant to subsection (2), the contents and reasons for the order shall be put into writing and served on each person to whom the order was directed within seventy-two hours after the making of the oral order, but a failure to comply with this subsection does not invalidate the order. (4) A public health inspector has the same power as a medical officer to make an order under subsections (1) to (3) if the public health inspector reasonably believes that (a) a health hazard exists or may exist and an order is necessary to prevent, remedy, mitigate or otherwise deal with the health hazard; and (b) in the time necessary for a medical officer to make an order, a health hazard could arise that presents or may present a serious and imminent threat to the public health or an existing health hazard could worsen and pose a serious and imminent threat to the public health. (5) Any action taken pursuant to subsection (4) must be the minimum action that the public health inspector reasonably believes necessary to deal with the health hazard and protect the public health. (6) A public health inspector who takes action under subsection (4) must notify a medical officer about the action taken as soon as practicable.",
+                  "status": "DEFICIENT",
+                  "remedy": "Comply deficiency 19(2)(a)."
+                },
+                {
+                  "finding": "20(2) A washroom facility must be constructed, equipped, and designed in accordance with the Nova Scotia Building Code.",
+                  "status": "DEFICIENT",
+                  "remedy": "Repair handle on the faucet of the hand wash sink in the female staff washroom."
+                },
+                {
+                  "finding": "23(1)(b) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (b) allow adequate cleaning, sanitizing and maintenance.",
+                  "status": "DEFICIENT",
+                  "remedy": "Replace cutting boards observed with excessive gashes and staining as they are no longer easily cleanable."
+                },
+                {
+                  "finding": "27(f) A food establishment must develop and demonstrate policies and procedures for personnel that ensure that a person entering a food handling area or engaging in an operation in a food establishment who comes into contact with food meets all of the following: (f) the person refrains from any behaviour or practice that risks contaminating food.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Food handlers shall not consume food on or near food preparation surfaces or food storage areas. Food handlers must consume food only at the designated staff table, in the dining area, or outside the food establishment. Food handlers must remove their chef jackets/aprons before going to the washroom, going on a break, smoking, eating, or any other activity that may contaminate the chef jacket/apron."
+                },
+                {
+                  "finding": "29(2)(b) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (b) insects, rodents and other pests are controlled;",
+                  "status": "DEFICIENT",
+                  "remedy": "Clean and sanitize the following areas affected by rodent droppings: on the floor under the dry storage shelves and on the shelves, in the staff washrooms, under the mop sink, in the dry storage area next to the walk-in freezer, between the walk-in freezer and walk-cooler, under the dry storage shelves by the back exit, and under the dish pit."
+                },
+                {
+                  "finding": "29(3) A food establishment must provide facilities and equipment to implement the maintenance, cleaning and sanitation program and must identify in their program the cleaning and sanitizing agents used in the food establishment, including their concentration and uses.",
+                  "status": "DEFICIENT",
+                  "remedy": "Chemicals removed from original containers must be clearly labelled to identify contents."
+                },
+                {
+                  "finding": "33(2) The operator must ensure that all refrigeration and heat-holding equipment has a temperature measuring device that is accurate and in good repair.",
+                  "status": "DEFICIENT",
+                  "remedy": "Obtain a probe thermometer with the ability to measure hot and cold internal temperatures of food."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Discontinue storing in-use food utensils in room temperature water (rice scoop). Acceptable methods of in-use utensil storage include a dipper well, a hot holding well, under refrigeration temperatures, or wiped with a sanitizer solution and stored in a clean container, and then cleaned and sanitized every 4 hours."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "DEFICIENT",
+                  "remedy": "Store food at least 6 inches off the floor to protect from contamination and to facilitate cleaning of the floor. Obtain additional shelving units."
+                },
+                {
+                  "finding": "35(1) If directed by an inspector, a food establishment must have a quality assurance system in place that identifies, implements, monitors and verifies critical factors in the processing and preparation of food and that effectively prevents contamination or adulteration of food and ensures food safety.",
+                  "status": "DEFICIENT",
+                  "remedy": "Potentially hazardous foods intended for immediate consumption and displayed or held for service at room temperature for more than two hours must be consumed within four hours from the time they were removed from temperature control or discarded. The foods referred to above must be marked with the time at which they were removed from temperature control. Implement time marking procedure for holding of shrimp tempura below 60 degrees Celsius in the hot holding cabinet in the sushi prep area."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Fill the following gaps/holes to prevent the entry and movement of pests: around the plumbing under the mop sink, in the wall above the mop sink, in the left side of the back receiving door, around pipes/wires above the dish pit, and in the wall under the dish pit drain board. Install ceiling tiles above the storage storage area and walk-in cooler/walk-in freezer."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Provide the most recent pest control service report to the Public Health Inspector."
+                },
+                {
+                  "finding": "19(2)(a) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (a) a supply of potable hot and cold water at adequate pressure and volume with the appropriate facilities to store and distribute the water and to control the water temperature;",
+                  "status": "DEFICIENT",
+                  "remedy": "Provide hot water at 45 degrees Celsius and in sufficient quantities to meet the peak demands throughout the food establishment."
+                },
+                {
+                  "finding": "19(2)(c) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (c) change rooms and lunch rooms, if appropriate;",
+                  "status": "NON CRITICAL",
+                  "remedy": "Provide hooks and/or lockers for storage of employee personal belongings."
+                },
+                {
+                  "finding": "20 (1) Where a medical officer reasonably believes that (a) a health hazard exists or may exist; and (b) an order is necessary to prevent, remedy, mitigate or otherwise deal with the health hazard, the medical officer may make any order that the medical officer considers necessary to prevent, remedy, mitigate or otherwise deal with the health hazard. (2) A medical officer may make an order orally if a delay is likely to increase substantially the hazard to the public health. (3) Where an order is made orally pursuant to subsection (2), the contents and reasons for the order shall be put into writing and served on each person to whom the order was directed within seventy-two hours after the making of the oral order, but a failure to comply with this subsection does not invalidate the order. (4) A public health inspector has the same power as a medical officer to make an order under subsections (1) to (3) if the public health inspector reasonably believes that (a) a health hazard exists or may exist and an order is necessary to prevent, remedy, mitigate or otherwise deal with the health hazard; and (b) in the time necessary for a medical officer to make an order, a health hazard could arise that presents or may present a serious and imminent threat to the public health or an existing health hazard could worsen and pose a serious and imminent threat to the public health. (5) Any action taken pursuant to subsection (4) must be the minimum action that the public health inspector reasonably believes necessary to deal with the health hazard and protect the public health. (6) A public health inspector who takes action under subsection (4) must notify a medical officer about the action taken as soon as practicable.",
+                  "status": "DEFICIENT",
+                  "remedy": "Comply deficiency 19(2)(a)."
+                },
+                {
+                  "finding": "20(2) A washroom facility must be constructed, equipped, and designed in accordance with the Nova Scotia Building Code.",
+                  "status": "DEFICIENT",
+                  "remedy": "Repair handle on the faucet of the hand wash sink in the female staff washroom."
+                },
+                {
+                  "finding": "23(1)(b) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (b) allow adequate cleaning, sanitizing and maintenance.",
+                  "status": "DEFICIENT",
+                  "remedy": "Replace cutting boards observed with excessive gashes and staining as they are no longer easily cleanable."
+                },
+                {
+                  "finding": "27(f) A food establishment must develop and demonstrate policies and procedures for personnel that ensure that a person entering a food handling area or engaging in an operation in a food establishment who comes into contact with food meets all of the following: (f) the person refrains from any behaviour or practice that risks contaminating food.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Food handlers shall not consume food on or near food preparation surfaces or food storage areas. Food handlers must consume food only at the designated staff table, in the dining area, or outside the food establishment. Food handlers must remove their chef jackets/aprons before going to the washroom, going on a break, smoking, eating, or any other activity that may contaminate the chef jacket/apron."
+                },
+                {
+                  "finding": "29(1) An operator of a food establishment must have a maintenance, cleaning and sanitation program in place to control the risk of contamination of food, equipment, utensils and other facilities in the food establishment.",
+                  "status": "DEFICIENT",
+                  "remedy": "Repair the high-temperature dish washer so that the final sanitize rinse measures 82 degrees Celsius. Sanitize dishes in the two-compartment sink using a chlorine/bleach solution mixed to 100ppm (1/2 teaspoon of unscented household bleach per 1 liter of water)."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "NON CRITICAL",
+                  "remedy": "Clean the ceiling vents and tiles around the vents to remove dust build-up. Clean the floors in the walk-in cooler and walk-in freezer to remove debris build-up."
+                },
+                {
+                  "finding": "29(2)(b) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (b) insects, rodents and other pests are controlled;",
+                  "status": "DEFICIENT",
+                  "remedy": "Clean and sanitize the following areas affected by rodent droppings: on the floor under the dry storage shelves and on the shelves, in the staff washrooms, under the mop sink, in the dry storage area next to the walk-in freezer, between the walk-in freezer and walk-cooler, under the dry storage shelves by the back exit, and under the dish pit."
+                },
+                {
+                  "finding": "29(3) A food establishment must provide facilities and equipment to implement the maintenance, cleaning and sanitation program and must identify in their program the cleaning and sanitizing agents used in the food establishment, including their concentration and uses.",
+                  "status": "DEFICIENT",
+                  "remedy": "Chemicals removed from original containers must be clearly labelled to identify contents."
+                },
+                {
+                  "finding": "33(2) The operator must ensure that all refrigeration and heat-holding equipment has a temperature measuring device that is accurate and in good repair.",
+                  "status": "DEFICIENT",
+                  "remedy": "Obtain a probe thermometer with the ability to measure hot and cold internal temperatures of food."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Discontinue storing in-use food utensils in room temperature water (rice scoop). Acceptable methods of in-use utensil storage include a dipper well, a hot holding well, under refrigeration temperatures, or wiped with a sanitizer solution and stored in a clean container, and then cleaned and sanitized every 4 hours."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "DEFICIENT",
+                  "remedy": "Store food at least 6 inches off the floor to protect from contamination and to facilitate cleaning of the floor. Obtain additional shelving units."
+                },
+                {
+                  "finding": "35(1) If directed by an inspector, a food establishment must have a quality assurance system in place that identifies, implements, monitors and verifies critical factors in the processing and preparation of food and that effectively prevents contamination or adulteration of food and ensures food safety.",
+                  "status": "DEFICIENT",
+                  "remedy": "Potentially hazardous foods intended for immediate consumption and displayed or held for service at room temperature for more than two hours must be consumed within four hours from the time they were removed from temperature control or discarded. The foods referred to above must be marked with the time at which they were removed from temperature control. Implement time marking procedure for holding of shrimp tempura below 60 degrees Celsius in the hot holding cabinet in the sushi prep area."
+                }
+              ]
+            },
+            {
+              "date": "13 Apr, 2026",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and no deficiencies or Warning Reports were issued at the time of the inspection.",
+              "findings": []
+            },
+            {
+              "date": "8 Apr, 2026",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Install pest proof door sweeps on the men's staff washroom door and the mechanical room (across from the men's staff washroom)."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Store food at least 6 inches off the floor to protect from contamination and to facilitate cleaning of the floor."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "WARNING REPORT",
+                  "remedy": "Store food at least 6 inches off the floor to protect from contamination and to facilitate cleaning of the floor."
+                }
+              ]
+            },
+            {
+              "date": "13 Mar, 2026",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(1)(a) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (a) that the risk of contaminating the food is minimized;",
+                  "status": "NON CRITICAL",
+                  "remedy": "All shelving must be at least 6 inches off the floor to protect food from contamination and to facilitate cleaning of the floor."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Install pest proof door sweeps on the men's staff washroom door and the mechanical room (across from the men's staff washroom)."
+                },
+                {
+                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
+                  "status": "DEFICIENT",
+                  "remedy": "Repair or replace cold water handle on the hand wash sink in the kitchen."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "NON CRITICAL",
+                  "remedy": "Obtain two additional plugs/stoppers for the three-compartment sink."
+                },
+                {
+                  "finding": "29(2)(b) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (b) insects, rodents and other pests are controlled;",
+                  "status": "DEFICIENT",
+                  "remedy": "Clean and sanitize the following areas affected by rodent droppings: on the dry storage shelves, on the floor in the men's staff washroom, and on the floor in the mechanical room."
+                },
+                {
+                  "finding": "33(1) An operator must ensure that the temperature of food is controlled so that the food does not deteriorate or become inedible or unsafe.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Potentially hazardous foods must be thawed quickly or in a manner that will prevent the rapid growth of foodborne pathogens. Food may be thawed under the following conditions: i. under refrigeration at 4°C (40°F) or less ii. completely submerged with its original sealed packaging or in a hermetically sealed container in cold potable water which should be changed every 30 minutes, or under running cold tap water iii. as part of the cooking process (but only when thawing is taken into consideration in determining cooking time) iv. by microwaving and immediately transferring to conventional cooking equipment with no interruption in the process"
+                },
+                {
+                  "finding": "33(2) The operator must ensure that all refrigeration and heat-holding equipment has a temperature measuring device that is accurate and in good repair.",
+                  "status": "DEFICIENT",
+                  "remedy": "Obtain a probe thermometer with the ability to measure hot and cold internal temperatures of food."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Store food at least 6 inches off the floor to protect from contamination and to facilitate cleaning of the floor."
+                },
+                {
+                  "finding": "35(1) If directed by an inspector, a food establishment must have a quality assurance system in place that identifies, implements, monitors and verifies critical factors in the processing and preparation of food and that effectively prevents contamination or adulteration of food and ensures food safety.",
+                  "status": "NON CRITICAL",
+                  "remedy": "Obtain pH strips for verifying the pH of sushi rice."
+                }
+              ]
+            },
+            {
+              "date": "18 Nov, 2025",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and no deficiencies or Warning Reports were issued at the time of the inspection.",
+              "findings": []
+            },
+            {
+              "date": "3 Nov, 2025",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Install pest proof barrier between the walls and the walk-in cooler/walk-in freezer."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Remove storage from on top of the walk-in cooler and walk-in freezer as this can provide nesting materials/areas for rodents."
+                }
+              ]
+            },
+            {
+              "date": "21 Oct, 2025",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Fill holes around the pipes of the mop sink and in the wall by the ice machine; install pest proof barrier between the walls and the walk-in cooler/walk-in freezer; install pest proof door sweeps on all interior doors (e.g. mechanical rooms, staff washrooms)."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Provide the most recent pest control service report to the Public Health Inspector."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Remove storage from on top of the walk-in cooler and walk-in freezer as this can provide nesting materials/areas for rodents."
+                },
+                {
+                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Hand wash sinks must be used for no other purpose other than hand washing and must be accessible at all times; bucket of soiled clothes removed from the basin of the hand wash sink sink at time of inspection."
+                },
+                {
+                  "finding": "23(1)(b) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (b) allow adequate cleaning, sanitizing and maintenance.",
+                  "status": "DEFICIENT",
+                  "remedy": "Discontinue use of the homemade bare wood cucumber guide slicer as it is not made of food grade materials and is not easily cleanable."
+                },
+                {
+                  "finding": "23(1)(b) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (b) allow adequate cleaning, sanitizing and maintenance.",
+                  "status": "DEFICIENT",
+                  "remedy": "Replace cutting boards observed with excessive gashes as they are no longer easily cleanable."
+                },
+                {
+                  "finding": "23(1)(b) All equipment and utensils used to process, prepare, store, serve, sell or display food must be designed, constructed, installed and maintained to (b) allow adequate cleaning, sanitizing and maintenance.",
+                  "status": "NON CRITICAL",
+                  "remedy": "Repair or replace rusted shelf below the prep table next to the dish pit."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "NON CRITICAL",
+                  "remedy": "Clean the following areas to remove grease and/or debris build-up: on the floor around the deep fryers and on the propane burners."
+                },
+                {
+                  "finding": "29(2)(b) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (b) insects, rodents and other pests are controlled;",
+                  "status": "DEFICIENT",
+                  "remedy": "Clean and sanitize the following areas affected by rodent droppings: on the floor around the Pepsi reach-in cooler, under the dry storage shelves, on the floor in the staff washrooms, on the floor under the mop sink, on the floor in the dry storage area next to the walk-in freezer, on the floor in the mechanical room, and on the floor under the clean dish storage shelves in the dish pit."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Food and food contact packaging must not be stored directly outside the washrooms; bags of marshmallows/chocolate chips moved from the shelf outside the staff washroom to the dry storage shelves."
+                }
+              ]
+            },
+            {
+              "date": "17 Jul, 2025",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and no deficiencies or Warning Reports were issued at the time of the inspection.",
+              "findings": []
+            },
+            {
+              "date": "10 Jul, 2025",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "23(2)(b) Equipment used to cook, heat-treat, cool, store, display or freeze food must be designed to (b) control temperature, humidity, air flow and any other condition that is likely to have a detrimental effect on food safety.",
+                  "status": "DEFICIENT",
+                  "remedy": "Ambient air temperature of the beverage reach-in cooler at the front server area measured 10 degrees Celsius. Diary products moved to another functioning cooler at time of inspection. Discontinue use of the beverage reach-in cooler until temperatures are maintained at 4 degrees Celsius or below. Contact refrigeration technician to service reach-in cooler."
+                }
+              ]
+            },
+            {
+              "date": "13 Jun, 2025",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "23(2)(b) Equipment used to cook, heat-treat, cool, store, display or freeze food must be designed to (b) control temperature, humidity, air flow and any other condition that is likely to have a detrimental effect on food safety.",
+                  "status": "DEFICIENT",
+                  "remedy": "Ambient air temperature of the beverage reach-in cooler at the front server area measured 10 degrees Celsius. Diary products moved to another functioning cooler at time of inspection. Discontinue use of the beverage reach-in cooler until temperatures are maintained at 4 degrees Celsius or below. Contact refrigeration technician to service reach-in cooler."
+                }
+              ]
+            },
+            {
+              "date": "22 May, 2025",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(2)(b) A food establishment must provide all of the following in accordance with applicable legislation or as considered acceptable by the Administrator: (b) adequately designed and appropriately located hand-washing facilities;",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Hand wash sink in the kitchen observed blocked by a cart and with a plant in the basin. Hand wash sinks must be accessible and used for no other purposes other than hand washing."
+                },
+                {
+                  "finding": "23(2)(b) Equipment used to cook, heat-treat, cool, store, display or freeze food must be designed to (b) control temperature, humidity, air flow and any other condition that is likely to have a detrimental effect on food safety.",
+                  "status": "DEFICIENT",
+                  "remedy": "Ambient air temperature of the beverage reach-in cooler at the front server area measured 10 degrees Celsius. Diary products moved to another functioning cooler at time of inspection. Discontinue use of the beverage reach-in cooler until temperatures are maintained at 4 degrees Celsius or below. Contact refrigeration technician to service reach-in cooler."
+                },
+                {
+                  "finding": "29(2)(b) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (b) insects, rodents and other pests are controlled;",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Rodent droppings observed on the floor in the dry storage area next to the walk-in freezer and on the floor under the vegetable storage shelves next to the receiving door. Clean and sanitize areas affected by rodent droppings."
+                }
+              ]
+            },
+            {
+              "date": "2 May, 2025",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "23(2)(b) Equipment used to cook, heat-treat, cool, store, display or freeze food must be designed to (b) control temperature, humidity, air flow and any other condition that is likely to have a detrimental effect on food safety.",
+                  "status": "DEFICIENT",
+                  "remedy": "Ambient air temperature of the beverage reach-in cooler at the front server area measured 10 degrees Celsius. Diary products moved to another functioning cooler at time of inspection. Discontinue use of the beverage reach-in cooler until temperatures are maintained at 4 degrees Celsius or below. Contact refrigeration technician to service reach-in cooler."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "NON CRITICAL",
+                  "remedy": "Debris build-up observed at floor/wall junctions and on the base of the toilet in the men's staff washroom. Clean washroom to remove debris build-up."
+                },
+                {
+                  "finding": "29(2)(b) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (b) insects, rodents and other pests are controlled;",
+                  "status": "DEFICIENT",
+                  "remedy": "Rodent droppings observed on the floor in the dry storage area next to the walk-in freezer and on the floor under the vegetable storage shelves next to the receiving door. Clean and sanitize areas affected by rodent droppings."
+                },
+                {
+                  "finding": "33(1) An operator must ensure that the temperature of food is controlled so that the food does not deteriorate or become inedible or unsafe.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Containers/bowls of potentially hazardous food stored at the buffet must surrounded by ice to maintain temperature at 4 degrees Celsius or below; more ice added to the buffet at time of inspection."
+                },
+                {
+                  "finding": "33(1) An operator must ensure that the temperature of food is controlled so that the food does not deteriorate or become inedible or unsafe.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Cooked shrimp and vegetable tempura in the hot holding cabinet measured an internal temperature of 37.8 degrees Celsius; the hold holding cabinet temperature was set to 35 degrees Celsius. Hot holding of potentially hazardous food must be 60 degrees Celsius or above. Reheat cooked shrimp and vegetable tempura to an internal temperature of 74 degrees Celsius and then hot hold at 60 degrees Celsius. Hot holding units must always be preheated prior to stocking with food."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "A scoop with no handle was observed being used to scoop cooked rice. Scoops used for food must hand a handle to avoid cross contaminating the food with areas of the scoop that hands have touched. Scoop removed from the rice a time of inspection."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Bus pans of raw chicken and breading observed being processed on the floor. The floor is not a sanitary area for food handling. Chicken breading moved to a prep table at time of inspection."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Discontinue storing in-use utensils in room temperature water. Acceptable methods of in-use utensil storage include a dipper well, a hot holding well, under refrigeration temperatures, or wiped with a sanitizer solution and then cleaned and sanitized every 4 hours."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Raw beef and chicken observed stored above vegetables in the walk-in cooler. Raw meat and poultry must be stored separate or below ready-to-eat foods. Raw beef and chicken moved to a lower shelf at time of inspection."
+                }
+              ]
+            },
+            {
+              "date": "4 Dec, 2024",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and no deficiencies or Warning Reports were issued at the time of the inspection.",
+              "findings": []
+            },
+            {
+              "date": "26 Nov, 2024",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(1)(c) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (c) that the surfaces and materials are durable, non-toxic and are easy to maintain, clean and sanitize;",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Bare wood observed screwed to the dish sink strainer basket. Bare wood is not an easily cleanable material. Bare wood removed from the dish sink strainer basket at time of inspection."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Adjust all shelving so that the bottom shelf is at least 6 inches (15 cm) off the floor to allow for adequate cleaning and to protect food/food packaging from pests."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Holes observed around the pipe by the hot water heaters and in the wall above the flour storage area. Gap observed at the bottom of the wall in the mechanical room by the receiving door. Fill holes and gap to prevent entry and movement of pests."
+                },
+                {
+                  "finding": "23(2)(b) Equipment used to cook, heat-treat, cool, store, display or freeze food must be designed to (b) control temperature, humidity, air flow and any other condition that is likely to have a detrimental effect on food safety.",
+                  "status": "DEFICIENT",
+                  "remedy": "Ambient air temperature of the sushi display cooler measured 7.7 degrees Celsius; two plexiglass slider doors observed missing from the cooler. Replace missing slider doors. Potentially hazardous food moved to another functioning unit at time of inspection. Discontinue use of the sushi display cooler under temperatures measure 4 degrees Celsius below and the slider doors have been installed."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Clean cutting boards observed stored on the faucets at the three-compartment sinks. Store clean food contact surfaces in a sanitary manner."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "DEFICIENT",
+                  "remedy": "Food debris build-up observed on interior surfaces of the cold top prep coolers. Clean interiors of cold top prep coolers."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "DEFICIENT",
+                  "remedy": "Food spills/debris build-up observed on the floor in the walk-in cooler and oil build-up observed on the floor under the wok station. Clean floors to remove build-up."
+                },
+                {
+                  "finding": "29(2)(a) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (a) the food establishment and equipment are maintained, cleaned and sanitized;",
+                  "status": "DEFICIENT",
+                  "remedy": "Food splatter build-up observed on the wall next to the rice cooker cart. Clean wall to remove food splatter build-up."
+                },
+                {
+                  "finding": "29(2)(b) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (b) insects, rodents and other pests are controlled;",
+                  "status": "DEFICIENT",
+                  "remedy": "Rodent droppings observed on the floor in the following areas: next to the Pepsi reach-in cooler, under the dry storage shelves, in the men's staff washroom, under the mop sink, in the mechanical rooms, under the rice cooker cart, in the bulk dry storage area in the corners, under the storage rack at the end of the cookline, under the three-compartment sink and the slicer prep table, and under the clean dish storage shelves. Some areas affected by rodent droppings cleaned and sanitized at time of inspection; clean and sanitize remaining areas and complete a perimeter sweep."
+                },
+                {
+                  "finding": "33(1) An operator must ensure that the temperature of food is controlled so that the food does not deteriorate or become inedible or unsafe.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Opened containers of Sunspun Italian dressing and Caesar dressing observed stored at room temperature. Manufacturer labelling indicates to refrigerate dressings after opening. Dressings discarded at time of inspection."
+                },
+                {
+                  "finding": "34 An operator must ensure that a food establishment is operated so that all food and food ingredients are processed, manufactured, handled, prepared, packaged, served, sold, offered for sale or distribution free of charge, dispensed, displayed and stored in a manner that prevents contamination and adulteration.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Discontinue storing in-use utensils in room temperature water. Acceptable methods of in-use utensil storage include a dipper well, a hot holding well, under refrigeration or freezer temperatures, or wiped with a food grade sanitizer solution and then cleaned and sanitized every 4 hours."
+                }
+              ]
+            },
+            {
+              "date": "1 May, 2024",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and no deficiencies or Warning Reports were issued at the time of the inspection.",
+              "findings": []
+            },
+            {
+              "date": "10 Apr, 2024",
+              "annotation": "",
+              "summary": "This establishment was inspected by the Nova Scotia Environment Inspection, Compliance and Enforcement Division, and the following deficiencies and/or Warning Reports were issued at the time of the inspection:",
+              "findings": [
+                {
+                  "finding": "19(1)(c) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (c) that the surfaces and materials are durable, non-toxic and are easy to maintain, clean and sanitize;",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Plastic wrap and tin foil observed covering the back side of the main prep stations. Remove plastic wrap and tin foil as they are not easily cleanable materials. Clean prep stations often to ensure build-up of debris and food splatter does not occur."
+                },
+                {
+                  "finding": "19(1)(c) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (c) that the surfaces and materials are durable, non-toxic and are easy to maintain, clean and sanitize;",
+                  "status": "NON CRITICAL",
+                  "remedy": "Shelf below the prep table next to the hand wash sink observed to be rusty making it no longer easily cleanable. Repair or replace rusty shelf."
+                },
+                {
+                  "finding": "19(1)(e) A food establishment must be located, designed, constructed and maintained to ensure all of the following: (e) that there is effective protection to prevent the access and sheltering of insects, rodents and other pests.",
+                  "status": "DEFICIENT",
+                  "remedy": "Obtain appropriate shelving for the food storage next to the walk-in freezer.In accordance with Section 2.9 of the NS Food Retail and Food Services Code, you must ensure: all shelving and food is maintained a minimum of 15 cm (6 inches) off the floor; storage areas are located in a dry, pest-free location."
+                },
+                {
+                  "finding": "20(2) A washroom facility must be constructed, equipped, and designed in accordance with the Nova Scotia Building Code.",
+                  "status": "COMPLIED DURING INSPECTION",
+                  "remedy": "Paper towel dispenser in the male staff washroom observed empty and was restocked at time of inspection. Paper towel must be stored in a dispenser to protect from contamination and to facilitate proper hand washing practices."
+                },
+                {
+                  "finding": "29(2)(b) A maintenance, cleaning and sanitation program must include procedures to ensure that all of the following are done: (b) insects, rodents and other pests are controlled;",
+                  "status": "DEFICIENT",
+                  "remedy": "A few rodent droppings observed on the floor under the black dry storage shelving and on the floor by the kitchen entrance closest to the deep fryers. Clean and sanitize areas affected by rodent droppings."
+                },
+                {
+                  "finding": "49(2)(a) Before being placed in the dry storage room or designated area, opened packages of food ingredients and food packaging materials must be (a) transferred to clean, suitably covered containers or be sealed and securely closed; and",
+                  "status": "DEFICIENT",
+                  "remedy": "Obtain containers with tight fitting covers for storage of open bags of flour/dry ingredients."
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   ]
 }
