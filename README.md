@@ -74,7 +74,7 @@ On December 4, 2026, the public provincial form omitted **Current Warnings** and
 
 ## API adapter
 
-Worker base: `https://coolcode-visitor-api.jeffdyer.workers.dev`.
+Worker base: `https://api.coolcode.ca`.
 
 - `GET /api/inspectiontrail/search?q=NAME&town=COMMUNITY&address=STREET&mode=search`
 - `GET /api/inspectiontrail/report?q=NAME&town=COMMUNITY&id=RETURNED_ID&mode=search`
